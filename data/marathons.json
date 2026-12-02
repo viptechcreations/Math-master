@@ -16,18 +16,46 @@
       "file": "data/marathons/arithmetic_2026.json"
     },
     {
-      "id": "abhinay-advanced-maths-part2-2026",
-      "subject": "Advance",
-      "title": "SSC CHSL 2026 | Advanced Maths Complete Preparation (Part 02)",
+      "id": "abhinay-geometry-2026",
+      "subject": "Geometry",
+      "title": "Complete Geometry Marathon | Vidyasagar Series (Part 02)",
       "teacher": "Abhinay Sharma (Vidyagram)",
       "duration": "1h 20m",
       "tag": "SSC CHSL 2026",
       "videoId": "HNlnM_dNaRY",
       "youtubeUrl": "https://www.youtube.com/watch?v=HNlnM_dNaRY",
       "thumbnail": "",
-      "topics": "Geometry, Coordinate Geometry & Mensuration 2D/3D",
-      "qCount": 147,
-      "file": "data/marathons/advanced_part2_2026.json"
+      "topics": "Triangle, Quadrilateral, Polygon & Circle — Latest 2026 Questions",
+      "qCount": 77,
+      "file": "data/marathons/geometry_2026.json"
+    },
+    {
+      "id": "abhinay-coordinate-2026",
+      "subject": "Advance",
+      "title": "Complete Coordinate Geometry Marathon | SSC 2026",
+      "teacher": "Abhinay Sharma (Vidyagram)",
+      "duration": "1h 20m",
+      "tag": "SSC CHSL 2026",
+      "videoId": "HNlnM_dNaRY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HNlnM_dNaRY",
+      "thumbnail": "",
+      "topics": "Distance, Section Formula, Slope, Line Equations, Area & Centres",
+      "qCount": 32,
+      "file": "data/marathons/coordinate_2026.json"
+    },
+    {
+      "id": "abhinay-mensuration-2026",
+      "subject": "Mensuration",
+      "title": "Complete Mensuration 2D & 3D Marathon | SSC 2026",
+      "teacher": "Abhinay Sharma (Vidyagram)",
+      "duration": "1h 20m",
+      "tag": "SSC CHSL 2026",
+      "videoId": "HNlnM_dNaRY",
+      "youtubeUrl": "https://www.youtube.com/watch?v=HNlnM_dNaRY",
+      "thumbnail": "",
+      "topics": "2D Shapes, Cube, Cuboid, Cylinder, Cone, Frustum, Sphere, Prism & Pyramid",
+      "qCount": 60,
+      "file": "data/marathons/mensuration_2026.json"
     }
   ]
 }
