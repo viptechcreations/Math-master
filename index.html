@@ -206,6 +206,10 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           <span>DPP</span>
         </button>
+        <a href="./marathons.html" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70 transition-all">
+          <svg class="w-4 h-4 text-rose-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.7 2.8 3.6 4.7 4.7 7.6 1.2 3.1.2 6.8-2.4 8.7-1.1.8-2.4 1.2-3.8 1.2-3.7 0-6.5-3-6.5-6.8 0-2.6 1.3-5.2 3.5-7-.2 1.6.4 2.7 1.3 3.4-.3-2.4.9-5.1 3.2-7.1z"/></svg>
+          <span>Marathons</span>
+        </a>
         <button type="button" onclick="switchTab('saved')" data-nav="saved" class="desktop-nav-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold transition-all">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
           <span>Saved</span>
@@ -270,6 +274,24 @@
           </div>
         </div>
       </div>
+
+      <!-- YouTube Marathon Mocks Banner -->
+      <a href="./marathons.html" class="block rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 text-white shadow-sm hover:shadow-md transition-all active:scale-[0.99] relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-40 h-40 bg-white/10 rounded-full -mr-12 -mt-12 pointer-events-none"></div>
+        <div class="relative flex items-center justify-between gap-4">
+          <div class="min-w-0 space-y-1">
+            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">
+              <span>🔥</span>
+              <span>YouTube Live Mocks</span>
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold leading-snug">Marathon Mocks — SSC &amp; CDS</h2>
+            <p class="text-xs text-indigo-100 leading-relaxed">
+              Full-length YouTube Math Marathons • Per-Question Timer • Practice, SSC (+2/-0.5) &amp; CDS (+1/-0.33)
+            </p>
+          </div>
+          <span class="shrink-0 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-extrabold text-lg">→</span>
+        </div>
+      </a>
 
       <!-- 2x2 Stats Grid -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -600,23 +622,27 @@
   </main>
 
   <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
-  <nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-2 py-1.5 flex items-center justify-around shadow-lg" aria-label="Mobile Navigation">
-    <button type="button" onclick="switchTab('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all">
+  <nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-1.5 flex items-center justify-around shadow-lg" aria-label="Mobile Navigation">
+    <button type="button" onclick="switchTab('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl transition-all">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
       <span class="text-[11px] font-bold">Home</span>
     </button>
-    <button type="button" onclick="switchTab('notes')" data-nav="notes" class="mobile-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all">
+    <button type="button" onclick="switchTab('notes')" data-nav="notes" class="mobile-nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl transition-all">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span class="text-[11px] font-bold">Notes</span>
     </button>
-    <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="mobile-nav-btn flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all">
+    <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="mobile-nav-btn flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl transition-all">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
       <span class="text-[11px] font-bold">DPP</span>
     </button>
-    <button type="button" onclick="switchTab('saved')" data-nav="saved" class="mobile-nav-btn relative flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl transition-all">
+    <a href="./marathons.html" class="flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-indigo-600 transition-all">
+      <svg class="w-5 h-5 text-rose-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.7 2.8 3.6 4.7 4.7 7.6 1.2 3.1.2 6.8-2.4 8.7-1.1.8-2.4 1.2-3.8 1.2-3.7 0-6.5-3-6.5-6.8 0-2.6 1.3-5.2 3.5-7-.2 1.6.4 2.7 1.3 3.4-.3-2.4.9-5.1 3.2-7.1z"/></svg>
+      <span class="text-[11px] font-bold">Marathons</span>
+    </a>
+    <button type="button" onclick="switchTab('saved')" data-nav="saved" class="mobile-nav-btn relative flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl transition-all">
       <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
       <span class="text-[11px] font-bold">Saved</span>
-      <span id="mobileSavedDot" class="hidden absolute top-1 right-3 w-2 h-2 rounded-full bg-rose-500"></span>
+      <span id="mobileSavedDot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-rose-500"></span>
     </button>
   </nav>
 
@@ -1764,8 +1790,8 @@
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const active = btn.dataset.nav === tab;
         btn.className = active
-          ? 'mobile-nav-btn relative flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 transition-all'
-          : 'mobile-nav-btn relative flex flex-col items-center gap-1 px-4 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 transition-all';
+          ? 'mobile-nav-btn relative flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 transition-all'
+          : 'mobile-nav-btn relative flex flex-col items-center gap-1 px-2.5 py-1.5 rounded-xl text-slate-500 hover:text-slate-800 transition-all';
       });
 
       if (tab === 'home') renderHome();
@@ -3156,4 +3182,3 @@
   </script>
 </body>
 </html>
-              
