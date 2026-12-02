@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Marathon Mocks — YouTube Math Marathons | Math Master</title>
 
-  <!-- PWA Meta Tags & App Icons -->
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -15,12 +14,10 @@
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon-192.png" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -35,7 +32,6 @@
     };
   </script>
 
-  <!-- KaTeX CSS & JS -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -44,13 +40,8 @@
     :root {
       --bg: #f0f5ff;
       --surface: #ffffff;
-      --surface-2: #eff6ff;
       --text: #0f172a;
-      --muted: #475569;
       --border: #dbeafe;
-      --border-strong: #bfdbfe;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
     }
 
     body {
@@ -155,7 +146,6 @@
     <!-- VIEW 2: ACTIVE MOCK ENGINE + PER-QUESTION TIMER -->
     <section id="mockView" class="hidden max-w-3xl mx-auto animate-pop">
       <div class="surface-card rounded-3xl p-5 sm:p-7">
-        <!-- Top Quiz Strip -->
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div class="flex items-center gap-2 min-w-0">
             <span id="mockQBadge" class="font-mono text-xs font-extrabold px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-700">
@@ -167,11 +157,9 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- NEW: Live Per-Question Timer -->
             <span id="mockQTimer" class="font-mono text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-700" title="Is question par laga time">
               ⏳ Q: 00:00
             </span>
-            <!-- Overall Mock Timer -->
             <span id="mockTimer" class="font-mono text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800" title="Total Mock Time">
               ⏱ 00:00
             </span>
@@ -189,7 +177,6 @@
           <div id="mockProgress" class="h-full bg-blue-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
         </div>
 
-        <!-- Expandable Question Palette Drawer -->
         <div id="paletteDrawer" class="hidden mb-5 p-4 rounded-2xl border border-blue-100 bg-blue-50/50 animate-pop">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <span class="text-xs font-extrabold text-slate-900">Question Palette</span>
@@ -198,7 +185,6 @@
           <div id="paletteGrid" class="grid grid-cols-6 sm:grid-cols-10 gap-2"></div>
         </div>
 
-        <!-- Question Text -->
         <div id="mockQuestionArea" class="mb-5">
           <h2 id="mockQuestion" class="font-bold text-base sm:text-lg leading-relaxed text-slate-900 whitespace-pre-line"></h2>
           <div id="mockDiagramWrap" class="hidden mt-4 p-3 rounded-2xl bg-slate-50 border border-blue-100 flex justify-center">
@@ -206,17 +192,14 @@
           </div>
         </div>
 
-        <!-- 4 Options -->
         <div id="mockOptions" class="space-y-2.5 mb-5"></div>
 
-        <!-- Instant Feedback Box -->
         <div id="mockFeedback" class="hidden rounded-2xl p-4 sm:p-5 mb-5 border text-xs sm:text-sm leading-relaxed space-y-2.5 animate-pop">
           <div id="mockFbStatus" class="font-extrabold text-sm"></div>
           <div id="mockFbExp" class="font-medium text-slate-800 leading-relaxed whitespace-pre-line"></div>
           <div id="mockFbNote" class="hidden text-xs font-extrabold px-3.5 py-2.5 rounded-xl bg-amber-50 border-l-4 border-amber-500 text-amber-950"></div>
         </div>
 
-        <!-- Bottom Navigation -->
         <div class="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-blue-100">
           <div class="flex items-center gap-2">
             <button onclick="prevMockQ()" id="btnPrev" class="px-4 py-2.5 rounded-xl border border-blue-200 bg-blue-50/60 text-slate-800 text-xs font-extrabold hover:bg-blue-100/70 transition disabled:opacity-45">
@@ -309,8 +292,11 @@
 
       <p id="modalMeta" class="text-xs font-semibold text-slate-500 mb-4"></p>
 
-      <div class="space-y-2.5 mb-5">
-        <button onclick="launchMock('practice')" class="w-full text-left p-3.5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3">
+      <!-- Loading / Error Status Banner -->
+      <div id="modalStatus" class="hidden mb-4 p-3 rounded-2xl text-xs font-bold text-center"></div>
+
+      <div id="modalModeButtons" class="space-y-2.5 mb-5">
+        <button onclick="launchMock('practice')" class="mode-launch-btn w-full text-left p-3.5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3 disabled:opacity-50">
           <span class="text-2xl shrink-0">🎯</span>
           <div>
             <div class="font-extrabold text-sm text-slate-900">Practice Mode (Instant Answer)</div>
@@ -318,7 +304,7 @@
           </div>
         </button>
 
-        <button onclick="launchMock('ssc')" class="w-full text-left p-3.5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3">
+        <button onclick="launchMock('ssc')" class="mode-launch-btn w-full text-left p-3.5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3 disabled:opacity-50">
           <span class="text-2xl shrink-0">⏱️</span>
           <div>
             <div class="font-extrabold text-sm text-slate-900">SSC Exam Mode (+2 / -0.5)</div>
@@ -326,7 +312,7 @@
           </div>
         </button>
 
-        <button onclick="launchMock('cds')" class="w-full text-left p-3.5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3">
+        <button onclick="launchMock('cds')" class="mode-launch-btn w-full text-left p-3.5 rounded-2xl border-2 border-blue-100 bg-blue-50/40 hover:border-blue-500 hover:bg-blue-50 transition flex items-center gap-3 disabled:opacity-50">
           <span class="text-2xl shrink-0">🎖️</span>
           <div>
             <div class="font-extrabold text-sm text-slate-900">CDS Math Mode (+1 / -0.33)</div>
@@ -378,8 +364,6 @@
       "Full Mix":      { grad: "from-blue-600 via-indigo-600 to-rose-500",     icon: "🔥" }
     };
 
-    const FALLBACK_DATA = { title: "Math Master — YouTube Marathon Mocks", marathons: [] };
-
     let marathonsList = [];
     let activeSubject = "All";
     let savedScores = {};
@@ -390,7 +374,7 @@
     let activeQuestions = [];
     let userAnswers = [];
     let markedReview = [];
-    let questionTimes = []; // Per-question seconds spent
+    let questionTimes = [];
     let curIdx = 0;
     let timerSec = 0;
     let timerInterval = null;
@@ -447,12 +431,14 @@
         const res = await fetch("data/marathons.json", { cache: "no-store" });
         if (res.ok) {
           const parsed = await res.json();
-          if (parsed && Array.isArray(parsed.marathons)) {
+          if (Array.isArray(parsed)) {
+            marathonsList = parsed;
+          } else if (parsed && Array.isArray(parsed.marathons)) {
             marathonsList = parsed.marathons;
           }
         }
       } catch {
-        marathonsList = FALLBACK_DATA.marathons;
+        marathonsList = [];
       }
 
       updateHeaderCount();
@@ -557,7 +543,7 @@
         const st = SUBJECT_STYLES[m.subject] || { grad: "from-blue-600 via-indigo-600 to-blue-700", icon: "📐" };
         const thumbUrl = getThumbUrl(m);
         const watchUrl = getWatchUrl(m);
-        const qCount = (m.questions || []).length;
+        const qCount = (Array.isArray(m.questions) && m.questions.length) ? m.questions.length : (m.qCount || 0);
         const best = savedScores[m.id];
 
         return `
@@ -601,7 +587,7 @@
                       ⏱ ${escapeHtml(m.duration)}
                     </span>` : "<span></span>"}
                   <span class="font-mono text-[11px] font-extrabold px-2.5 py-0.5 rounded-md bg-white/95 text-blue-700 shadow-sm">
-                    📝 ${qCount} Qs
+                    📝 ${qCount ? qCount + " Qs" : "Mock"}
                   </span>
                 </div>
               </div>
@@ -629,15 +615,54 @@
       }).join("");
     }
 
-    function openModeModal(id) {
+    function setModalButtonsDisabled(disabled) {
+      document.querySelectorAll(".mode-launch-btn").forEach(btn => { btn.disabled = disabled; });
+    }
+
+    async function openModeModal(id) {
       const m = marathonsList.find(x => x.id === id);
-      if (!m || !(m.questions || []).length) return;
+      if (!m) return;
 
       selectedMarathonId = id;
-      document.getElementById("modalSubjectBadge").textContent = `${m.subject} • ${(m.questions || []).length} Questions`;
+      const statusEl = document.getElementById("modalStatus");
+      statusEl.classList.add("hidden");
+
+      const initialCount = (Array.isArray(m.questions) && m.questions.length) ? m.questions.length : (m.qCount || 0);
+      document.getElementById("modalSubjectBadge").textContent = `${m.subject} • ${initialCount ? initialCount + " Questions" : "Loading..."}`;
       document.getElementById("modalTitle").textContent = m.title;
       document.getElementById("modalMeta").textContent = `🎓 ${m.teacher || "Math Master"}${m.duration ? " • ⏱ " + m.duration : ""}`;
       document.getElementById("modeModal").classList.remove("hidden");
+
+      // Lazy-load separate JSON file if questions aren't loaded yet
+      if ((!Array.isArray(m.questions) || !m.questions.length) && m.file) {
+        setModalButtonsDisabled(true);
+        statusEl.className = "mb-4 p-3 rounded-2xl text-xs font-bold text-center bg-blue-50 border border-blue-200 text-blue-700";
+        statusEl.textContent = "⏳ Questions load ho rahe hain...";
+
+        try {
+          const res = await fetch(m.file, { cache: "no-store" });
+          if (!res.ok) throw new Error("File not found");
+          const data = await res.json();
+          const qs = Array.isArray(data) ? data : (Array.isArray(data.questions) ? data.questions : []);
+          if (!qs.length) throw new Error("Empty questions");
+
+          m.questions = qs;
+          m.qCount = qs.length;
+          document.getElementById("modalSubjectBadge").textContent = `${m.subject} • ${qs.length} Questions`;
+          statusEl.classList.add("hidden");
+          setModalButtonsDisabled(false);
+        } catch (err) {
+          statusEl.className = "mb-4 p-3 rounded-2xl text-xs font-bold text-center bg-rose-50 border border-rose-200 text-rose-700";
+          statusEl.textContent = `❌ Questions file load nahi hui (${m.file}). JSON format ya file path check karein.`;
+          setModalButtonsDisabled(true);
+        }
+      } else if (!Array.isArray(m.questions) || !m.questions.length) {
+        statusEl.className = "mb-4 p-3 rounded-2xl text-xs font-bold text-center bg-rose-50 border border-rose-200 text-rose-700";
+        statusEl.textContent = "❌ Is marathon me abhi koi questions nahi hain.";
+        setModalButtonsDisabled(true);
+      } else {
+        setModalButtonsDisabled(false);
+      }
     }
 
     function closeModeModal() {
@@ -654,20 +679,20 @@
     }
 
     function launchMock(mode, customQuestions = null) {
-      closeModeModal();
       const m = marathonsList.find(x => x.id === selectedMarathonId) || activeMarathon;
-      if (!m) return;
+      const baseQuestions = customQuestions || (m && m.questions) || [];
+      if (!m || !baseQuestions.length) return;
 
+      closeModeModal();
       activeMarathon = m;
       activeMode = mode;
 
       const doShuffle = document.getElementById("shuffleToggle").checked;
-      const baseQuestions = customQuestions || m.questions;
       activeQuestions = doShuffle ? shuffleArray(baseQuestions) : [...baseQuestions];
 
       userAnswers = new Array(activeQuestions.length).fill(null);
       markedReview = new Array(activeQuestions.length).fill(false);
-      questionTimes = new Array(activeQuestions.length).fill(0); // Reset per-question timer
+      questionTimes = new Array(activeQuestions.length).fill(0);
       curIdx = 0;
 
       timerSec = mode === "practice" ? 0 : Math.max(75, activeQuestions.length * 75);
@@ -694,7 +719,6 @@
       stopTimer();
       updateTimerDisplay();
       timerInterval = setInterval(() => {
-        // Track per-question time (pause in Practice mode once answered)
         const isLockedPractice = activeMode === "practice" && userAnswers[curIdx] !== null;
         if (!isLockedPractice) {
           questionTimes[curIdx] = (questionTimes[curIdx] || 0) + 1;
@@ -730,7 +754,6 @@
         el.className = "font-mono text-xs font-extrabold px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800";
       }
 
-      // Update live per-question timer pill
       const qSec = questionTimes[curIdx] || 0;
       const qEl = document.getElementById("mockQTimer");
       qEl.textContent = `⏳ Q: ${formatMMSS(qSec)}`;
@@ -770,7 +793,6 @@
 
       document.getElementById("mockQBadge").textContent = `Q ${curIdx + 1} / ${total}`;
       document.getElementById("mockProgress").style.width = `${Math.round(((curIdx + 1) / total) * 100)}%`;
-
       document.getElementById("mockQuestion").textContent = `${curIdx + 1}. ${q.q}`;
 
       const diagWrap = document.getElementById("mockDiagramWrap");
@@ -871,13 +893,8 @@
       renderMockQuestion();
     }
 
-    function prevMockQ() {
-      if (curIdx > 0) { curIdx--; renderMockQuestion(); }
-    }
-
-    function nextMockQ() {
-      if (curIdx < activeQuestions.length - 1) { curIdx++; renderMockQuestion(); }
-    }
+    function prevMockQ() { if (curIdx > 0) { curIdx--; renderMockQuestion(); } }
+    function nextMockQ() { if (curIdx < activeQuestions.length - 1) { curIdx++; renderMockQuestion(); } }
 
     function openExitModal() { document.getElementById("exitModal").classList.remove("hidden"); }
     function closeExitModal() { document.getElementById("exitModal").classList.add("hidden"); }
