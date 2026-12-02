@@ -292,7 +292,6 @@
 
       <p id="modalMeta" class="text-xs font-semibold text-slate-500 mb-4"></p>
 
-      <!-- Loading / Error Status Banner -->
       <div id="modalStatus" class="hidden mb-4 p-3 rounded-2xl text-xs font-bold text-center"></div>
 
       <div id="modalModeButtons" class="space-y-2.5 mb-5">
@@ -501,9 +500,12 @@
       if (!vid) { img.style.display = "none"; return; }
       if (step === 0) {
         img.dataset.step = "1";
-        img.src = `https://i.ytimg.com/vi/${vid}/sddefault.jpg`;
+        img.src = `https://i.ytimg.com/vi/${vid}/hq720.jpg`;
       } else if (step === 1) {
         img.dataset.step = "2";
+        img.src = `https://i.ytimg.com/vi/${vid}/sddefault.jpg`;
+      } else if (step === 2) {
+        img.dataset.step = "3";
         img.src = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
       } else {
         img.style.display = "none";
@@ -565,7 +567,7 @@
                     onerror="fallbackThumb(this, '${escapeAttr(m.videoId || "")}')"
                     class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-transparent to-slate-900/30"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none"></div>
                 ` : ""}
 
                 <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
@@ -633,7 +635,6 @@
       document.getElementById("modalMeta").textContent = `🎓 ${m.teacher || "Math Master"}${m.duration ? " • ⏱ " + m.duration : ""}`;
       document.getElementById("modeModal").classList.remove("hidden");
 
-      // Lazy-load separate JSON file if questions aren't loaded yet
       if ((!Array.isArray(m.questions) || !m.questions.length) && m.file) {
         setModalButtonsDisabled(true);
         statusEl.className = "mb-4 p-3 rounded-2xl text-xs font-bold text-center bg-blue-50 border border-blue-200 text-blue-700";
