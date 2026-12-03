@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ssc-cgl-2026-1325",
+    "name": "SSC CGL 2026 Tier-1 (1325 PYQs)",
+    "subtitle": "All 53 Shifts • Part 3 Chapter-wise Mocks",
+    "youtubeUrl": "https://www.youtube.com/live/HNlnM_dNaRY",
+    "thumb": "",
+    "chapters": [
+      {
+        "name": "Number System",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_ns_mock1.json"
+          },
+          {
+            "title": "Mock 2",
+            "qCount": 22,
+            "file": "./data/pyq/cgl26_ns_mock2.json"
+          }
+        ]
+      },
+      {
+        "name": "Algebra",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_alg_mock1.json"
+          }
+        ]
+      }
+    ]
+  }
+]
