@@ -1,0 +1,252 @@
+[
+  {
+    "id": "cgl26-trig-339",
+    "exam": "07 Oct S1",
+    "q_en": "If $\\sin A = \\frac{4}{5}$ and $\\cos B = \\frac{5}{13}$, where $A$ and $B$ are acute angles, then what is the value of $\\sin A \\cos B$?",
+    "q_hi": "यदि $\\sin A = \\frac{4}{5}$ और $\\cos B = \\frac{5}{13}$ है, जहाँ $A$ और $B$ न्यून कोण हैं, तो $\\sin A \\cos B$ का मान क्या है?",
+    "options": ["$\\frac{20}{65}$", "$-\\frac{20}{65}$", "$\\frac{16}{65}$", "$\\frac{56}{65}$"],
+    "answer": 0,
+    "solution": "दिया है: $\\sin A = \\frac{4}{5}$ और $\\cos B = \\frac{5}{13}$।\n$\\sin A \\cos B = \\frac{4}{5} \\times \\frac{5}{13} = \\frac{4}{13} = \\frac{4 \\times 5}{13 \\times 5} = \\frac{20}{65}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-340",
+    "exam": "07 Oct S1",
+    "q_en": "In triangle $PQR$, right-angled at $Q$, if $\\tan P = \\frac{1}{\\sqrt{3}}$, find $\\sin R$.",
+    "q_hi": "$Q$ पर समकोण वाले त्रिभुज $PQR$ में, यदि $\\tan P = \\frac{1}{\\sqrt{3}}$ है, तो $\\sin R$ ज्ञात कीजिए।",
+    "options": ["$\\frac{1}{\\sqrt{2}}$", "$\\frac{1}{2}$", "1", "$\\frac{\\sqrt{3}}{2}$"],
+    "answer": 3,
+    "solution": "$\\tan P = \\frac{1}{\\sqrt{3}} \\Rightarrow \\angle P = 30^\\circ$।\nकोणों का योग: $\\angle R = 180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ$।\n$\\sin R = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-341",
+    "exam": "07 Oct S2",
+    "q_en": "If $\\cot A = 7$, then find the value of $\\frac{5\\cos A + 4\\sin A}{\\cos^3 A + 7\\sin^3 A + 6\\sin A}$.",
+    "q_hi": "यदि $\\cot A = 7$ है, तो $\\frac{5\\cos A + 4\\sin A}{\\cos^3 A + 7\\sin^3 A + 6\\sin A}$ का मान ज्ञात कीजिए।",
+    "options": ["1", "3", "2", "4"],
+    "answer": 1,
+    "solution": "दिया है: $\\cot A = 7 \\Rightarrow \\cos A = 7\\sin A$ तथा $\\csc^2 A = 1 + 49 = 50 \\Rightarrow \\sin^2 A = \\frac{1}{50}$।\nअंश $= 5(7\\sin A) + 4\\sin A = 39\\sin A$।\nहर $= (7\\sin A)^3 + 7\\sin^3 A + 6\\sin A = 350\\sin^3 A + 6\\sin A = 350\\left(\\frac{1}{50}\\right)\\sin A + 6\\sin A = 13\\sin A$।\nमान $= \\frac{39\\sin A}{13\\sin A} = 3$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-342",
+    "exam": "07 Oct S2",
+    "q_en": "In a right triangle $ABC$ with $\\angle B = 90^\\circ$, $\\sin^2 A + \\sin^2 C = ?$",
+    "q_hi": "$\\angle B = 90^\\circ$ वाले समकोण त्रिभुज $ABC$ में, $\\sin^2 A + \\sin^2 C = ?$",
+    "options": ["1", "0", "2", "$\\sin^2 A$"],
+    "answer": 0,
+    "solution": "$\\angle B = 90^\\circ \\Rightarrow A + C = 90^\\circ \\Rightarrow \\sin C = \\sin(90^\\circ - A) = \\cos A$।\n$\\sin^2 A + \\sin^2 C = \\sin^2 A + \\cos^2 A = 1$।",
+    "trick": "मान रखकर (value putting): $A = C = 45^\\circ$ लें।\n$\\sin^2 45^\\circ + \\sin^2 45^\\circ = \\frac{1}{2} + \\frac{1}{2} = 1$। केवल (A) बचता है।"
+  },
+  {
+    "id": "cgl26-trig-343",
+    "exam": "07 Oct S2",
+    "q_en": "Solve for acute $\\theta$: $\\sin(\\theta + 15^\\circ) = \\cos(\\theta - 15^\\circ)$",
+    "q_hi": "न्यून कोण $\\theta$ के लिए हल कीजिए: $\\sin(\\theta + 15^\\circ) = \\cos(\\theta - 15^\\circ)$",
+    "options": ["$90^\\circ$", "$30^\\circ$", "$60^\\circ$", "$45^\\circ$"],
+    "answer": 3,
+    "solution": "नियम: यदि $\\sin X = \\cos Y$, तो $X + Y = 90^\\circ$।\n$(\\theta + 15^\\circ) + (\\theta - 15^\\circ) = 90^\\circ \\Rightarrow 2\\theta = 90^\\circ \\Rightarrow \\theta = 45^\\circ$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-344",
+    "exam": "07 Oct S3",
+    "q_en": "If $\\sec\\theta = 13/12$, then find the value of $\\tan^2\\theta$.",
+    "q_hi": "यदि $\\sec\\theta = 13/12$ है, तो $\\tan^2\\theta$ का मान ज्ञात कीजिए।",
+    "options": ["$25/144$", "$2/144$", "$25/14$", "$169/144$"],
+    "answer": 0,
+    "solution": "सर्वसमिका: $\\tan^2\\theta = \\sec^2\\theta - 1 = \\frac{169}{144} - 1 = \\frac{25}{144}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-345",
+    "exam": "08 Oct S1",
+    "q_en": "If $0^\\circ < \\theta < 90^\\circ$, find the value of $\\sqrt{\\frac{1 + \\sin\\theta}{1 - \\sin\\theta}} - \\tan\\theta$.",
+    "q_hi": "यदि $0^\\circ < \\theta < 90^\\circ$ है, तो $\\sqrt{\\frac{1 + \\sin\\theta}{1 - \\sin\\theta}} - \\tan\\theta$ का मान ज्ञात कीजिए।",
+    "options": ["$\\sin\\theta$", "$\\cos\\theta$", "$\\sec\\theta$", "$\\tan\\theta$"],
+    "answer": 2,
+    "solution": "मूल के अंदर $\\frac{1 + \\sin\\theta}{1 + \\sin\\theta}$ से गुणा करने पर: $\\sqrt{\\frac{(1 + \\sin\\theta)^2}{1 - \\sin^2\\theta}} = \\frac{1 + \\sin\\theta}{\\cos\\theta} = \\sec\\theta + \\tan\\theta$।\nअतः $(\\sec\\theta + \\tan\\theta) - \\tan\\theta = \\sec\\theta$।",
+    "trick": "मान रखकर (value putting): $\\theta = 30^\\circ$ लें ($\\sin 30^\\circ = \\frac{1}{2}$)।\nमूल $= \\sqrt{\\frac{3/2}{1/2}} = \\sqrt{3}$; व्यंजक $= \\sqrt{3} - \\frac{1}{\\sqrt{3}} = \\frac{2}{\\sqrt{3}}$।\n$30^\\circ$ पर केवल (C) $\\sec 30^\\circ = \\frac{2}{\\sqrt{3}}$ मेल खाता है।"
+  },
+  {
+    "id": "cgl26-trig-346",
+    "exam": "08 Oct S1",
+    "q_en": "If $\\sqrt{5}\\sin\\theta = 1$, find the value of $\\frac{2\\tan\\theta + \\sqrt{5}\\sin\\theta}{\\sqrt{5}\\cos\\theta - 2\\tan\\theta}$.",
+    "q_hi": "यदि $\\sqrt{5}\\sin\\theta = 1$ है, तो $\\frac{2\\tan\\theta + \\sqrt{5}\\sin\\theta}{\\sqrt{5}\\cos\\theta - 2\\tan\\theta}$ का मान ज्ञात कीजिए।",
+    "options": ["5", "4", "2", "1"],
+    "answer": 2,
+    "solution": "$\\sin\\theta = \\frac{1}{\\sqrt{5}} \\Rightarrow \\cos\\theta = \\frac{2}{\\sqrt{5}}$ तथा $\\tan\\theta = \\frac{1}{2}$।\nअंश $= 2\\left(\\frac{1}{2}\\right) + 1 = 2$; हर $= \\sqrt{5}\\left(\\frac{2}{\\sqrt{5}}\\right) - 1 = 2 - 1 = 1$।\nमान $= \\frac{2}{1} = 2$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-347",
+    "exam": "08 Oct S1",
+    "q_en": "Evaluate: $\\frac{\\sec 73^\\circ}{\\csc 17^\\circ} - 1$",
+    "q_hi": "मान ज्ञात कीजिए: $\\frac{\\sec 73^\\circ}{\\csc 17^\\circ} - 1$",
+    "options": ["0", "-1", "1", "2"],
+    "answer": 0,
+    "solution": "$73^\\circ + 17^\\circ = 90^\\circ \\Rightarrow \\sec 73^\\circ = \\sec(90^\\circ - 17^\\circ) = \\csc 17^\\circ$।\nमान $= \\frac{\\csc 17^\\circ}{\\csc 17^\\circ} - 1 = 1 - 1 = 0$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-348",
+    "exam": "08 Oct S2",
+    "q_en": "If $\\sin\\theta + \\cos\\theta = \\sqrt{2}$, then what is the value of $\\sin^4\\theta + \\cos^4\\theta$?",
+    "q_hi": "यदि $\\sin\\theta + \\cos\\theta = \\sqrt{2}$ है, तो $\\sin^4\\theta + \\cos^4\\theta$ का मान क्या है?",
+    "options": ["1", "$1/2$", "$3/4$", "0"],
+    "answer": 1,
+    "solution": "वर्ग करने पर: $1 + 2\\sin\\theta\\cos\\theta = 2 \\Rightarrow \\sin\\theta\\cos\\theta = \\frac{1}{2}$।\n$\\sin^4\\theta + \\cos^4\\theta = 1 - 2\\sin^2\\theta\\cos^2\\theta = 1 - 2\\left(\\frac{1}{4}\\right) = \\frac{1}{2}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-349",
+    "exam": "08 Oct S2",
+    "q_en": "If $\\tan\\theta = \\frac{1}{2}$, find the value of $\\frac{\\csc^2\\theta + \\sec^2\\theta}{\\csc^2\\theta - \\sec^2\\theta}$.",
+    "q_hi": "यदि $\\tan\\theta = \\frac{1}{2}$ है, तो $\\frac{\\csc^2\\theta + \\sec^2\\theta}{\\csc^2\\theta - \\sec^2\\theta}$ का मान ज्ञात कीजिए।",
+    "options": ["$-\\frac{5}{3}$", "$\\frac{3}{5}$", "$\\frac{5}{3}$", "$-\\frac{3}{5}$"],
+    "answer": 2,
+    "solution": "$\\tan\\theta = \\frac{1}{2} \\Rightarrow \\sec^2\\theta = 1 + \\frac{1}{4} = \\frac{5}{4}$ और $\\cot\\theta = 2 \\Rightarrow \\csc^2\\theta = 1 + 4 = 5$।\nअंश $= 5 + \\frac{5}{4} = \\frac{25}{4}$; हर $= 5 - \\frac{5}{4} = \\frac{15}{4}$।\nमान $= \\frac{25}{4} \\times \\frac{4}{15} = \\frac{5}{3}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-350",
+    "exam": "08 Oct S2",
+    "q_en": "If the difference between two complementary angles is $\\frac{\\pi}{6}$ radians, what are the two angles in degrees?",
+    "q_hi": "यदि दो पूरक कोणों का अंतर $\\frac{\\pi}{6}$ रेडियन है, तो दोनों कोण डिग्री में क्या हैं?",
+    "options": ["$60^\\circ$ and $30^\\circ$ / $60^\\circ$ और $30^\\circ$", "$40^\\circ$ and $20^\\circ$ / $40^\\circ$ और $20^\\circ$", "$30^\\circ$ and $30^\\circ$ / $30^\\circ$ और $30^\\circ$", "$10^\\circ$ and $20^\\circ$ / $10^\\circ$ और $20^\\circ$"],
+    "answer": 0,
+    "solution": "पूरक कोण: $x + y = 90^\\circ$; अंतर: $x - y = \\frac{180^\\circ}{6} = 30^\\circ$।\nजोड़ने पर: $2x = 120^\\circ \\Rightarrow x = 60^\\circ$ तथा $y = 30^\\circ$।",
+    "trick": "विकल्प जाँच: दोनों कोणों का योग $90^\\circ$ और अंतर $30^\\circ$ होना चाहिए। केवल (A) $60^\\circ$ और $30^\\circ$ इसे संतुष्ट करता है।"
+  },
+  {
+    "id": "cgl26-trig-351",
+    "exam": "08 Oct S3",
+    "q_en": "If $\\tan\\theta = 0$, then $\\sec^2\\theta$ equals?",
+    "q_hi": "यदि $\\tan\\theta = 0$ है, तो $\\sec^2\\theta$ किसके बराबर है?",
+    "options": ["-1", "0", "2", "1"],
+    "answer": 3,
+    "solution": "सर्वसमिका: $\\sec^2\\theta = 1 + \\tan^2\\theta = 1 + 0 = 1$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-352",
+    "exam": "08 Oct S3",
+    "q_en": "In a virtual reality simulation, developers notice that $\\sin\\theta + \\cos\\theta = 1$. What is the value of $\\sin^3\\theta + \\cos^3\\theta$?",
+    "q_hi": "एक वर्चुअल रियलिटी सिमुलेशन में यदि $\\sin\\theta + \\cos\\theta = 1$ है, तो $\\sin^3\\theta + \\cos^3\\theta$ का मान क्या है?",
+    "options": ["0", "1", "-1", "2"],
+    "answer": 1,
+    "solution": "वर्ग करने पर: $1 + 2\\sin\\theta\\cos\\theta = 1 \\Rightarrow \\sin\\theta\\cos\\theta = 0$।\n$\\sin^3\\theta + \\cos^3\\theta = (\\sin\\theta + \\cos\\theta)^3 - 3\\sin\\theta\\cos\\theta(\\sin\\theta + \\cos\\theta) = 1^3 - 0 = 1$।",
+    "trick": "मान रखकर (value putting): $\\theta = 0^\\circ$ से $\\sin 0^\\circ + \\cos 0^\\circ = 1$ संतुष्ट होता है।\nतब $\\sin^3 0^\\circ + \\cos^3 0^\\circ = 0 + 1 = 1$। केवल (B) बचता है।"
+  },
+  {
+    "id": "cgl26-trig-353",
+    "exam": "09 Oct S1",
+    "q_en": "If $\\cos\\theta = \\frac{5}{13}$ and $\\theta$ is an acute angle, find $4(\\csc\\theta - \\cot\\theta)$.",
+    "q_hi": "यदि $\\cos\\theta = \\frac{5}{13}$ है और $\\theta$ एक न्यून कोण है, तो $4(\\csc\\theta - \\cot\\theta)$ ज्ञात कीजिए।",
+    "options": ["$\\frac{2}{3}$", "$\\frac{5}{12}$", "$\\frac{4}{3}$", "$\\frac{8}{3}$"],
+    "answer": 3,
+    "solution": "आधार $= 5$, कर्ण $= 13 \\Rightarrow$ लंब $= \\sqrt{13^2 - 5^2} = 12$।\n$\\csc\\theta = \\frac{13}{12}, \\cot\\theta = \\frac{5}{12} \\Rightarrow \\csc\\theta - \\cot\\theta = \\frac{8}{12} = \\frac{2}{3}$।\n$4(\\csc\\theta - \\cot\\theta) = 4 \\times \\frac{2}{3} = \\frac{8}{3}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-354",
+    "exam": "09 Oct S1",
+    "q_en": "If $\\tan\\theta = \\frac{3}{4}$ and $\\theta$ is an acute angle, find $\\csc\\theta - \\cot\\theta$.",
+    "q_hi": "यदि $\\tan\\theta = \\frac{3}{4}$ है और $\\theta$ एक न्यून कोण है, तो $\\csc\\theta - \\cot\\theta$ ज्ञात कीजिए।",
+    "options": ["$\\frac{1}{2}$", "$\\frac{2}{3}$", "$\\frac{3}{2}$", "$\\frac{1}{3}$"],
+    "answer": 3,
+    "solution": "लंब $= 3$, आधार $= 4 \\Rightarrow$ कर्ण $= 5$।\n$\\csc\\theta - \\cot\\theta = \\frac{5}{3} - \\frac{4}{3} = \\frac{1}{3}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-355",
+    "exam": "09 Oct S2",
+    "q_en": "If $\\sec\\theta + \\tan\\theta = 5$, find the value of $\\sin\\theta$.",
+    "q_hi": "यदि $\\sec\\theta + \\tan\\theta = 5$ है, तो $\\sin\\theta$ का मान ज्ञात कीजिए।",
+    "options": ["$\\frac{13}{12}$", "$\\frac{5}{12}$", "$\\frac{12}{13}$", "$\\frac{12}{5}$"],
+    "answer": 2,
+    "solution": "$\\sec\\theta + \\tan\\theta = 5 \\Rightarrow \\sec\\theta - \\tan\\theta = \\frac{1}{5}$।\nजोड़ने पर: $2\\sec\\theta = \\frac{26}{5} \\Rightarrow \\sec\\theta = \\frac{13}{5}$; घटाने पर: $2\\tan\\theta = \\frac{24}{5} \\Rightarrow \\tan\\theta = \\frac{12}{5}$।\n$\\sin\\theta = \\frac{\\tan\\theta}{\\sec\\theta} = \\frac{12}{5} \\times \\frac{5}{13} = \\frac{12}{13}$।",
+    "trick": "शॉर्टकट: यदि $\\sec\\theta + \\tan\\theta = x$, तो $\\sin\\theta = \\frac{x^2 - 1}{x^2 + 1} = \\frac{25 - 1}{25 + 1} = \\frac{12}{13}$।\nसाथ ही $\\sin\\theta \\le 1$, अतः (A) और (D) असंभव हैं। केवल (C) बचता है।"
+  },
+  {
+    "id": "cgl26-trig-356",
+    "exam": "09 Oct S2",
+    "q_en": "In a right triangle $ABC$ with $\\angle C = 90^\\circ$, if $\\sin A = 0.6$, find $\\tan B$.",
+    "q_hi": "$\\angle C = 90^\\circ$ वाले समकोण त्रिभुज $ABC$ में, यदि $\\sin A = 0.6$ है, तो $\\tan B$ ज्ञात कीजिए।",
+    "options": ["$\\frac{5}{4}$", "$\\frac{3}{4}$", "$\\frac{4}{3}$", "$\\frac{3}{5}$"],
+    "answer": 2,
+    "solution": "$\\sin A = \\frac{3}{5} \\Rightarrow \\cos A = \\frac{4}{5}$।\n$\\angle B = 90^\\circ - A \\Rightarrow \\tan B = \\cot A = \\frac{\\cos A}{\\sin A} = \\frac{4/5}{3/5} = \\frac{4}{3}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-357",
+    "exam": "09 Oct S2",
+    "q_en": "Simplify: $\\sin^2(90^\\circ - \\theta) + \\sin^2\\theta$",
+    "q_hi": "सरल कीजिए: $\\sin^2(90^\\circ - \\theta) + \\sin^2\\theta$",
+    "options": ["1", "$\\sin^2\\theta$", "$\\cos^2\\theta$", "0"],
+    "answer": 0,
+    "solution": "$\\sin(90^\\circ - \\theta) = \\cos\\theta \\Rightarrow \\cos^2\\theta + \\sin^2\\theta = 1$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-358",
+    "exam": "09 Oct S3",
+    "q_en": "If $\\cos\\theta = 4/5$, find $\\tan^2\\theta + \\sec^2\\theta$.",
+    "q_hi": "यदि $\\cos\\theta = 4/5$ है, तो $\\tan^2\\theta + \\sec^2\\theta$ ज्ञात कीजिए।",
+    "options": ["2", "$17/8$", "$17/4$", "5"],
+    "answer": 1,
+    "solution": "$\\sec\\theta = \\frac{5}{4} \\Rightarrow \\sec^2\\theta = \\frac{25}{16}$ और $\\tan^2\\theta = \\frac{25}{16} - 1 = \\frac{9}{16}$।\n$\\tan^2\\theta + \\sec^2\\theta = \\frac{9}{16} + \\frac{25}{16} = \\frac{34}{16} = \\frac{17}{8}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-359",
+    "exam": "10 Oct S1",
+    "q_en": "What is the value of $\\frac{8\\cos^2 30^\\circ + 4\\sin^2 45^\\circ - 3\\csc^2 60^\\circ}{2\\tan^2 60^\\circ - 6\\csc 30^\\circ}$?",
+    "q_hi": "$\\frac{8\\cos^2 30^\\circ + 4\\sin^2 45^\\circ - 3\\csc^2 60^\\circ}{2\\tan^2 60^\\circ - 6\\csc 30^\\circ}$ का मान क्या है?",
+    "options": ["0", "$-\\frac{2}{3}$", "1", "$\\frac{2}{3}$"],
+    "answer": 1,
+    "solution": "अंश $= 8\\left(\\frac{3}{4}\\right) + 4\\left(\\frac{1}{2}\\right) - 3\\left(\\frac{4}{3}\\right) = 6 + 2 - 4 = 4$।\nहर $= 2(3) - 6(2) = 6 - 12 = -6$।\nमान $= \\frac{4}{-6} = -\\frac{2}{3}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-360",
+    "exam": "10 Oct S1",
+    "q_en": "If $\\tan A = m$ and $A$ is an acute angle, what is the value of $\\cos A$?",
+    "q_hi": "यदि $\\tan A = m$ है और $A$ एक न्यून कोण है, तो $\\cos A$ का मान क्या है?",
+    "options": ["$\\frac{m}{\\sqrt{1 + m^2}}$", "$\\frac{1}{\\sqrt{1 + m^2}}$", "$\\sqrt{1 + m^2}$", "$\\frac{1 - m}{\\sqrt{1 + m^2}}$"],
+    "answer": 1,
+    "solution": "$\\tan A = \\frac{m}{1} \\Rightarrow$ लंब $= m$, आधार $= 1$, कर्ण $= \\sqrt{1 + m^2}$।\nअतः $\\cos A = \\frac{1}{\\sqrt{1 + m^2}}$।",
+    "trick": "मान रखकर (value putting): $A = 60^\\circ$ लें, तो $m = \\sqrt{3}$ और $\\cos 60^\\circ = \\frac{1}{2}$ होना चाहिए।\nकेवल विकल्प (B) $\\frac{1}{\\sqrt{1 + 3}} = \\frac{1}{2}$ बचता है।"
+  },
+  {
+    "id": "cgl26-trig-361",
+    "exam": "10 Oct S1",
+    "q_en": "Evaluate: $\\sin^2 25^\\circ + \\sin^2 65^\\circ$",
+    "q_hi": "मान ज्ञात कीजिए: $\\sin^2 25^\\circ + \\sin^2 65^\\circ$",
+    "options": ["$\\frac{\\sqrt{3}}{2}$", "0", "2", "1"],
+    "answer": 3,
+    "solution": "$25^\\circ + 65^\\circ = 90^\\circ \\Rightarrow \\sin 65^\\circ = \\cos 25^\\circ$।\n$\\sin^2 25^\\circ + \\cos^2 25^\\circ = 1$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-362",
+    "exam": "10 Oct S2",
+    "q_en": "If $3\\sin\\theta - 4\\cos\\theta = 0$, where $0^\\circ < \\theta < 90^\\circ$, find $\\frac{3\\sin\\theta + \\cos\\theta}{3\\sin\\theta + 2\\cos\\theta}$.",
+    "q_hi": "यदि $3\\sin\\theta - 4\\cos\\theta = 0$ है, जहाँ $0^\\circ < \\theta < 90^\\circ$, तो $\\frac{3\\sin\\theta + \\cos\\theta}{3\\sin\\theta + 2\\cos\\theta}$ ज्ञात कीजिए।",
+    "options": ["$\\frac{6}{5}$", "$\\frac{3}{5}$", "$\\frac{5}{6}$", "$\\frac{7}{10}$"],
+    "answer": 2,
+    "solution": "$3\\sin\\theta = 4\\cos\\theta \\Rightarrow 3\\tan\\theta = 4$।\nअंश और हर को $\\cos\\theta$ से भाग दें: $\\frac{3\\tan\\theta + 1}{3\\tan\\theta + 2} = \\frac{4 + 1}{4 + 2} = \\frac{5}{6}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-trig-363",
+    "exam": "10 Oct S2",
+    "q_en": "Evaluate the following expression: $\\frac{4}{3}\\cot^2 30^\\circ + 3\\sin^2 60^\\circ - 2\\csc^2 60^\\circ - \\frac{3}{4}\\tan^2 30^\\circ$",
+    "q_hi": "निम्नलिखित व्यंजक का मान ज्ञात कीजिए: $\\frac{4}{3}\\cot^2 30^\\circ + 3\\sin^2 60^\\circ - 2\\csc^2 60^\\circ - \\frac{3}{4}\\tan^2 30^\\circ$",
+    "options": ["$\\frac{4}{3}$", "$\\frac{14}{3}$", "$\\frac{8}{3}$", "$\\frac{10}{3}$"],
+    "answer": 3,
+    "solution": "$\\frac{4}{3}(3) + 3\\left(\\frac{3}{4}\\right) - 2\\left(\\frac{4}{3}\\right) - \\frac{3}{4}\\left(\\frac{1}{3}\\right) = 4 + \\frac{9}{4} - \\frac{8}{3} - \\frac{1}{4} = 4 + 2 - \\frac{8}{3} = 6 - \\frac{8}{3} = \\frac{10}{3}$।",
+    "trick": ""
+  }
+]
