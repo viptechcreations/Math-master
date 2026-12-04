@@ -1,0 +1,255 @@
+[
+  {
+    "id": "cgl26-alg-234",
+    "exam": "07 Oct S1",
+    "q_en": "Simplify the following nested radical expression completely: $\\frac{1}{\\sqrt{4 + 2\\sqrt{3}}}$",
+    "q_hi": "निम्नलिखित नेस्टेड करणी व्यंजक को पूर्णतः सरल कीजिए: $\\frac{1}{\\sqrt{4 + 2\\sqrt{3}}}$",
+    "options": ["$\\frac{\\sqrt{3} - 1}{2}$", "$\\sqrt{3} - 1$", "$\\frac{\\sqrt{3} + 1}{2}$", "$\\frac{1 - \\sqrt{3}}{2}$"],
+    "answer": 0,
+    "solution": "दिया है: $\\frac{1}{\\sqrt{4 + 2\\sqrt{3}}}$।\n$4 + 2\\sqrt{3} = 3 + 1 + 2\\sqrt{3} = (\\sqrt{3} + 1)^2$ लिखें।\nअतः $\\sqrt{4 + 2\\sqrt{3}} = \\sqrt{3} + 1$।\nव्यंजक $= \\frac{1}{\\sqrt{3} + 1}$। अंश और हर को संयुग्मी $\\sqrt{3} - 1$ से गुणा करें:\n$\\frac{\\sqrt{3} - 1}{(\\sqrt{3} + 1)(\\sqrt{3} - 1)} = \\frac{\\sqrt{3} - 1}{3 - 1} = \\frac{\\sqrt{3} - 1}{2}$।",
+    "trick": "सन्निकटन (approximation): $4 + 2\\sqrt{3} \\approx 7.46$, $\\sqrt{7.46} \\approx 2.73$, अतः मान $\\approx \\frac{1}{2.73} \\approx 0.37$।\nविकल्प: (A) $\\approx 0.37$, (B) $\\approx 0.73$, (C) $\\approx 1.37$, (D) $\\approx -0.37$ (ऋणात्मक)।\n(B) और (C) बहुत बड़े हैं तथा (D) ऋणात्मक है, अतः केवल (A) बचता है।"
+  },
+  {
+    "id": "cgl26-alg-235",
+    "exam": "07 Oct S2",
+    "q_en": "If $a + b + c = 31$ and $ab + bc + ca = 37$, find the value of $a^2 + b^2 + c^2$.",
+    "q_hi": "यदि $a + b + c = 31$ और $ab + bc + ca = 37$ है, तो $a^2 + b^2 + c^2$ का मान ज्ञात कीजिए।",
+    "options": ["961", "1035", "887", "878"],
+    "answer": 2,
+    "solution": "दिया है: $a + b + c = 31$ तथा $ab + bc + ca = 37$।\nसर्वसमिका $(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)$ का प्रयोग करें।\n$a^2 + b^2 + c^2 = (a + b + c)^2 - 2(ab + bc + ca)$।\n$= 31^2 - 2 \\times 37 = 961 - 74 = 887$।",
+    "trick": "इकाई अंक (unit digit): $31^2$ का इकाई अंक $1$ है और $2 \\times 37 = 74$ का इकाई अंक $4$ है।\nअतः उत्तर का इकाई अंक $11 - 4 = 7$ होगा।\n$961$ (1), $1035$ (5), $878$ (8) हट जाते हैं। केवल $887$ बचता है, उत्तर (C)।"
+  },
+  {
+    "id": "cgl26-alg-236",
+    "exam": "08 Oct S1",
+    "q_en": "If $x = 109$ and $y = 98$, evaluate the expression $x^2 - y^2 + 2x - 2y$ without using direct multiplication.",
+    "q_hi": "यदि $x = 109$ और $y = 98$ है, तो सीधे गुणा किए बिना व्यंजक $x^2 - y^2 + 2x - 2y$ का मान ज्ञात कीजिए।",
+    "options": ["1089", "1386", "2299", "2357"],
+    "answer": 2,
+    "solution": "दिया है: $x = 109, y = 98$। पहले व्यंजक के गुणनखंड करें:\n$x^2 - y^2 + 2x - 2y = (x - y)(x + y) + 2(x - y) = (x - y)(x + y + 2)$।\n$x - y = 109 - 98 = 11$ तथा $x + y + 2 = 109 + 98 + 2 = 209$।\nमान $= 11 \\times 209 = 2299$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-237",
+    "exam": "08 Oct S1",
+    "q_en": "If $p + q + r = 0$ and $pq + qr + rp = -18$, then find the value of $p^2 + q^2 + r^2$.",
+    "q_hi": "यदि $p + q + r = 0$ और $pq + qr + rp = -18$ है, तो $p^2 + q^2 + r^2$ का मान ज्ञात कीजिए।",
+    "options": ["-18", "-36", "0", "36"],
+    "answer": 3,
+    "solution": "दिया है: $p + q + r = 0$ तथा $pq + qr + rp = -18$।\nसर्वसमिका $p^2 + q^2 + r^2 = (p + q + r)^2 - 2(pq + qr + rp)$ का प्रयोग करें।\n$p^2 + q^2 + r^2 = 0^2 - 2 \\times (-18) = 0 + 36 = 36$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-238",
+    "exam": "08 Oct S1",
+    "q_en": "Simplify the following expression: $\\frac{\\sqrt{3} + 1}{\\sqrt{3} - 1} + \\frac{\\sqrt{3} - 1}{\\sqrt{3} + 1}$",
+    "q_hi": "निम्नलिखित व्यंजक को सरल कीजिए: $\\frac{\\sqrt{3} + 1}{\\sqrt{3} - 1} + \\frac{\\sqrt{3} - 1}{\\sqrt{3} + 1}$",
+    "options": ["4", "$3\\sqrt{3}$", "$2\\sqrt{3}$", "2"],
+    "answer": 0,
+    "solution": "LCM लेने पर: हर $= (\\sqrt{3} - 1)(\\sqrt{3} + 1) = 3 - 1 = 2$।\nअंश $= (\\sqrt{3} + 1)^2 + (\\sqrt{3} - 1)^2 = 2(3 + 1) = 8$ (सर्वसमिका $(a+b)^2 + (a-b)^2 = 2(a^2+b^2)$ से)।\nमान $= \\frac{8}{2} = 4$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-239",
+    "exam": "08 Oct S2",
+    "q_en": "If $x = 9 + 4\\sqrt{5}$, what is the value of $\\left(\\sqrt{x} + \\frac{1}{\\sqrt{x}}\\right)^2$?",
+    "q_hi": "यदि $x = 9 + 4\\sqrt{5}$ है, तो $\\left(\\sqrt{x} + \\frac{1}{\\sqrt{x}}\\right)^2$ का मान क्या है?",
+    "options": ["15", "18", "20", "22"],
+    "answer": 2,
+    "solution": "दिया है: $x = 9 + 4\\sqrt{5}$।\n$\\frac{1}{x} = \\frac{1}{9 + 4\\sqrt{5}} = \\frac{9 - 4\\sqrt{5}}{81 - 80} = 9 - 4\\sqrt{5}$।\nअतः $x + \\frac{1}{x} = (9 + 4\\sqrt{5}) + (9 - 4\\sqrt{5}) = 18$।\nविस्तार करने पर: $\\left(\\sqrt{x} + \\frac{1}{\\sqrt{x}}\\right)^2 = x + \\frac{1}{x} + 2 = 18 + 2 = 20$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-240",
+    "exam": "08 Oct S2",
+    "q_en": "If $A = (3a + 5b)^2$ and $B = (3a - 5b)^2$, which of the following expressions is exactly equal to $A - B$?",
+    "q_hi": "यदि $A = (3a + 5b)^2$ और $B = (3a - 5b)^2$ है, तो निम्नलिखित में से कौन-सा व्यंजक ठीक $A - B$ के बराबर है?",
+    "options": ["$15ab$", "$60ab$", "$30ab$", "$18a^2 + 50b^2$"],
+    "answer": 1,
+    "solution": "सर्वसमिका $(p + q)^2 - (p - q)^2 = 4pq$ का प्रयोग करें।\nयहाँ $p = 3a$ तथा $q = 5b$।\n$A - B = 4(3a)(5b) = 60ab$।",
+    "trick": "मान रखकर: $a = 1, b = 1$ लें। तब $A = 8^2 = 64$ और $B = (-2)^2 = 4$, अतः $A - B = 60$।\nविकल्पों से: $15ab = 15$, $60ab = 60$, $30ab = 30$, $18a^2 + 50b^2 = 68$।\nकेवल $60ab$ बचता है, अतः उत्तर (B) है।"
+  },
+  {
+    "id": "cgl26-alg-241",
+    "exam": "08 Oct S3",
+    "q_en": "Factorise: $a^2 + b^2 + 2ab$.",
+    "q_hi": "गुणनखंड कीजिए: $a^2 + b^2 + 2ab$",
+    "options": ["$(a - b)^2$", "$(a + b)^2$", "$(a + b)(a - b)$", "$(a - b)(a + b)^2$"],
+    "answer": 1,
+    "solution": "दिया है: $a^2 + b^2 + 2ab$। पुनर्व्यवस्थित करने पर: $a^2 + 2ab + b^2$।\nयह सर्वसमिका $(a + b)^2 = a^2 + 2ab + b^2$ है।\nअतः $a^2 + b^2 + 2ab = (a + b)^2$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-242",
+    "exam": "08 Oct S3",
+    "q_en": "If $x - \\frac{1}{x} = 2$, find the value of $x^4 + \\frac{1}{x^4}$.",
+    "q_hi": "यदि $x - \\frac{1}{x} = 2$ है, तो $x^4 + \\frac{1}{x^4}$ का मान ज्ञात कीजिए।",
+    "options": ["18", "20", "34", "24"],
+    "answer": 2,
+    "solution": "दिया है: $x - \\frac{1}{x} = 2$।\n$x^2 + \\frac{1}{x^2} = \\left(x - \\frac{1}{x}\\right)^2 + 2 = 2^2 + 2 = 6$।\nअब $x^4 + \\frac{1}{x^4} = \\left(x^2 + \\frac{1}{x^2}\\right)^2 - 2 = 6^2 - 2 = 36 - 2 = 34$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-243",
+    "exam": "09 Oct S1",
+    "q_en": "What is the value of $m$ and $n$? $(4 + 2\\sqrt{6})^2 = n(5 + m\\sqrt{6})$",
+    "q_hi": "$m$ और $n$ का मान क्या है? $(4 + 2\\sqrt{6})^2 = n(5 + m\\sqrt{6})$",
+    "options": ["$m = 3, n = 4$", "$m = 1, n = 2$", "$m = 1, n = 4$", "$m = 2, n = 8$"],
+    "answer": 3,
+    "solution": "$(a + b)^2 = a^2 + 2ab + b^2$ से बायाँ पक्ष विस्तारित करें:\n$(4 + 2\\sqrt{6})^2 = 16 + 2 \\times 4 \\times 2\\sqrt{6} + 4 \\times 6 = 16 + 16\\sqrt{6} + 24 = 40 + 16\\sqrt{6} = 8(5 + 2\\sqrt{6})$।\n$n(5 + m\\sqrt{6})$ से तुलना करने पर: $n = 8$ तथा $m = 2$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-244",
+    "exam": "09 Oct S1",
+    "q_en": "Find the solution of following simultaneous equations: $2x + y = 5$, $x - y = 4$",
+    "q_hi": "निम्नलिखित युगपत समीकरणों का हल ज्ञात कीजिए: $2x + y = 5, x - y = 4$",
+    "options": ["$x = 3, y = -1$", "$x = -3, y = 1$", "$x = -3, y = -1$", "$x = 3, y = 1$"],
+    "answer": 0,
+    "solution": "दिए गए समीकरण: $2x + y = 5$ तथा $x - y = 4$।\nदोनों समीकरणों को जोड़ें ताकि $y$ कट जाए: $3x = 9 \\Rightarrow x = 3$।\n$x = 3$ को $2x + y = 5$ में रखें: $6 + y = 5 \\Rightarrow y = -1$।\nजाँच: $x - y = 3 - (-1) = 4$ (सही)।",
+    "trick": "$x - y = 4$ से विकल्प जाँच:\n(A) $3 - (-1) = 4$, (B) $-3 - 1 = -4$, (C) $-3 - (-1) = -2$, (D) $3 - 1 = 2$।\n(B), (C), (D) संतुष्ट नहीं करते, अतः केवल (A) बचता है।"
+  },
+  {
+    "id": "cgl26-alg-245",
+    "exam": "09 Oct S1",
+    "q_en": "If $a + b = 19$ and $ab = 90$, then find $(a - b)^2$.",
+    "q_hi": "यदि $a + b = 19$ और $ab = 90$ है, तो $(a - b)^2$ ज्ञात कीजिए।",
+    "options": ["0", "1", "361", "412"],
+    "answer": 1,
+    "solution": "दिया है: $a + b = 19$ तथा $ab = 90$।\nसर्वसमिका $(a - b)^2 = (a + b)^2 - 4ab$ का प्रयोग करें।\n$(a - b)^2 = 19^2 - 4 \\times 90 = 361 - 360 = 1$।",
+    "trick": "संख्याएँ सीधे ज्ञात करें: $ab = 90 = 10 \\times 9$ तथा $10 + 9 = 19$, अतः $a$ और $b$, $10$ और $9$ हैं।\n$(a - b)^2 = (10 - 9)^2 = 1$। केवल (B) बचता है।"
+  },
+  {
+    "id": "cgl26-alg-246",
+    "exam": "09 Oct S2",
+    "q_en": "If $x = \\sqrt{\\frac{2 + \\sqrt{3}}{2 - \\sqrt{3}}}$, then what is the value of $x^2 + x - 9$?",
+    "q_hi": "यदि $x = \\sqrt{\\frac{2 + \\sqrt{3}}{2 - \\sqrt{3}}}$ है, तो $x^2 + x - 9$ का मान क्या है?",
+    "options": ["$5\\sqrt{3}$", "$5\\sqrt{2}$", "$\\sqrt{3}$", "1"],
+    "answer": 0,
+    "solution": "मूल के अंदर अंश और हर को $2 + \\sqrt{3}$ से गुणा करें:\n$x = \\sqrt{\\frac{(2 + \\sqrt{3})^2}{4 - 3}} = 2 + \\sqrt{3}$।\n$x^2 = (2 + \\sqrt{3})^2 = 4 + 4\\sqrt{3} + 3 = 7 + 4\\sqrt{3}$।\n$x^2 + x - 9 = (7 + 4\\sqrt{3}) + (2 + \\sqrt{3}) - 9 = 0 + 5\\sqrt{3} = 5\\sqrt{3}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-247",
+    "exam": "09 Oct S2",
+    "q_en": "If $x + \\frac{1}{x} = \\sqrt{17}$, then find the value of $\\frac{x^4 - 1}{x^2}$.",
+    "q_hi": "यदि $x + \\frac{1}{x} = \\sqrt{17}$ है, तो $\\frac{x^4 - 1}{x^2}$ का मान ज्ञात कीजिए।",
+    "options": ["$\\pm \\sqrt{221}$", "$\\pm \\sqrt{223}$", "$\\pm \\sqrt{119}$", "$\\pm \\sqrt{116}$"],
+    "answer": 0,
+    "solution": "विभाजित करें: $\\frac{x^4 - 1}{x^2} = x^2 - \\frac{1}{x^2} = \\left(x + \\frac{1}{x}\\right)\\left(x - \\frac{1}{x}\\right)$।\n$\\left(x - \\frac{1}{x}\\right)^2 = \\left(x + \\frac{1}{x}\\right)^2 - 4 = 17 - 4 = 13 \\Rightarrow x - \\frac{1}{x} = \\pm \\sqrt{13}$।\nअतः $\\frac{x^4 - 1}{x^2} = \\sqrt{17} \\times (\\pm \\sqrt{13}) = \\pm \\sqrt{221}$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-248",
+    "exam": "09 Oct S2",
+    "q_en": "If $u + v = 17$ and $uv = 39$, find the value of $u^2 + v^2$.",
+    "q_hi": "यदि $u + v = 17$ और $uv = 39$ है, तो $u^2 + v^2$ का मान ज्ञात कीजिए।",
+    "options": ["207", "209", "211", "213"],
+    "answer": 2,
+    "solution": "दिया है: $u + v = 17$ तथा $uv = 39$।\nसर्वसमिका $u^2 + v^2 = (u + v)^2 - 2uv$ का प्रयोग करें।\n$u^2 + v^2 = 17^2 - 2 \\times 39 = 289 - 78 = 211$।",
+    "trick": "इकाई अंक (unit digit): $17^2$ का इकाई अंक $9$ है और $2 \\times 39 = 78$ का इकाई अंक $8$ है।\nअतः उत्तर का इकाई अंक $9 - 8 = 1$ होगा।\n$207, 209$ और $213$ हट जाते हैं। केवल $211$ बचता है, उत्तर (C)।"
+  },
+  {
+    "id": "cgl26-alg-249",
+    "exam": "10 Oct S1",
+    "q_en": "If $a + b = 22$ and $ab = 85$, evaluate $a^2 + b^2$.",
+    "q_hi": "यदि $a + b = 22$ और $ab = 85$ है, तो $a^2 + b^2$ का मान ज्ञात कीजिए।",
+    "options": ["308", "314", "326", "382"],
+    "answer": 1,
+    "solution": "दिया है: $a + b = 22$ तथा $ab = 85$।\nसर्वसमिका $a^2 + b^2 = (a + b)^2 - 2ab$ का प्रयोग करें।\n$a^2 + b^2 = 22^2 - 2 \\times 85 = 484 - 170 = 314$।",
+    "trick": "इकाई अंक (unit digit): $22^2$ का इकाई अंक $4$ है और $2 \\times 85 = 170$ का इकाई अंक $0$ है।\nअतः उत्तर का इकाई अंक $4 - 0 = 4$ होगा।\n$308, 326$ और $382$ हट जाते हैं। केवल $314$ बचता है, उत्तर (B)।"
+  },
+  {
+    "id": "cgl26-alg-250",
+    "exam": "10 Oct S2",
+    "q_en": "If $\\frac{\\sqrt{7 + x} + \\sqrt{7 - x}}{\\sqrt{7 + x} - \\sqrt{7 - x}} = 5$, then what is the value of $x$?",
+    "q_hi": "यदि $\\frac{\\sqrt{7 + x} + \\sqrt{7 - x}}{\\sqrt{7 + x} - \\sqrt{7 - x}} = 5$ है, तो $x$ का मान क्या है?",
+    "options": ["$\\frac{1}{2}$", "$\\frac{35}{13}$", "$\\frac{3}{2}$", "$\\frac{14}{19}$"],
+    "answer": 1,
+    "solution": "योगांतरानुपात (componendo-dividendo) लगाने पर:\n$\\frac{2\\sqrt{7 + x}}{2\\sqrt{7 - x}} = \\frac{5 + 1}{5 - 1} = \\frac{6}{4} = \\frac{3}{2}$।\nदोनों पक्षों का वर्ग करने पर: $\\frac{7 + x}{7 - x} = \\frac{9}{4}$।\nवज्र गुणन से: $4(7 + x) = 9(7 - x) \\Rightarrow 28 + 4x = 63 - 9x \\Rightarrow 13x = 35 \\Rightarrow x = \\frac{35}{13}$।",
+    "trick": "योगांतरानुपात से शॉर्टकट: यदि $\\frac{\\sqrt{a + x} + \\sqrt{a - x}}{\\sqrt{a + x} - \\sqrt{a - x}} = k$, तो $x = \\frac{2ak}{k^2 + 1}$।\nयहाँ $a = 7, k = 5$: $x = \\frac{2 \\times 7 \\times 5}{25 + 1} = \\frac{70}{26} = \\frac{35}{13}$।\nहर $13$ होना चाहिए, अतः केवल (B) बचता है।"
+  },
+  {
+    "id": "cgl26-alg-251",
+    "exam": "10 Oct S2",
+    "q_en": "In the expansion of the trinomial square $(2x - 3y + 4z)^2$, what is the sum of the coefficients of the $xy$ and $yz$ terms?",
+    "q_hi": "त्रिपद वर्ग $(2x - 3y + 4z)^2$ के प्रसार में $xy$ और $yz$ पदों के गुणांकों का योग क्या है?",
+    "options": ["-6", "18", "-36", "12"],
+    "answer": 2,
+    "solution": "सर्वसमिका: $(a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2bc + 2ca$।\nयहाँ $a = 2x, b = -3y, c = 4z$।\n$xy$ वाला पद $= 2(2x)(-3y) = -12xy \\Rightarrow$ गुणांक $= -12$।\n$yz$ वाला पद $= 2(-3y)(4z) = -24yz \\Rightarrow$ गुणांक $= -24$।\nअभीष्ट योग $= -12 + (-24) = -36$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-252",
+    "exam": "10 Oct S2",
+    "q_en": "Find the value of $(8a + 5b)^2 - (8a - 5b)^2$.",
+    "q_hi": "$(8a + 5b)^2 - (8a - 5b)^2$ का मान ज्ञात कीजिए।",
+    "options": ["$16ab$", "$80ab$", "$128a^2 + 50b^2$", "$160ab$"],
+    "answer": 3,
+    "solution": "सर्वसमिका $(p + q)^2 - (p - q)^2 = 4pq$ का प्रयोग करें।\nयहाँ $p = 8a$ तथा $q = 5b$।\nअतः मान $= 4(8a)(5b) = 160ab$।",
+    "trick": "मान रखकर: $a = 1, b = 1$ लें।\n$(8 + 5)^2 - (8 - 5)^2 = 169 - 9 = 160$।\nविकल्पों से (A) $16$, (B) $80$, (C) $178$, (D) $160$ आता है। केवल (D) सही है।"
+  },
+  {
+    "id": "cgl26-alg-253",
+    "exam": "10 Oct S3",
+    "q_en": "For what value of $x$ is the statement $\\left(\\frac{x}{21}\\right)\\left(\\frac{x}{84}\\right) = 1$ true?",
+    "q_hi": "$x$ के किस मान के लिए कथन $\\left(\\frac{x}{21}\\right)\\left(\\frac{x}{84}\\right) = 1$ सत्य है?",
+    "options": ["28", "42", "38", "52"],
+    "answer": 1,
+    "solution": "दिया है: $\\left(\\frac{x}{21}\\right)\\left(\\frac{x}{84}\\right) = 1 \\Rightarrow x^2 = 21 \\times 84$।\n$84 = 4 \\times 21$ लिखें, अतः $x^2 = 21^2 \\times 2^2$।\nवर्गमूल लेने पर $x = 21 \\times 2 = 42$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-254",
+    "exam": "10 Oct S3",
+    "q_en": "If $3x = 2y$, find the value of $\\frac{y^2 - x^2}{y^2 + 2xy + x^2}$.",
+    "q_hi": "यदि $3x = 2y$ है, तो $\\frac{y^2 - x^2}{y^2 + 2xy + x^2}$ का मान ज्ञात कीजिए।",
+    "options": ["$\\frac{1}{5}$", "2", "$\\frac{1}{2}$", "4"],
+    "answer": 0,
+    "solution": "दिया है: $3x = 2y \\Rightarrow \\frac{x}{y} = \\frac{2}{3}$। माना $x = 2k, y = 3k$।\nव्यंजक $= \\frac{(y - x)(y + x)}{(y + x)^2} = \\frac{y - x}{y + x}$।\nमान रखने पर: $\\frac{3k - 2k}{3k + 2k} = \\frac{k}{5k} = \\frac{1}{5}$।",
+    "trick": "मान रखकर: $x = 2, y = 3$ से $3x = 2y$ संतुष्ट होता है।\n$\\frac{9 - 4}{9 + 12 + 4} = \\frac{5}{25} = \\frac{1}{5}$। केवल (A) बचता है।"
+  },
+  {
+    "id": "cgl26-alg-255",
+    "exam": "10 Oct S3",
+    "q_en": "If $x = \\sqrt{\\frac{\\sqrt{5} + 2}{\\sqrt{5} - 2}}$, then what is the value of $x^2 - 2\\sqrt{5}x + 8$?",
+    "q_hi": "यदि $x = \\sqrt{\\frac{\\sqrt{5} + 2}{\\sqrt{5} - 2}}$ है, तो $x^2 - 2\\sqrt{5}x + 8$ का मान क्या है?",
+    "options": ["2", "4", "5", "7"],
+    "answer": 3,
+    "solution": "मूल के अंदर $\\frac{\\sqrt{5} + 2}{\\sqrt{5} + 2}$ से गुणा करें:\n$x = \\sqrt{\\frac{(\\sqrt{5} + 2)^2}{5 - 4}} = \\sqrt{5} + 2 \\Rightarrow x - \\sqrt{5} = 2$।\nव्यंजक को $x^2 - 2\\sqrt{5}x + 5 + 3 = (x - \\sqrt{5})^2 + 3$ के रूप में लिखें।\n$x - \\sqrt{5} = 2$ रखने पर: मान $= 2^2 + 3 = 4 + 3 = 7$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-256",
+    "exam": "10 Oct S3",
+    "q_en": "Given that $p + q + r = 0$ (where $p, q, r \\neq 0$), what is the value of the expression $\\frac{p^2}{qr} + \\frac{q^2}{rp} + \\frac{r^2}{pq}$?",
+    "q_hi": "यदि $p + q + r = 0$ है (जहाँ $p, q, r \\neq 0$), तो व्यंजक $\\frac{p^2}{qr} + \\frac{q^2}{rp} + \\frac{r^2}{pq}$ का मान क्या है?",
+    "options": ["3", "6", "9", "10"],
+    "answer": 0,
+    "solution": "LCM $pqr$ लेने पर: $\\frac{p^2}{qr} + \\frac{q^2}{rp} + \\frac{r^2}{pq} = \\frac{p^3 + q^3 + r^3}{pqr}$।\nसर्वसमिका: यदि $p + q + r = 0$, तो $p^3 + q^3 + r^3 = 3pqr$।\nअतः व्यंजक $= \\frac{3pqr}{pqr} = 3$।",
+    "trick": "मान रखकर: $p = 1, q = 1, r = -2$ लें (योग $= 0$ और कोई भी शून्य नहीं)।\n$\\frac{1}{(1)(-2)} + \\frac{1}{(-2)(1)} + \\frac{4}{(1)(1)} = -\\frac{1}{2} - \\frac{1}{2} + 4 = 3$। केवल (A) बचता है।"
+  },
+  {
+    "id": "cgl26-alg-257",
+    "exam": "12 Oct S1",
+    "q_en": "If $x = 7 + 4\\sqrt{3}$, what is the value of $\\left(\\sqrt{x} - \\frac{1}{\\sqrt{x}}\\right)^2$?",
+    "q_hi": "यदि $x = 7 + 4\\sqrt{3}$ है, तो $\\left(\\sqrt{x} - \\frac{1}{\\sqrt{x}}\\right)^2$ का मान क्या है?",
+    "options": ["10", "11", "12", "14"],
+    "answer": 2,
+    "solution": "दिया है: $x = 7 + 4\\sqrt{3}$।\nपरिमेयकरण: $\\frac{1}{x} = \\frac{7 - 4\\sqrt{3}}{49 - 48} = 7 - 4\\sqrt{3}$।\nअतः $x + \\frac{1}{x} = (7 + 4\\sqrt{3}) + (7 - 4\\sqrt{3}) = 14$।\nविस्तार करने पर: $\\left(\\sqrt{x} - \\frac{1}{\\sqrt{x}}\\right)^2 = x + \\frac{1}{x} - 2 = 14 - 2 = 12$।",
+    "trick": ""
+  },
+  {
+    "id": "cgl26-alg-258",
+    "exam": "12 Oct S1",
+    "q_en": "If $x = \\sqrt{\\frac{7 + 4\\sqrt{3}}{7 - 4\\sqrt{3}}}$, then what is the value of $x^2 - 14x + 2$?",
+    "q_hi": "यदि $x = \\sqrt{\\frac{7 + 4\\sqrt{3}}{7 - 4\\sqrt{3}}}$ है, तो $x^2 - 14x + 2$ का मान क्या है?",
+    "options": ["0", "1", "2", "3"],
+    "answer": 1,
+    "solution": "मूल के अंदर $\\frac{7 + 4\\sqrt{3}}{7 + 4\\sqrt{3}}$ से गुणा करें:\n$x = \\sqrt{\\frac{(7 + 4\\sqrt{3})^2}{49 - 48}} = 7 + 4\\sqrt{3} \\Rightarrow x - 7 = 4\\sqrt{3}$।\nवर्ग करने पर: $(x - 7)^2 = 48 \\Rightarrow x^2 - 14x + 49 = 48 \\Rightarrow x^2 - 14x = -1$।\nतब $x^2 - 14x + 2 = -1 + 2 = 1$।",
+    "trick": ""
+  }
+]
+```[cite: 333, 334, 335, 336, 337, 338]
+
+**"Next"** लिख दीजिए — अगला **Algebra Mock 3 (Q.259 से Q.283 | 25 Qs)** दे दूँगा!
