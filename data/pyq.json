@@ -3,7 +3,7 @@
     "id": "ssc-cgl-2026-1325",
     "name": "SSC CGL 2026 Tier-1 (1325 PYQs)",
     "subtitle": "All 53 Shifts • Part 3 Chapter-wise Mocks",
-    "youtubeUrl": "https://youtu.be/ahfLxkdB-F0?si=PDJDYUmKuM7hUadW",
+    "youtubeUrl": "https://youtu.be/ahfLxkdB-F0?si=ucBC0fsdaNSdLgU_",
     "thumb": "",
     "chapters": [
       {
@@ -28,6 +28,41 @@
             "title": "Mock 1",
             "qCount": 25,
             "file": "./data/pyq/cgl26_alg_mock1.json"
+          },
+          {
+            "title": "Mock 2",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_alg_mock2.json"
+          },
+          {
+            "title": "Mock 3",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_alg_mock3.json"
+          },
+          {
+            "title": "Mock 4",
+            "qCount": 30,
+            "file": "./data/pyq/cgl26_alg_mock4.json"
+          }
+        ]
+      },
+      {
+        "name": "Trigonometry",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_trig_mock1.json"
+          },
+          {
+            "title": "Mock 2",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_trig_mock2.json"
+          },
+          {
+            "title": "Mock 3",
+            "qCount": 25,
+            "file": "./data/pyq/cgl26_trig_mock3.json"
           }
         ]
       }
