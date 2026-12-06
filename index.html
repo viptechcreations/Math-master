@@ -47,7 +47,11 @@
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
       <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">Σ</div>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-7 h-7">
+            <path d="M364 156V116H148l108 140-108 140h216v-40" fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
         <div>
           <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">Math <span class="text-indigo-600">Master</span></div>
           <div class="text-xs font-medium text-slate-500 mt-1">PYQ &amp; DPP Practice</div>
@@ -456,7 +460,7 @@
     const BATCHES_INDEX_URL = './data/batches.json', PYQ_INDEX_URL = './data/pyq.json', FORMULAS_URLS = ['./data/formulas.json', './formulas.json'], STORAGE_KEY = 'math_master_state_v6';
     const BATCH_GRADIENTS = ['from-indigo-600 via-purple-600 to-fuchsia-600', 'from-sky-600 via-blue-600 to-indigo-700', 'from-emerald-600 via-teal-600 to-cyan-600', 'from-amber-500 via-orange-600 to-rose-600'];
     const DEFAULT_BATCHES = [{ id: 'selection-vod-1', name: 'Selection VOD 1.0', thumb: './images/selection-vod-1.jpg', folder: './data/selection-vod-1' }];
-    const DEFAULT_PYQ = [{ id: 'ssc-cgl-2026-1325', name: 'SSC CGL 2026 Tier-1 (1325 PYQs)', subtitle: 'All 53 Shifts • Part 3 Chapter-wise 25-Q Mocks', youtubeUrl: 'https://www.youtube.com/live/HNlnM_dNaRY', thumb: '', chapters: [{ name: 'Number System', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_ns_mock1.json' }, { title: 'Mock 2', qCount: 22, file: './data/pyq/cgl26_ns_mock2.json' }] }, { name: 'Algebra', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_alg_mock1.json' }] }] }];
+    const DEFAULT_PYQ = [{ id: 'ssc-cgl-2026-1325', name: 'SSC CGL 2026 Tier-1 (1325 PYQs)', subtitle: 'All 53 Shifts • Part 3 Chapter-wise Mocks', youtubeUrl: 'https://www.youtube.com/live/HNlnM_dNaRY', thumb: '', chapters: [{ name: 'Number System', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_ns_mock1.json' }, { title: 'Mock 2', qCount: 22, file: './data/pyq/cgl26_ns_mock2.json' }] }, { name: 'Algebra', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_alg_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_alg_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_alg_mock3.json' }, { title: 'Mock 4', qCount: 30, file: './data/pyq/cgl26_alg_mock4.json' }] }, { name: 'Trigonometry', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_trig_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_trig_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_trig_mock3.json' }] }] }];
     const DEFAULT_FORMULAS = [{ id: 'fm-2d-1', topic: 'Mensuration 2D', title: 'Circle', front: 'Circle ($r$): Area & Circumference?', back: 'Area $= \\pi r^2$, Circumference $= 2\\pi r$', trick: '$r=7 \\Rightarrow C=44, A=154$' }];
 
     let batchesMeta = [], pyqSeriesData = [], pyqLoadedQuestionsMap = {}, dppData = [], formulasData = [];
@@ -492,6 +496,15 @@
       let t = 0; katexTimer = setInterval(() => { t += 150; if (run() || t >= 5000) { clearInterval(katexTimer); katexTimer = null; } }, 150);
     }
     window.renderMath = renderMath;
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
 
     function extractYouTubeId(s) { const str = String(s || '').trim(); if (/^[a-zA-Z0-9_-]{11}$/.test(str)) return str; const m = str.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/); return m ? m[1] : ''; }
     function getPyqThumbInfo(s) { const vid = extractYouTubeId(s.videoId || s.youtubeUrl || ''); if (s.thumb && s.thumb.trim()) return { url: s.thumb.trim(), vid }; return vid ? { url: `https://i.ytimg.com/vi/${vid}/maxresdefault.jpg`, vid } : { url: '', vid: '' }; }
@@ -706,12 +719,49 @@
         const filt = selectedDppChapter === 'All' ? b.items : b.items.filter(q => q.chapter === selectedDppChapter);
         const sm = new Map(); filt.forEach(item => { const k = `${item.chapter}__${item.set}`; if (!sm.has(k)) sm.set(k, { chapter: item.chapter, set: item.set, qs: [] }); sm.get(k).qs.push(item); });
         const arr = Array.from(sm.values()); document.getElementById('dppBatchSetCount').textContent = `${arr.length} sets`;
-        document.getElementById('dppSetsGrid').innerHTML = arr.map(s => `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-extrabold mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions</p></div><button type="button" onclick="openSetTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">⚡ Start Test</button></div>`).join('');
+
+        let cardsHtml = arr.map(s => `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-extrabold mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions</p></div><button type="button" onclick="openSetTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">⚡ Start Test</button></div>`).join('');
+
+        if (arr.length > 0) {
+          const mockLabel = selectedDppChapter === 'All' ? 'Complete Batch Mock' : `Complete ${selectedDppChapter} Mock`;
+          const mockQCount = Math.min(25, filt.length);
+          cardsHtml += `<div class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-white/20 text-white text-[11px] font-extrabold">🎲 RANDOM MIX</span><h4 class="text-lg font-extrabold mt-1.5">${escapeHtml(mockLabel)}</h4><p class="text-xs text-indigo-100 mt-0.5">${mockQCount} Random Qs • Har DPP se barabar sawal (${arr.length} DPPs)</p></div><button type="button" onclick="openChapterRandomMockSetup('${escapeJsStr(b.name)}','${escapeJsStr(selectedDppChapter)}')" class="w-full py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-xs shadow-sm">🎲 Start Chapter Mock</button></div>`;
+        }
+        document.getElementById('dppSetsGrid').innerHTML = cardsHtml;
       } else renderAnalysisView();
     }
     function openDppBatch(n) { selectedDppBatch = n; selectedDppChapter = 'All'; dppSubView = 'detail'; renderDppSection(); }
     function backToDppBatchLobby() { dppSubView = 'batches'; renderDppSection(); }
     function openSetTestSetup(b, c, s) { const qs = dppData.filter(d => d.batch === b && d.chapter === c && d.set === s); if (!qs.length) return; setupConfig = { title: `${c} — ${s}`, setKey: `${b}__${c}__${s}`, questions: qs, timerMode: 'sectional', minutes: 15, marking: 'ssc', source: 'dpp' }; openSetupModal(); }
+    function openChapterRandomMockSetup(b, ch) {
+      const filt = dppData.filter(d => d.batch === b && (ch === 'All' || d.chapter === ch));
+      if (!filt.length) return;
+      const bySet = new Map();
+      filt.forEach(q => {
+        const k = `${q.chapter}__${q.set}`;
+        if (!bySet.has(k)) bySet.set(k, []);
+        bySet.get(k).push(q);
+      });
+      const pools = shuffleArray(Array.from(bySet.values()).map(list => shuffleArray(list)));
+      const target = Math.min(25, filt.length);
+      const picked = [];
+      let round = 0;
+      while (picked.length < target) {
+        let added = false;
+        for (const pool of pools) {
+          if (round < pool.length && picked.length < target) {
+            picked.push(pool[round]);
+            added = true;
+          }
+        }
+        if (!added) break;
+        round++;
+      }
+      const finalQs = shuffleArray(picked);
+      const title = ch === 'All' ? `${b} — Complete Batch Mock` : `${ch} — Complete Chapter Mock`;
+      setupConfig = { title, setKey: `RAND__${b}__${ch}`, questions: finalQs, timerMode: 'sectional', minutes: 15, marking: 'ssc', source: 'dpp' };
+      openSetupModal();
+    }
     function openMistakeBankTestSetup() { const qs = progress.mistakes.map(findQuestionById).filter(q => q && q.options.length); if (!qs.length) return showToast('Mistake Bank is empty!', 'success'); setupConfig = { title: 'Mistake Bank', setKey: 'MISTAKE_BANK', questions: qs, timerMode: 'free', minutes: Math.max(5, qs.length), marking: 'ssc', source: 'dpp' }; openSetupModal(); }
 
     /* CBT */
