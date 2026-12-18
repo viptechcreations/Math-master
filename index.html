@@ -12,11 +12,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'], hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif'] } } } };
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
   </script>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
@@ -24,16 +33,109 @@
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMath)window.renderMath(document.body);"></script>
 
   <style>
-    body { background-color: #f8fafc; color: #0f172a; -webkit-tap-highlight-color: transparent; }
-    .view-panel { animation: fadeSlide 0.18s ease-out; }
-    @keyframes fadeSlide { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    :root {
+      --indigo-main: #4f46e5;
+      --purple-main: #7c3aed;
+    }
+    body {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.09) 0px, transparent 45%),
+        radial-gradient(at 100% 10%, rgba(124, 58, 237, 0.08) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(79, 70, 229, 0.06) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Smooth View & Stagger Animations */
+    .view-panel { animation: viewEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .stagger-1 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .stagger-3 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.19s both; }
+    .stagger-4 { animation: fadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal Pop */
+    .modal-pop { animation: modalPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Mentor Halo Ring & Float */
+    @keyframes ringSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .mentor-ring {
+      background: conic-gradient(from 0deg, #4f46e5, #7c3aed, #a855f7, #6366f1, #4f46e5);
+      animation: ringSpin 7s linear infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .float-slow { animation: floatSlow 4.2s ease-in-out infinite; }
+    .float-delay { animation: floatSlow 5.2s ease-in-out 1.2s infinite; }
+
+    /* Animated Gradient & Shimmer Button */
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .animated-gradient {
+      background-size: 200% 200%;
+      animation: gradShift 6s ease infinite;
+    }
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+      animation: shimmerSweep 3.2s infinite;
+    }
+    @keyframes shimmerSweep {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Glass & Interactive Card */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .card-lift {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(79, 70, 229, 0.16);
+    }
+    .card-lift:active { transform: translateY(0) scale(0.99); }
+
+    /* Utility & Math */
     .katex { font-size: 1.04em; color: inherit; }
     .katex-display { margin: 0.45em 0; overflow-x: auto; overflow-y: hidden; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .spin-icon { animation: spinSlow 0.65s linear infinite; }
-    @keyframes pulseUrgent { 0%, 100% { box-shadow: 0 0 0 0 rgba(225,29,72,0.45); } 50% { box-shadow: 0 0 0 7px rgba(225,29,72,0); } }
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(225, 29, 72, 0); }
+    }
     .timer-urgent { animation: pulseUrgent 1s infinite; }
     .perspective-1000 { perspective: 1000px; }
     .transform-style-3d { transform-style: preserve-3d; }
@@ -41,40 +143,43 @@
     .rotate-y-180 { transform: rotateY(180deg); }
   </style>
 </head>
-<body class="min-h-screen font-sans antialiased flex flex-col pb-24 md:pb-12">
+<body class="min-h-screen font-sans antialiased flex flex-col pb-28 md:pb-14">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-sm">
+  <!-- GLASS HEADER -->
+  <header class="sticky top-0 z-30 glass-header border-b border-slate-200/80 shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 text-left shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-sm">
+      <button type="button" onclick="switchTab('home')" class="group flex items-center gap-2.5 text-left shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-7 h-7">
             <path d="M364 156V116H148l108 140-108 140h216v-40" fill="none" stroke="#ffffff" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <div>
-          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">Math <span class="text-indigo-600">Master</span></div>
-          <div class="text-xs font-medium text-slate-500 mt-1">PYQ &amp; DPP Practice</div>
+          <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">
+            Math <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Master</span>
+          </div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-1">PYQ &amp; DPP Practice Arena</div>
         </div>
       </button>
 
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70">
-        <button type="button" onclick="switchTab('home')" data-nav="home" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold">Home</button>
-        <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold">PYQ</button>
-        <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold">DPP</button>
-        <a href="./marathons.html" class="px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/70">🔥 Marathons</a>
-        <button type="button" onclick="switchTab('saved')" data-nav="saved" class="desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold">
-          <span>Saved</span><span id="navSavedBadge" class="hidden text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600">0</span>
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/80">
+        <button type="button" onclick="switchTab('home')" data-nav="home" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Home</button>
+        <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">PYQ</button>
+        <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">DPP</button>
+        <a href="./marathons.html" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition-all">🔥 Marathons</a>
+        <button type="button" onclick="switchTab('saved')" data-nav="saved" class="desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+          <span>Saved</span>
+          <span id="navSavedBadge" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600">0</span>
         </button>
       </nav>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <div class="inline-flex items-center bg-slate-100 p-0.5 sm:p-1 rounded-xl border border-slate-200 text-[11px] sm:text-xs font-bold">
-          <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg">EN</button>
-          <button type="button" onclick="setLanguage('hi')" data-lang="hi" class="lang-btn px-2 py-1 rounded-lg">HI</button>
-          <button type="button" onclick="setLanguage('both')" data-lang="both" class="lang-btn px-2 py-1 rounded-lg">Both</button>
+        <div class="inline-flex items-center bg-slate-100/90 p-0.5 sm:p-1 rounded-xl border border-slate-200 text-[11px] sm:text-xs font-bold">
+          <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-1 rounded-lg transition-all">EN</button>
+          <button type="button" onclick="setLanguage('hi')" data-lang="hi" class="lang-btn px-2 py-1 rounded-lg transition-all">HI</button>
+          <button type="button" onclick="setLanguage('both')" data-lang="both" class="lang-btn px-2 py-1 rounded-lg transition-all">Both</button>
         </div>
-        <button type="button" onclick="fetchAllRemoteData(true)" title="Refresh" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200 flex items-center justify-center">
+        <button type="button" onclick="fetchAllRemoteData(true)" title="Refresh Data" class="w-9 h-9 rounded-xl bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200 shadow-xs flex items-center justify-center transition-all active:scale-95">
           <span id="refreshIcon" class="text-sm font-bold">↻</span>
         </button>
       </div>
@@ -82,62 +187,142 @@
   </header>
 
   <!-- MAIN -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-6">
+  <main class="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-7">
 
-    <!-- VIEW 1: HOME -->
+    <!-- VIEW 1: REDESIGNED HOME -->
     <section id="view-home" class="view-panel space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-100">
-            🔥 <span id="heroStreakCount">1</span> Day Streak • SSC / CDS Math Prep
+
+      <!-- HERO SECTION WITH MENTOR PHOTO -->
+      <div class="stagger-1 relative overflow-hidden rounded-3xl bg-white border border-indigo-100/90 shadow-[0_12px_40px_-14px_rgba(79,70,229,0.2)] p-5 sm:p-8">
+        <!-- Decorative Ambient Blobs & Floating Math Symbols -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gradient-to-br from-indigo-500/15 to-purple-500/20 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-gradient-to-tr from-indigo-400/10 to-purple-400/15 blur-3xl"></div>
+        <span class="pointer-events-none select-none hidden sm:block absolute top-5 right-8 text-5xl font-black text-indigo-600/[0.06] float-slow">Σ</span>
+        <span class="pointer-events-none select-none hidden sm:block absolute bottom-4 right-56 text-4xl font-black text-purple-600/[0.07] float-delay">π</span>
+        <span class="pointer-events-none select-none hidden md:block absolute top-1/2 left-1/2 text-4xl font-black text-indigo-500/[0.05] float-slow">√x</span>
+
+        <div class="relative z-10 flex flex-col-reverse sm:flex-row items-center justify-between gap-6 sm:gap-8">
+          <!-- Left Text & CTAs -->
+          <div class="flex-1 text-center sm:text-left space-y-3.5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50/90 border border-indigo-100 text-indigo-700 text-xs font-extrabold shadow-xs">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-indigo-600"></span>
+              </span>
+              🔥 <span id="heroStreakCount">1</span> Day Streak • SSC CGL / CDS 2026
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 leading-[1.15]">
+              Master Maths with <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent animated-gradient">Speed &amp; Tricks</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto sm:mx-0 leading-relaxed">
+              Solve chapter-wise <strong>25-Q PYQ Mocks</strong> with <strong>⚡ Ultra Calci Tricks</strong>, drill <strong>Timed DPP Sets</strong> &amp; <strong>Random Chapter Mocks</strong>, and flip 3D <strong>Formula Flashcards</strong>.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-1">
+              <button type="button" onclick="switchTab('pyq')" class="btn-shimmer px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 active:scale-95">
+                ⚡ Start PYQ Mocks
+              </button>
+              <button type="button" onclick="switchTab('dpp')" class="px-4 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-extrabold text-sm transition-all hover:-translate-y-0.5 active:scale-95">
+                📚 DPP Tests
+              </button>
+              <button type="button" onclick="openMistakeBankTestSetup()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 font-bold text-sm transition-all active:scale-95">
+                🛡️ Mistakes
+              </button>
+            </div>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">PYQ &amp; CBT DPP Arena</h1>
-          <p class="text-sm text-slate-600 max-w-xl">Practice chapter-wise <strong>25-Q PYQ Mocks</strong> with <strong>⚡ Ultra Calci Tricks</strong>, flip through <strong>Formula Flashcards</strong>, and attempt timed <strong>DPP Tests</strong>.</p>
-        </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <button type="button" onclick="switchTab('pyq')" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm">PYQ Mocks</button>
-          <button type="button" onclick="switchTab('dpp')" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">DPP Tests</button>
+
+          <!-- Right Mentor Photo Showcase -->
+          <div class="shrink-0 flex flex-col items-center">
+            <div class="relative float-slow">
+              <!-- Outer Animated Gradient Halo -->
+              <div class="mentor-ring w-36 h-36 sm:w-44 sm:h-44 rounded-full p-[3.5px] shadow-xl shadow-indigo-500/25">
+                <div class="w-full h-full rounded-full bg-white p-1 overflow-hidden">
+                  <img
+                    src="./images/mentor.png"
+                    alt="Math Master Mentor"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./mentor.png';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+                    class="w-full h-full rounded-full object-cover object-top"
+                  />
+                  <div class="hidden w-full h-full rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-white flex items-center justify-center font-black text-5xl">Σ</div>
+                </div>
+              </div>
+              <!-- Verified Badge -->
+              <div class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-white border-2 border-white shadow-md flex items-center justify-center text-xs font-black">✓</div>
+              <!-- Floating Tag -->
+              <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-extrabold tracking-wide shadow-md border border-white/20">
+                ⚡ Ultra Calci Arena
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <a href="./marathons.html" class="block rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 text-white shadow-sm hover:shadow-md transition-all">
-        <div class="flex items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20">🔥 YouTube Live Mocks</span>
-            <h2 class="text-base sm:text-lg font-extrabold">Marathon Mocks — SSC &amp; CDS</h2>
-            <p class="text-xs text-indigo-100">Full-length YouTube Math Marathons • Per-Question Timer • Practice, SSC &amp; CDS Modes</p>
+      <!-- MARATHON BANNER -->
+      <a href="./marathons.html" class="stagger-2 group block relative overflow-hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 animated-gradient text-white shadow-md shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              🔥 YouTube Live Mocks
+            </div>
+            <h2 class="text-base sm:text-xl font-black tracking-tight">Marathon Mocks — SSC &amp; CDS</h2>
+            <p class="text-xs text-indigo-100/95">Full-length YouTube Math Marathons • Per-Question Timer • Practice, SSC &amp; CDS Modes</p>
           </div>
-          <span class="shrink-0 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center font-extrabold text-lg">→</span>
+          <span class="shrink-0 w-11 h-11 rounded-2xl bg-white/20 group-hover:bg-white group-hover:text-indigo-700 flex items-center justify-center font-black text-lg transition-all duration-200 group-hover:translate-x-1">→</span>
         </div>
       </a>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <div onclick="switchTab('pyq')" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm hover:border-indigo-300 cursor-pointer">
-          <div class="flex justify-between mb-2"><span class="text-xs font-semibold text-slate-500">PYQ Mocks</span><span>📄</span></div>
-          <div id="statPyqMocksCount" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
-          <p id="statPyqSeries" class="text-[11px] font-semibold text-indigo-600 mt-1">0 PYQ series ready</p>
+      <!-- BENTO STATS GRID -->
+      <div class="stagger-3 grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div onclick="switchTab('pyq')" class="card-lift cursor-pointer relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">PYQ Mocks</span>
+            <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm">📄</span>
+          </div>
+          <div id="statPyqMocksCount" class="text-2xl sm:text-3xl font-black text-slate-900">0</div>
+          <p id="statPyqSeries" class="text-[11px] font-bold text-indigo-600 mt-1">0 PYQ series ready</p>
         </div>
-        <div onclick="switchTab('dpp')" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm hover:border-emerald-300 cursor-pointer">
-          <div class="flex justify-between mb-2"><span class="text-xs font-semibold text-slate-500">DPP Questions</span><span>⚡</span></div>
-          <div class="text-2xl sm:text-3xl font-extrabold text-slate-900"><span id="statDppAttempted">0</span><span id="statDppTotal" class="text-sm font-semibold text-slate-400">/0</span></div>
-          <p id="statDppBatches" class="text-[11px] font-semibold text-emerald-600 mt-1">0 batches ready</p>
+
+        <div onclick="switchTab('dpp')" class="card-lift cursor-pointer relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 hover:border-purple-300 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">DPP Questions</span>
+            <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm">⚡</span>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-slate-900">
+            <span id="statDppAttempted">0</span><span id="statDppTotal" class="text-sm font-bold text-slate-400">/0</span>
+          </div>
+          <p id="statDppBatches" class="text-[11px] font-bold text-purple-600 mt-1">0 batches ready</p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm">
-          <div class="flex justify-between mb-2"><span class="text-xs font-semibold text-slate-500">Overall Accuracy</span><span>🎯</span></div>
-          <div id="statAccuracy" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0%</div>
-          <p id="statTestsTaken" class="text-[11px] font-medium text-slate-500 mt-1">0 tests completed</p>
+
+        <div class="card-lift relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">Overall Accuracy</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-sm">🎯</span>
+          </div>
+          <div id="statAccuracy" class="text-2xl sm:text-3xl font-black text-slate-900">0%</div>
+          <p id="statTestsTaken" class="text-[11px] font-semibold text-slate-500 mt-1">0 tests completed</p>
         </div>
-        <div onclick="openSavedOn('mistakes')" class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm hover:border-rose-300 cursor-pointer">
-          <div class="flex justify-between mb-2"><span class="text-xs font-semibold text-slate-500">Mistake Bank</span><span>🛡️</span></div>
-          <div id="statMistakeCount" class="text-2xl sm:text-3xl font-extrabold text-slate-900">0</div>
-          <p class="text-[11px] font-semibold text-rose-600 mt-1">Tap to revise</p>
+
+        <div onclick="openSavedOn('mistakes')" class="card-lift cursor-pointer relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 hover:border-rose-300 p-4 sm:p-5 shadow-xs">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-slate-500">Mistake Bank</span>
+            <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-sm">🛡️</span>
+          </div>
+          <div id="statMistakeCount" class="text-2xl sm:text-3xl font-black text-slate-900">0</div>
+          <p class="text-[11px] font-bold text-rose-600 mt-1">Tap to revise →</p>
         </div>
       </div>
 
-      <div class="space-y-3">
+      <!-- FORMULA VAULT -->
+      <div class="stagger-4 space-y-3.5">
         <div class="flex items-center justify-between">
-          <div><h2 class="text-lg font-extrabold text-slate-900">Formula Vault</h2><p class="text-xs text-slate-500">Tap any topic for 3D flashcards</p></div>
-          <span id="vaultTotalPill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">0 Formulas</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-slate-900">Formula Vault</h2>
+            <p class="text-xs text-slate-500">Tap any topic for interactive 3D flashcards</p>
+          </div>
+          <span id="vaultTotalPill" class="text-[11px] font-extrabold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">0 Formulas</span>
         </div>
         <div id="formulaVaultGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
       </div>
@@ -146,30 +331,33 @@
     <!-- VIEW 2: PYQ (SERIES -> CHAPTERS -> 25-Q MOCKS) -->
     <section id="view-pyq" class="view-panel hidden space-y-5">
       <div id="pyqLobbyPanel" class="space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm">
-          <h2 class="text-xl font-extrabold text-slate-900">PYQ Chapter-wise Mocks</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Select an exam series → choose a chapter → attempt 25-question timed mocks</p>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Exam Archive</span>
+            <h2 class="text-xl font-black text-slate-900 mt-0.5">PYQ Chapter-wise Mocks</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select an exam series → choose a chapter → attempt 25-question timed mocks</p>
+          </div>
         </div>
         <div id="pyqSeriesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
       </div>
 
       <div id="pyqChaptersPanel" class="hidden space-y-5">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="backToPyqLobby()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm">← All PYQ Series</button>
-          <span id="pyqChapterCountBadge" class="text-xs font-bold text-slate-500">0 Chapters</span>
+          <button type="button" onclick="backToPyqLobby()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">← All PYQ Series</button>
+          <span id="pyqChapterCountBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">0 Chapters</span>
         </div>
-        <div id="pyqSeriesBanner" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden"></div>
+        <div id="pyqSeriesBanner" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden"></div>
         <div id="pyqChaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <div id="pyqMocksPanel" class="hidden space-y-5">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="backToPyqChapters()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm">← All Chapters</button>
-          <span id="pyqMockCountBadge" class="text-xs font-bold text-slate-500">0 Mocks</span>
+          <button type="button" onclick="backToPyqChapters()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">← All Chapters</button>
+          <span id="pyqMockCountBadge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">0 Mocks</span>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs">
           <span id="pyqSelectedSeriesSub" class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Series</span>
-          <h2 id="pyqSelectedChapterTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">Chapter</h2>
+          <h2 id="pyqSelectedChapterTitle" class="text-lg sm:text-xl font-black text-slate-900 mt-0.5">Chapter</h2>
         </div>
         <div id="pyqMocksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -178,57 +366,63 @@
     <!-- VIEW 3: DPP & ANALYSIS -->
     <section id="view-dpp" class="view-panel hidden space-y-5">
       <div id="dppBatchLobbyPanel" class="space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div><h2 class="text-xl font-extrabold text-slate-900">DPP Practice Batches</h2><p class="text-xs text-slate-500 mt-0.5">Select a batch to open its chapter-wise DPP sets</p></div>
-          <button type="button" onclick="openMistakeBankTestSetup()" class="self-start sm:self-auto px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">Mistake Bank (<span id="lobbyMistakeCount">0</span>)</button>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Daily Practice</span>
+            <h2 class="text-xl font-black text-slate-900 mt-0.5">DPP Practice Batches</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select a batch to open its chapter-wise DPP sets &amp; random mocks</p>
+          </div>
+          <button type="button" onclick="openMistakeBankTestSetup()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition-all">🛡️ Mistake Bank (<span id="lobbyMistakeCount">0</span>)</button>
         </div>
         <div id="dppBatchGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"></div>
       </div>
 
       <div id="dppBatchDetailPanel" class="hidden space-y-5">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="backToDppBatchLobby()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm">← All Batches</button>
-          <span id="dppBatchSetCount" class="text-xs font-bold text-slate-500">0 sets</span>
+          <button type="button" onclick="backToDppBatchLobby()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">← All Batches</button>
+          <span id="dppBatchSetCount" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">0 sets</span>
         </div>
-        <div id="dppBatchBanner" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden"></div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-2">
-          <div class="text-[11px] font-bold uppercase text-slate-400">Chapter</div>
-          <div id="dppBatchChapterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        <div id="dppBatchBanner" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden"></div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-2.5">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Filter by Chapter</div>
+          <div id="dppBatchChapterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
         <div id="dppSetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
 
       <div id="dppAnalysisPanel" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">Post-Test Analysis</span>
-            <h2 id="analysisTitle" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Test Analysis</h2>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-extrabold border border-emerald-200">Post-Test Analysis</span>
+            <h2 id="analysisTitle" class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Test Analysis</h2>
             <p id="analysisSubtitle" class="text-xs text-slate-500"></p>
           </div>
           <div class="flex gap-2.5 shrink-0">
-            <button type="button" onclick="retakeLastTest()" class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm">Retake</button>
-            <button type="button" onclick="exitAnalysisView()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs sm:text-sm">Back</button>
+            <button type="button" onclick="retakeLastTest()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs sm:text-sm shadow-sm">Retake</button>
+            <button type="button" onclick="exitAnalysisView()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm">Back</button>
           </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4"><div class="text-xs font-semibold text-slate-500">Score</div><div id="anScore" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div><div id="anMaxScore" class="text-[11px] text-slate-400">out of 0</div></div>
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4"><div class="text-xs font-semibold text-slate-500">Accuracy</div><div id="anAccuracy" class="text-2xl font-extrabold text-emerald-600 mt-1">0%</div><div id="anAttempted" class="text-[11px] text-slate-400">0 attempted</div></div>
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4"><div class="text-xs font-semibold text-slate-500">C / W / S</div><div class="flex gap-2 mt-1.5 text-base font-extrabold"><span class="text-emerald-600"><span id="anCorrect">0</span>✓</span><span class="text-rose-600"><span id="anWrong">0</span>✗</span><span class="text-slate-400"><span id="anSkipped">0</span>–</span></div></div>
-          <div class="bg-white rounded-2xl border border-slate-200/90 p-4"><div class="text-xs font-semibold text-slate-500">Total Time</div><div id="anTotalTime" class="text-2xl font-extrabold text-slate-900 mt-1 font-mono">00:00</div><div id="anAvgTime" class="text-[11px] text-amber-600">Avg 0s / Q</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs"><div class="text-xs font-semibold text-slate-500">Score</div><div id="anScore" class="text-2xl font-black text-indigo-600 mt-1">0</div><div id="anMaxScore" class="text-[11px] text-slate-400">out of 0</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs"><div class="text-xs font-semibold text-slate-500">Accuracy</div><div id="anAccuracy" class="text-2xl font-black text-emerald-600 mt-1">0%</div><div id="anAttempted" class="text-[11px] text-slate-400">0 attempted</div></div>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs"><div class="text-xs font-semibold text-slate-500">C / W / S</div><div class="flex gap-2 mt-1.5 text-base font-black"><span class="text-emerald-600"><span id="anCorrect">0</span>✓</span><span class="text-rose-600"><span id="anWrong">0</span>✗</span><span class="text-slate-400"><span id="anSkipped">0</span>–</span></div></div>
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs"><div class="text-xs font-semibold text-slate-500">Total Time</div><div id="anTotalTime" class="text-2xl font-black text-slate-900 mt-1 font-mono">00:00</div><div id="anAvgTime" class="text-[11px] text-amber-600">Avg 0s / Q</div></div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div onclick="jumpToReview('fastest')" class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 flex justify-between items-center cursor-pointer">
-              <div><div class="text-[11px] font-extrabold text-emerald-800">FASTEST</div><div id="anFastest" class="text-sm font-extrabold">Q1 • 0s</div></div><span class="text-xs font-bold text-emerald-700">Jump →</span>
+            <div onclick="jumpToReview('fastest')" class="rounded-xl bg-emerald-50/70 hover:bg-emerald-50 border border-emerald-200 p-3.5 flex justify-between items-center cursor-pointer transition-all">
+              <div><div class="text-[11px] font-extrabold text-emerald-800">FASTEST</div><div id="anFastest" class="text-sm font-black">Q1 • 0s</div></div><span class="text-xs font-bold text-emerald-700">Jump →</span>
             </div>
-            <div onclick="jumpToReview('slowest')" class="rounded-xl bg-rose-50/70 border border-rose-200 p-3.5 flex justify-between items-center cursor-pointer">
-              <div><div class="text-[11px] font-extrabold text-rose-800">SLOWEST</div><div id="anSlowest" class="text-sm font-extrabold">Q1 • 0s</div></div><span class="text-xs font-bold text-rose-700">Jump →</span>
+            <div onclick="jumpToReview('slowest')" class="rounded-xl bg-rose-50/70 hover:bg-rose-50 border border-rose-200 p-3.5 flex justify-between items-center cursor-pointer transition-all">
+              <div><div class="text-[11px] font-extrabold text-rose-800">SLOWEST</div><div id="anSlowest" class="text-sm font-black">Q1 • 0s</div></div><span class="text-xs font-bold text-rose-700">Jump →</span>
             </div>
           </div>
           <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden flex">
-            <div id="barCorrect" class="h-full bg-emerald-500"></div><div id="barWrong" class="h-full bg-rose-500"></div><div id="barSkipped" class="h-full bg-slate-400"></div>
+            <div id="barCorrect" class="h-full bg-emerald-500 transition-all duration-500"></div>
+            <div id="barWrong" class="h-full bg-rose-500 transition-all duration-500"></div>
+            <div id="barSkipped" class="h-full bg-slate-400 transition-all duration-500"></div>
           </div>
           <div class="flex flex-wrap justify-between gap-2 text-xs font-semibold">
             <span class="text-emerald-700">Correct: <strong id="lblTimeCorrect">0s</strong></span>
@@ -240,7 +434,7 @@
         <div class="space-y-4">
           <div class="bg-white rounded-2xl border border-slate-200/90 p-4 flex flex-wrap justify-between gap-3">
             <div id="analysisFilterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-            <button type="button" id="sortSlowestBtn" onclick="toggleAnalysisSort()" class="px-3 py-1.5 rounded-xl border text-xs font-bold bg-white border-slate-200 text-slate-600">Sort by Slowest</button>
+            <button type="button" id="sortSlowestBtn" onclick="toggleAnalysisSort()" class="px-3 py-1.5 rounded-xl border text-xs font-bold bg-white border-slate-200 text-slate-600 hover:border-indigo-300">Sort by Slowest</button>
           </div>
           <div id="analysisReviewList" class="space-y-4"></div>
         </div>
@@ -249,51 +443,55 @@
 
     <!-- VIEW 4: SAVED -->
     <section id="view-saved" class="view-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div><h2 class="text-xl font-extrabold text-slate-900">Saved Vault</h2><p class="text-xs text-slate-500">Revise your Mistake Bank and Bookmarks</p></div>
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Personal Revision</span>
+          <h2 class="text-xl font-black text-slate-900 mt-0.5">Saved Vault</h2>
+          <p class="text-xs text-slate-500">Revise your Mistake Bank and Bookmarks</p>
+        </div>
         <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
-          <button type="button" onclick="setSavedSubTab('mistakes')" data-savedtab="mistakes" class="saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-bold">Mistakes (<span id="savedMistakeCount">0</span>)</button>
-          <button type="button" onclick="setSavedSubTab('bookmarks')" data-savedtab="bookmarks" class="saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-bold">Bookmarks (<span id="savedBookmarkCount">0</span>)</button>
+          <button type="button" onclick="setSavedSubTab('mistakes')" data-savedtab="mistakes" class="saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all">Mistakes (<span id="savedMistakeCount">0</span>)</button>
+          <button type="button" onclick="setSavedSubTab('bookmarks')" data-savedtab="bookmarks" class="saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all">Bookmarks (<span id="savedBookmarkCount">0</span>)</button>
         </div>
       </div>
       <div id="mistakeActionBanner" class="hidden bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div><h3 class="text-sm font-extrabold text-rose-950">Re-test Your Mistake Bank</h3><p class="text-xs text-rose-700">Correctly solved questions are cleared automatically.</p></div>
-        <button type="button" onclick="openMistakeBankTestSetup()" class="px-4 py-2.5 rounded-xl bg-rose-600 text-white font-bold text-xs">Practice Mistakes</button>
+        <button type="button" onclick="openMistakeBankTestSetup()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-xs">Practice Mistakes</button>
       </div>
       <div id="savedListContainer" class="space-y-4"></div>
     </section>
   </main>
 
-  <!-- MOBILE NAV -->
-  <nav id="bottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1.5 py-1.5 flex items-center justify-around shadow-lg">
-    <button type="button" onclick="switchTab('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center px-2.5 py-1 rounded-xl"><span class="text-lg">🏠</span><span class="text-[11px] font-bold">Home</span></button>
-    <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="mobile-nav-btn flex flex-col items-center px-2.5 py-1 rounded-xl"><span class="text-lg">📄</span><span class="text-[11px] font-bold">PYQ</span></button>
-    <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="mobile-nav-btn flex flex-col items-center px-2.5 py-1 rounded-xl"><span class="text-lg">⚡</span><span class="text-[11px] font-bold">DPP</span></button>
-    <a href="./marathons.html" class="flex flex-col items-center px-2.5 py-1 rounded-xl text-slate-500"><span class="text-lg">🔥</span><span class="text-[11px] font-bold">Marathons</span></a>
-    <button type="button" onclick="switchTab('saved')" data-nav="saved" class="mobile-nav-btn relative flex flex-col items-center px-2.5 py-1 rounded-xl"><span class="text-lg">🔖</span><span class="text-[11px] font-bold">Saved</span><span id="mobileSavedDot" class="hidden absolute top-1 right-2 w-2 h-2 rounded-full bg-rose-500"></span></button>
+  <!-- FLOATING MOBILE BOTTOM NAV -->
+  <nav id="bottomNav" class="md:hidden fixed bottom-3 inset-x-3 z-30 glass-header border border-slate-200/90 rounded-2xl px-1.5 py-1.5 flex items-center justify-around shadow-[0_8px_30px_rgba(15,23,42,0.12)]">
+    <button type="button" onclick="switchTab('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">🏠</span><span class="text-[10px] font-extrabold mt-0.5">Home</span></button>
+    <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">📄</span><span class="text-[10px] font-extrabold mt-0.5">PYQ</span></button>
+    <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">⚡</span><span class="text-[10px] font-extrabold mt-0.5">DPP</span></button>
+    <a href="./marathons.html" class="flex flex-col items-center px-3 py-1.5 rounded-xl text-slate-500"><span class="text-base">🔥</span><span class="text-[10px] font-extrabold mt-0.5">Live</span></a>
+    <button type="button" onclick="switchTab('saved')" data-nav="saved" class="mobile-nav-btn relative flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">🔖</span><span class="text-[10px] font-extrabold mt-0.5">Saved</span><span id="mobileSavedDot" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
   </nav>
 
   <!-- LIVE CBT OVERLAY -->
   <div id="cbtOverlay" class="hidden fixed inset-0 z-40 bg-slate-50 flex flex-col">
-    <div class="bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2 shadow-sm shrink-0">
+    <div class="bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2 shadow-xs shrink-0">
       <div class="min-w-0">
         <div id="cbtTitle" class="font-extrabold text-sm sm:text-base text-slate-900 truncate">Mock Test</div>
         <div class="text-[11px] font-semibold text-slate-500"><span id="cbtMarkingTag" class="text-indigo-600">+2 / -0.5</span> • <span id="cbtModeTag">Sectional</span></div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         <div id="cbtTimerBadge" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-extrabold">⏱ <span id="cbtTimerText">00:00</span></div>
-        <button type="button" onclick="togglePaletteDrawer(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">☰ Palette</button>
-        <button type="button" onclick="openSubmitModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm">Submit</button>
+        <button type="button" onclick="togglePaletteDrawer(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">☰ Palette</button>
+        <button type="button" onclick="openSubmitModal()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">Submit</button>
       </div>
     </div>
-    <div class="w-full h-1 bg-slate-200 shrink-0"><div id="cbtProgressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div></div>
+    <div class="w-full h-1.5 bg-slate-200 shrink-0"><div id="cbtProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300" style="width: 0%"></div></div>
 
     <div class="flex-1 overflow-y-auto px-3.5 sm:px-6 py-5">
-      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
         <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">Q <span id="cbtQNum">1</span> / <span id="cbtQTotal">1</span></span>
-            <span id="cbtMarkedPill" class="hidden px-2.5 py-1 rounded-lg bg-purple-100 text-purple-700 text-[11px] font-bold">Marked</span>
+            <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-extrabold">Q <span id="cbtQNum">1</span> / <span id="cbtQTotal">1</span></span>
+            <span id="cbtMarkedPill" class="hidden px-2.5 py-1 rounded-xl bg-purple-100 text-purple-700 text-[11px] font-bold">Marked</span>
           </div>
           <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold">
             <button type="button" onclick="setLanguage('en')" data-lang="en" class="lang-btn px-2 py-0.5 rounded-md">EN</button>
@@ -305,7 +503,7 @@
         <div id="cbtQuestionBox" class="space-y-3 min-h-[56px]"></div>
         <div id="cbtOptionsBox" class="grid grid-cols-1 gap-2.5"></div>
 
-        <!-- CONDITIONAL ULTRA CALCI TRICK BUTTON & BOX -->
+        <!-- CONDITIONAL ULTRA CALCI TRICK -->
         <div id="cbtTrickWrap" class="hidden pt-2 space-y-2.5">
           <button type="button" onclick="toggleCbtTrick()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs transition-all active:scale-95">
             <span>⚡</span><span id="cbtTrickBtnText">Show Ultra Calci Trick</span>
@@ -318,18 +516,18 @@
     <div class="bg-white border-t border-slate-200 px-3.5 sm:px-6 py-3 shrink-0">
       <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
         <div class="flex gap-2">
-          <button type="button" onclick="toggleCbtMark()" class="px-3 py-2 rounded-xl bg-purple-50 border border-purple-200 text-purple-700 font-bold text-xs"><span id="cbtMarkBtnLabel">Mark Review</span></button>
-          <button type="button" onclick="clearCbtAnswer()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">Clear</button>
+          <button type="button" onclick="toggleCbtMark()" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 font-bold text-xs"><span id="cbtMarkBtnLabel">Mark Review</span></button>
+          <button type="button" onclick="clearCbtAnswer()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Clear</button>
         </div>
         <div class="flex gap-2 ml-auto">
           <button type="button" id="cbtPrevBtn" onclick="cbtPrev()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm disabled:opacity-40">← Prev</button>
-          <button type="button" id="cbtNextBtn" onclick="cbtSaveAndNext()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm"><span id="cbtNextLabel">Save &amp; Next</span> →</button>
+          <button type="button" id="cbtNextBtn" onclick="cbtSaveAndNext()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs sm:text-sm shadow-sm"><span id="cbtNextLabel">Save &amp; Next</span> →</button>
         </div>
       </div>
     </div>
 
     <!-- PALETTE DRAWER -->
-    <div id="paletteDrawerBackdrop" onclick="togglePaletteDrawer(false)" class="hidden fixed inset-0 z-50 bg-slate-900/40 flex justify-end">
+    <div id="paletteDrawerBackdrop" onclick="togglePaletteDrawer(false)" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end">
       <div onclick="event.stopPropagation()" class="w-full max-w-xs bg-white h-full shadow-2xl flex flex-col">
         <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
           <div><h3 class="font-extrabold text-slate-900">Question Palette</h3><p id="paletteSummaryText" class="text-xs font-semibold text-emerald-600">0 Answered</p></div>
@@ -342,19 +540,19 @@
   </div>
 
   <!-- SETUP MODAL -->
-  <div id="setupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden">
+  <div id="setupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-lg overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-        <div><span class="text-[11px] font-extrabold uppercase text-indigo-600">Test Setup</span><h3 id="setupModalTitle" class="text-lg font-extrabold text-slate-900">Mock Test</h3></div>
+        <div><span class="text-[11px] font-extrabold uppercase text-indigo-600">Test Setup</span><h3 id="setupModalTitle" class="text-lg font-black text-slate-900">Mock Test</h3></div>
         <button type="button" onclick="closeSetupModal()" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
       </div>
       <div class="p-5 space-y-4">
-        <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold">
-          <span>Questions: <strong id="setupQCount">0</strong></span><span class="text-indigo-600 font-bold">⚡ Ultra Calci Trick enabled</span>
+        <div class="flex justify-between px-3.5 py-2.5 rounded-xl bg-indigo-50/70 border border-indigo-100 text-xs font-semibold">
+          <span>Questions: <strong id="setupQCount">0</strong></span><span class="text-indigo-700 font-extrabold">⚡ Ultra Calci Trick enabled</span>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" id="btnModeFree" onclick="selectSetupTimerMode('free')" class="text-left p-3 rounded-xl border-2"><div class="font-extrabold text-sm">Free Mode</div><div class="text-[11px] text-slate-500">No time limit</div></button>
-          <button type="button" id="btnModeSectional" onclick="selectSetupTimerMode('sectional')" class="text-left p-3 rounded-xl border-2"><div class="font-extrabold text-sm">Sectional Timer</div><div class="text-[11px] text-slate-500">Countdown</div></button>
+          <button type="button" id="btnModeFree" onclick="selectSetupTimerMode('free')" class="text-left p-3 rounded-xl border-2 transition-all"><div class="font-extrabold text-sm">Free Mode</div><div class="text-[11px] text-slate-500">No time limit</div></button>
+          <button type="button" id="btnModeSectional" onclick="selectSetupTimerMode('sectional')" class="text-left p-3 rounded-xl border-2 transition-all"><div class="font-extrabold text-sm">Sectional Timer</div><div class="text-[11px] text-slate-500">Countdown</div></button>
         </div>
         <div id="sectionalPresetsBox" class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2.5">
           <div class="flex flex-wrap gap-2">
@@ -366,25 +564,25 @@
           <div class="flex items-center gap-2"><span class="text-xs font-semibold">Custom:</span><input id="customMinInput" type="number" min="1" max="180" value="15" oninput="onCustomMinutes(this.value)" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1 text-sm font-bold" /><span class="text-xs">min</span></div>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" id="btnMarkSsc" onclick="selectSetupMarking('ssc')" class="p-3 rounded-xl border-2 text-left font-extrabold text-sm">SSC (+2 / -0.5)</button>
-          <button type="button" id="btnMarkSimple" onclick="selectSetupMarking('simple')" class="p-3 rounded-xl border-2 text-left font-extrabold text-sm">Simple (+1 / 0)</button>
+          <button type="button" id="btnMarkSsc" onclick="selectSetupMarking('ssc')" class="p-3 rounded-xl border-2 text-left font-extrabold text-sm transition-all">SSC (+2 / -0.5)</button>
+          <button type="button" id="btnMarkSimple" onclick="selectSetupMarking('simple')" class="p-3 rounded-xl border-2 text-left font-extrabold text-sm transition-all">Simple (+1 / 0)</button>
         </div>
       </div>
       <div class="px-5 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2.5">
         <button type="button" onclick="closeSetupModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold text-sm">Cancel</button>
-        <button type="button" onclick="beginCbtTest()" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-sm">Begin Test →</button>
+        <button type="button" onclick="beginCbtTest()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-sm shadow-sm">Begin Test →</button>
       </div>
     </div>
   </div>
 
   <!-- SUBMIT MODAL -->
-  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
-      <h3 class="text-lg font-extrabold text-slate-900">Submit Test?</h3>
+  <div id="submitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="modal-pop bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md p-6 space-y-4">
+      <h3 class="text-lg font-black text-slate-900">Submit Test?</h3>
       <div class="grid grid-cols-3 gap-2.5 text-center">
-        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3"><div id="confAnswered" class="text-xl font-extrabold text-emerald-700">0</div><div class="text-[11px] font-bold">Answered</div></div>
-        <div class="rounded-xl bg-purple-50 border border-purple-200 p-3"><div id="confMarked" class="text-xl font-extrabold text-purple-700">0</div><div class="text-[11px] font-bold">Marked</div></div>
-        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3"><div id="confUnanswered" class="text-xl font-extrabold text-rose-700">0</div><div class="text-[11px] font-bold">Unanswered</div></div>
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3"><div id="confAnswered" class="text-xl font-black text-emerald-700">0</div><div class="text-[11px] font-bold">Answered</div></div>
+        <div class="rounded-xl bg-purple-50 border border-purple-200 p-3"><div id="confMarked" class="text-xl font-black text-purple-700">0</div><div class="text-[11px] font-bold">Marked</div></div>
+        <div class="rounded-xl bg-rose-50 border border-rose-200 p-3"><div id="confUnanswered" class="text-xl font-black text-rose-700">0</div><div class="text-[11px] font-bold">Unanswered</div></div>
       </div>
       <div class="flex justify-end gap-2.5">
         <button type="button" onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl bg-slate-100 font-bold text-sm">Resume</button>
@@ -394,10 +592,10 @@
   </div>
 
   <!-- FORMULA MODAL -->
-  <div id="formulaModal" onclick="closeFormulaModal()" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
+  <div id="formulaModal" onclick="closeFormulaModal()" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="modal-pop bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-xl max-h-[88vh] flex flex-col overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
-        <div><h3 id="fmTopicTitle" class="text-base sm:text-lg font-extrabold text-slate-900">Formula Topic</h3><p id="fmTopicStats" class="text-xs text-slate-500">0 formulas</p></div>
+        <div><h3 id="fmTopicTitle" class="text-base sm:text-lg font-black text-slate-900">Formula Topic</h3><p id="fmTopicStats" class="text-xs text-slate-500">0 formulas</p></div>
         <button type="button" onclick="closeFormulaModal()" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
       </div>
       <div class="px-5 py-3 bg-slate-50 border-b border-slate-100 flex justify-between items-center">
@@ -409,15 +607,15 @@
       </div>
       <div class="p-5 overflow-y-auto flex-1">
         <div id="fmFlashcardsView" class="space-y-4">
-          <div class="w-full h-1.5 rounded-full bg-slate-100"><div id="fmProgressBar" class="h-full bg-indigo-600 rounded-full"></div></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100"><div id="fmProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full transition-all duration-300"></div></div>
           <div id="fmCardStage" class="perspective-1000">
             <div id="fmFlipInner" onclick="flipFormulaCard()" class="relative w-full min-h-[240px] transition-transform duration-500 transform-style-3d cursor-pointer select-none">
-              <div class="absolute inset-0 backface-hidden rounded-2xl border-2 border-indigo-100 bg-white p-6 flex flex-col justify-between">
-                <div class="flex justify-between"><span class="text-[11px] font-extrabold text-indigo-700">PROMPT</span><span id="fmMasteredTag" class="hidden text-[11px] font-bold text-emerald-700">Mastered</span></div>
+              <div class="absolute inset-0 backface-hidden rounded-2xl border-2 border-indigo-100 bg-white p-6 flex flex-col justify-between shadow-sm">
+                <div class="flex justify-between"><span class="text-[11px] font-extrabold text-indigo-700">PROMPT</span><span id="fmMasteredTag" class="hidden text-[11px] font-bold text-emerald-700">✓ Mastered</span></div>
                 <div id="fmFrontContent" class="my-auto text-center space-y-2"></div>
-                <div class="text-center text-xs font-bold text-indigo-500">Tap to flip</div>
+                <div class="text-center text-xs font-bold text-indigo-500">Tap to flip ↻</div>
               </div>
-              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border-2 border-emerald-200 bg-emerald-50/30 p-6 flex flex-col justify-between overflow-y-auto">
+              <div class="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40 p-6 flex flex-col justify-between overflow-y-auto shadow-sm">
                 <div class="text-[11px] font-extrabold text-emerald-700">FORMULA &amp; TRICK</div>
                 <div id="fmBackContent" class="my-auto space-y-3"></div>
                 <div class="text-center text-[11px] text-slate-400">Tap to flip back</div>
@@ -425,11 +623,11 @@
             </div>
           </div>
           <div id="fmCardControls" class="grid grid-cols-2 gap-3">
-            <button type="button" onclick="handleFormulaReviseAgain()" class="py-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-extrabold text-xs">Revise Again</button>
-            <button type="button" onclick="handleFormulaGotIt()" class="py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">Got It</button>
+            <button type="button" onclick="handleFormulaReviseAgain()" class="py-3 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-extrabold text-xs">Revise Again</button>
+            <button type="button" onclick="handleFormulaGotIt()" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">Got It ✓</button>
           </div>
           <div id="fmDeckDone" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-6 text-center space-y-3">
-            <h4 class="font-extrabold text-emerald-950">Deck Complete!</h4>
+            <h4 class="font-extrabold text-emerald-950">Deck Complete! 🎉</h4>
             <button type="button" onclick="restartFormulaDeck()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">Restart Deck</button>
           </div>
         </div>
@@ -580,23 +778,23 @@
     }
 
     function renderBatchThumbBox(batch, grad, badge, pill, ytVid) {
-      const fb = `<div class="${batch.thumb ? 'hidden ' : ''}absolute inset-0 bg-gradient-to-br ${grad} p-5 flex flex-col justify-between text-white"><span class="self-start px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-bold">${escapeHtml(badge)}</span><div class="font-extrabold text-xl">${escapeHtml(batch.name)}</div></div>`;
+      const fb = `<div class="${batch.thumb ? 'hidden ' : ''}absolute inset-0 bg-gradient-to-br ${grad} p-5 flex flex-col justify-between text-white"><span class="self-start px-2.5 py-1 rounded-lg bg-white/20 text-[11px] font-bold">${escapeHtml(badge)}</span><div class="font-black text-xl">${escapeHtml(batch.name)}</div></div>`;
       const img = batch.thumb ? `<img src="${escapeHtml(batch.thumb)}" alt="${escapeHtml(batch.name)}" loading="lazy" onload="${ytVid ? `verifyYtHd(this,'${escapeJsStr(ytVid)}')` : ''}" onerror="${ytVid ? `fallbackYtThumb(this,'${escapeJsStr(ytVid)}')` : `this.style.display='none';this.nextElementSibling.classList.remove('hidden');`}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />` : '';
-      return `<div class="relative w-full aspect-video bg-slate-100 overflow-hidden shrink-0">${img}${fb}<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white text-[11px] font-extrabold">${escapeHtml(pill)}</span></div>`;
+      return `<div class="relative w-full aspect-video bg-slate-100 overflow-hidden shrink-0">${img}${fb}<span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 backdrop-blur-xs text-white text-[11px] font-extrabold">${escapeHtml(pill)}</span></div>`;
     }
 
-    function showToast(msg, type) { const st = document.getElementById('toastStack'); const el = document.createElement('div'); el.className = `${type === 'error' ? 'bg-rose-600' : 'bg-slate-900'} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold`; el.textContent = msg; st.appendChild(el); setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2000); }
+    function showToast(msg, type) { const st = document.getElementById('toastStack'); const el = document.createElement('div'); el.className = `${type === 'error' ? 'bg-rose-600' : 'bg-slate-900'} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-opacity duration-200`; el.textContent = msg; st.appendChild(el); setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 220); }, 2000); }
 
     function switchTab(tab) {
       currentTab = tab;
       ['home', 'pyq', 'dpp', 'saved'].forEach(t => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
-      document.querySelectorAll('.desktop-nav-btn').forEach(b => b.className = b.dataset.nav === tab ? 'desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-bold bg-white text-indigo-600 shadow-xs' : 'desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-600');
-      document.querySelectorAll('.mobile-nav-btn').forEach(b => b.className = b.dataset.nav === tab ? 'mobile-nav-btn relative flex flex-col items-center px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-600' : 'mobile-nav-btn relative flex flex-col items-center px-2.5 py-1 rounded-xl text-slate-500');
+      document.querySelectorAll('.desktop-nav-btn').forEach(b => b.className = b.dataset.nav === tab ? 'desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-extrabold bg-white text-indigo-600 shadow-xs transition-all' : 'desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-all');
+      document.querySelectorAll('.mobile-nav-btn').forEach(b => b.className = b.dataset.nav === tab ? 'mobile-nav-btn relative flex flex-col items-center px-3 py-1.5 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white shadow-sm transition-all' : 'mobile-nav-btn relative flex flex-col items-center px-3 py-1.5 rounded-xl text-slate-500 transition-all');
       if (tab === 'home') renderHome(); if (tab === 'pyq') renderPyqSection(); if (tab === 'dpp') renderDppSection(); if (tab === 'saved') renderSavedView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function updateLangButtons() { document.querySelectorAll('.lang-btn').forEach(b => b.className = b.dataset.lang === currentLang ? 'lang-btn px-2 py-1 rounded-lg bg-white text-indigo-600 shadow-xs' : 'lang-btn px-2 py-1 rounded-lg text-slate-500'); }
+    function updateLangButtons() { document.querySelectorAll('.lang-btn').forEach(b => b.className = b.dataset.lang === currentLang ? 'lang-btn px-2 py-1 rounded-lg bg-white text-indigo-600 shadow-xs transition-all' : 'lang-btn px-2 py-1 rounded-lg text-slate-500 transition-all'); }
     function setLanguage(lang) { currentLang = lang; saveProgress(); updateLangButtons(); if (cbt.active) renderCbtQuestion(); if (formulaStudy.open) renderFormulaModalContent(); if (currentTab === 'dpp' && dppSubView === 'analysis') renderAnalysisReview(); if (currentTab === 'saved') renderSavedView(); }
     function updateSavedBadges() { const ids = new Set(getAllQuestions().map(q => q.id)), m = progress.mistakes.filter(id => ids.has(id)).length, t = m + progress.bookmarks.filter(id => ids.has(id)).length; const b = document.getElementById('navSavedBadge'); if (b) { b.textContent = m || t; b.classList.toggle('hidden', t === 0); } document.getElementById('mobileSavedDot').classList.toggle('hidden', t === 0); document.getElementById('lobbyMistakeCount').textContent = m; }
     function refreshAll() { updateLangButtons(); updateSavedBadges(); renderHome(); if (currentTab === 'pyq') renderPyqSection(); if (currentTab === 'dpp') renderDppSection(); if (currentTab === 'saved') renderSavedView(); }
@@ -618,7 +816,7 @@
       document.getElementById('vaultTotalPill').textContent = `${formulasData.length} Formulas`;
       document.getElementById('formulaVaultGrid').innerHTML = topics.map(topic => {
         const items = formulasData.filter(f => f.topic === topic), m = items.filter(f => progress.masteredFormulas.includes(f.id)).length, pct = items.length ? Math.round((m / items.length) * 100) : 0;
-        return `<button type="button" onclick="openFormulaModal('${escapeJsStr(topic)}')" class="text-left bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-4 shadow-sm flex flex-col justify-between gap-3"><div class="flex justify-between"><span class="font-extrabold text-indigo-600">Σ</span><span class="text-[11px] font-bold text-slate-400">${pct}%</span></div><div><h3 class="font-extrabold text-sm text-slate-900">${escapeHtml(topic)}</h3><p class="text-[11px] text-slate-500">${items.length} formulas • ${m} mastered</p></div><div class="w-full h-1.5 rounded-full bg-slate-100"><div class="h-full bg-indigo-500 rounded-full" style="width:${pct}%"></div></div></button>`;
+        return `<button type="button" onclick="openFormulaModal('${escapeJsStr(topic)}')" class="card-lift text-left bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-4 shadow-xs flex flex-col justify-between gap-3"><div class="flex items-center justify-between"><span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 text-indigo-600 flex items-center justify-center font-black">Σ</span><span class="text-[11px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">${pct}%</span></div><div><h3 class="font-extrabold text-sm text-slate-900">${escapeHtml(topic)}</h3><p class="text-[11px] text-slate-500 mt-0.5">${items.length} formulas • ${m} mastered</p></div><div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full transition-all duration-500" style="width:${pct}%"></div></div></button>`;
       }).join('');
     }
 
@@ -632,7 +830,7 @@
     function renderFormulaModalContent() {
       const all = formulasData.filter(f => f.topic === formulaStudy.topic), m = all.filter(f => progress.masteredFormulas.includes(f.id)).length;
       document.getElementById('fmTopicStats').textContent = `${m}/${all.length} mastered`;
-      document.querySelectorAll('.fm-mode-btn').forEach(b => b.className = b.dataset.fmmode === formulaStudy.mode ? 'fm-mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-indigo-600' : 'fm-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600');
+      document.querySelectorAll('.fm-mode-btn').forEach(b => b.className = b.dataset.fmmode === formulaStudy.mode ? 'fm-mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-white text-indigo-600 shadow-xs' : 'fm-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-600');
       const fv = document.getElementById('fmFlashcardsView'), lv = document.getElementById('fmListView');
       if (formulaStudy.mode === 'flashcards') {
         fv.classList.remove('hidden'); lv.classList.add('hidden');
@@ -662,16 +860,16 @@
       if (pyqSubView === 'lobby') {
         document.getElementById('pyqSeriesGrid').innerHTML = pyqSeriesData.map((s, idx) => {
           const t = getPyqThumbInfo(s), chs = s.chapters || []; let mc = 0; chs.forEach(c => mc += (c.mocks || []).length);
-          return `<div onclick="openPyqSeries('${escapeJsStr(s.id)}')" class="group cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 shadow-sm overflow-hidden flex flex-col">${renderBatchThumbBox({ name: s.name, thumb: t.url }, BATCH_GRADIENTS[idx % BATCH_GRADIENTS.length], 'PYQ Series', `${mc} Mocks`, t.vid)}<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div><h3 class="font-extrabold text-base text-slate-900 group-hover:text-indigo-600">${escapeHtml(s.name)}</h3><p class="text-xs text-slate-500 mt-1">${escapeHtml(s.subtitle || `${chs.length} Chapters`)}</p></div><div class="w-full py-2.5 rounded-xl bg-indigo-50 group-hover:bg-indigo-600 text-indigo-700 group-hover:text-white font-bold text-xs text-center">Open Chapters →</div></div></div>`;
+          return `<div onclick="openPyqSeries('${escapeJsStr(s.id)}')" class="card-lift group cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 shadow-xs overflow-hidden flex flex-col">${renderBatchThumbBox({ name: s.name, thumb: t.url }, BATCH_GRADIENTS[idx % BATCH_GRADIENTS.length], 'PYQ Series', `${mc} Mocks`, t.vid)}<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div><h3 class="font-extrabold text-base text-slate-900 group-hover:text-indigo-600 transition-colors">${escapeHtml(s.name)}</h3><p class="text-xs text-slate-500 mt-1">${escapeHtml(s.subtitle || `${chs.length} Chapters`)}</p></div><div class="w-full py-2.5 rounded-xl bg-indigo-50 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-purple-600 text-indigo-700 group-hover:text-white font-bold text-xs text-center transition-all">Open Chapters →</div></div></div>`;
         }).join('');
       } else if (pyqSubView === 'chapters') {
         const s = pyqSeriesData.find(x => x.id === selectedPyqSeriesId); if (!s) return backToPyqLobby();
         const chs = s.chapters || [], t = getPyqThumbInfo(s);
         document.getElementById('pyqChapterCountBadge').textContent = `${chs.length} Chapters`;
-        document.getElementById('pyqSeriesBanner').innerHTML = `<div class="flex flex-col sm:flex-row">${t.url ? `<div class="w-full sm:w-52 aspect-video sm:h-32 shrink-0 bg-slate-100"><img src="${escapeHtml(t.url)}" onload="verifyYtHd(this,'${escapeJsStr(t.vid)}')" onerror="fallbackYtThumb(this,'${escapeJsStr(t.vid)}')" class="w-full h-full object-cover" /></div>` : ''}<div class="p-4 flex flex-col justify-center"><h2 class="text-lg font-extrabold">${escapeHtml(s.name)}</h2><p class="text-xs text-slate-500 mt-1">${escapeHtml(s.subtitle || '')}</p></div></div>`;
+        document.getElementById('pyqSeriesBanner').innerHTML = `<div class="flex flex-col sm:flex-row">${t.url ? `<div class="w-full sm:w-52 aspect-video sm:h-32 shrink-0 bg-slate-100"><img src="${escapeHtml(t.url)}" onload="verifyYtHd(this,'${escapeJsStr(t.vid)}')" onerror="fallbackYtThumb(this,'${escapeJsStr(t.vid)}')" class="w-full h-full object-cover" /></div>` : ''}<div class="p-4 flex flex-col justify-center"><h2 class="text-lg font-black">${escapeHtml(s.name)}</h2><p class="text-xs text-slate-500 mt-1">${escapeHtml(s.subtitle || '')}</p></div></div>`;
         document.getElementById('pyqChaptersGrid').innerHTML = chs.map(c => {
           const ms = c.mocks || [], qs = ms.reduce((a, b) => a + (Number(b.qCount) || 25), 0);
-          return `<div onclick="openPyqChapter('${escapeJsStr(c.name)}')" class="cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-sm flex flex-col justify-between gap-3"><div class="flex justify-between"><span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold">Σ</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-bold">${ms.length} Mocks</span></div><div><h3 class="font-extrabold text-base">${escapeHtml(c.name)}</h3><p class="text-xs text-slate-500">${qs} Questions</p></div><div class="text-xs font-extrabold text-indigo-600">View Mocks →</div></div>`;
+          return `<div onclick="openPyqChapter('${escapeJsStr(c.name)}')" class="card-lift cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-xs flex flex-col justify-between gap-3"><div class="flex justify-between"><span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 text-indigo-600 flex items-center justify-center font-black">Σ</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-bold">${ms.length} Mocks</span></div><div><h3 class="font-extrabold text-base">${escapeHtml(c.name)}</h3><p class="text-xs text-slate-500">${qs} Questions</p></div><div class="text-xs font-extrabold text-indigo-600">View Mocks →</div></div>`;
         }).join('');
       } else {
         const s = pyqSeriesData.find(x => x.id === selectedPyqSeriesId), c = s && (s.chapters || []).find(x => x.name === selectedPyqChapterName);
@@ -682,7 +880,7 @@
         document.getElementById('pyqMockCountBadge').textContent = `${ms.length} Mocks`;
         document.getElementById('pyqMocksGrid').innerHTML = ms.map((m, idx) => {
           const best = progress.bestScores[`PYQ__${s.id}__${c.name}__${m.title}`];
-          return `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4"><div class="space-y-1.5"><div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${escapeHtml(c.name)}</span>${best !== undefined ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Best: ${escapeHtml(String(best))}</span>` : ''}</div><h4 class="text-lg font-extrabold">${escapeHtml(m.title)}</h4><p class="text-xs text-slate-500">${m.qCount || 25} Questions • Timed CBT</p></div><button type="button" onclick="launchPyqMock('${escapeJsStr(s.id)}','${escapeJsStr(c.name)}',${idx})" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">⚡ Start Mock</button></div>`;
+          return `<div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"><div class="space-y-1.5"><div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${escapeHtml(c.name)}</span>${best !== undefined ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Best: ${escapeHtml(String(best))}</span>` : ''}</div><h4 class="text-lg font-black">${escapeHtml(m.title)}</h4><p class="text-xs text-slate-500">${m.qCount || 25} Questions • Timed CBT</p></div><button type="button" onclick="launchPyqMock('${escapeJsStr(s.id)}','${escapeJsStr(c.name)}',${idx})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xs shadow-sm transition-all">⚡ Start Mock</button></div>`;
         }).join('');
       }
     }
@@ -710,22 +908,22 @@
       document.getElementById('dppAnalysisPanel').classList.toggle('hidden', dppSubView !== 'analysis');
       if (dppSubView === 'batches') {
         const bs = buildBatchCardsData(dppData);
-        document.getElementById('dppBatchGrid').innerHTML = bs.length ? bs.map((b, i) => `<div onclick="openDppBatch('${escapeJsStr(b.name)}')" class="group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">${renderBatchThumbBox(b, BATCH_GRADIENTS[i % BATCH_GRADIENTS.length], 'DPP Batch', `${b.sets.size} DPPs`, '')}<div class="p-4 space-y-3"><h3 class="font-extrabold text-base">${escapeHtml(b.name)}</h3><div class="w-full py-2 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs text-center">Open DPP Sets →</div></div></div>`).join('') : `<div class="col-span-full bg-white rounded-2xl border p-10 text-center text-sm text-slate-500">No DPP batches yet.</div>`;
+        document.getElementById('dppBatchGrid').innerHTML = bs.length ? bs.map((b, i) => `<div onclick="openDppBatch('${escapeJsStr(b.name)}')" class="card-lift group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">${renderBatchThumbBox(b, BATCH_GRADIENTS[i % BATCH_GRADIENTS.length], 'DPP Batch', `${b.sets.size} DPPs`, '')}<div class="p-4 space-y-3"><h3 class="font-extrabold text-base group-hover:text-indigo-600 transition-colors">${escapeHtml(b.name)}</h3><div class="w-full py-2.5 rounded-xl bg-indigo-50 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-purple-600 text-indigo-700 group-hover:text-white font-bold text-xs text-center transition-all">Open DPP Sets →</div></div></div>`).join('') : `<div class="col-span-full bg-white rounded-2xl border p-10 text-center text-sm text-slate-500">No DPP batches yet.</div>`;
       } else if (dppSubView === 'detail') {
         const b = buildBatchCardsData(dppData).find(x => x.name === selectedDppBatch); if (!b) return backToDppBatchLobby();
-        document.getElementById('dppBatchBanner').innerHTML = `<div class="p-4"><h2 class="text-lg font-extrabold">${escapeHtml(b.name)}</h2><p class="text-xs text-slate-500">${b.chapters.size} Chapters • ${b.sets.size} DPPs</p></div>`;
+        document.getElementById('dppBatchBanner').innerHTML = `<div class="p-4"><h2 class="text-lg font-black">${escapeHtml(b.name)}</h2><p class="text-xs text-slate-500">${b.chapters.size} Chapters • ${b.sets.size} DPPs</p></div>`;
         const chs = ['All', ...Array.from(b.chapters)];
-        document.getElementById('dppBatchChapterPills').innerHTML = chs.map(c => `<button type="button" onclick="selectedDppChapter='${escapeJsStr(c)}';renderDppSection();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${c === selectedDppChapter ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600'}">${escapeHtml(c)}</button>`).join('');
+        document.getElementById('dppBatchChapterPills').innerHTML = chs.map(c => `<button type="button" onclick="selectedDppChapter='${escapeJsStr(c)}';renderDppSection();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${c === selectedDppChapter ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-xs' : 'bg-white text-slate-600 hover:border-indigo-300'}">${escapeHtml(c)}</button>`).join('');
         const filt = selectedDppChapter === 'All' ? b.items : b.items.filter(q => q.chapter === selectedDppChapter);
         const sm = new Map(); filt.forEach(item => { const k = `${item.chapter}__${item.set}`; if (!sm.has(k)) sm.set(k, { chapter: item.chapter, set: item.set, qs: [] }); sm.get(k).qs.push(item); });
         const arr = Array.from(sm.values()); document.getElementById('dppBatchSetCount').textContent = `${arr.length} sets`;
 
-        let cardsHtml = arr.map(s => `<div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-extrabold mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions</p></div><button type="button" onclick="openSetTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-xs">⚡ Start Test</button></div>`).join('');
+        let cardsHtml = arr.map(s => `<div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-black mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions</p></div><button type="button" onclick="openSetTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-xs">⚡ Start Test</button></div>`).join('');
 
         if (arr.length > 0) {
           const mockLabel = selectedDppChapter === 'All' ? 'Complete Batch Mock' : `Complete ${selectedDppChapter} Mock`;
           const mockQCount = Math.min(25, filt.length);
-          cardsHtml += `<div class="bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl p-5 shadow-md flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-white/20 text-white text-[11px] font-extrabold">🎲 RANDOM MIX</span><h4 class="text-lg font-extrabold mt-1.5">${escapeHtml(mockLabel)}</h4><p class="text-xs text-indigo-100 mt-0.5">${mockQCount} Random Qs • Har DPP se barabar sawal (${arr.length} DPPs)</p></div><button type="button" onclick="openChapterRandomMockSetup('${escapeJsStr(b.name)}','${escapeJsStr(selectedDppChapter)}')" class="w-full py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-xs shadow-sm">🎲 Start Chapter Mock</button></div>`;
+          cardsHtml += `<div class="card-lift bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 animated-gradient text-white rounded-2xl p-5 shadow-md shadow-indigo-500/20 flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-white/20 text-white text-[11px] font-extrabold">🎲 RANDOM MIX</span><h4 class="text-lg font-black mt-1.5">${escapeHtml(mockLabel)}</h4><p class="text-xs text-indigo-100 mt-0.5">${mockQCount} Random Qs • Har DPP se barabar sawal (${arr.length} DPPs)</p></div><button type="button" onclick="openChapterRandomMockSetup('${escapeJsStr(b.name)}','${escapeJsStr(selectedDppChapter)}')" class="w-full py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-xs shadow-sm">🎲 Start Chapter Mock</button></div>`;
         }
         document.getElementById('dppSetsGrid').innerHTML = cardsHtml;
       } else renderAnalysisView();
@@ -773,12 +971,12 @@
     function selectSetupMarking(m) { setupConfig.marking = m; updateSetupModalUI(); }
     function updateSetupModalUI() {
       const f = setupConfig.timerMode === 'free', ssc = setupConfig.marking === 'ssc';
-      document.getElementById('btnModeFree').className = f ? 'text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/40' : 'text-left p-3 rounded-xl border-2 border-slate-200';
-      document.getElementById('btnModeSectional').className = !f ? 'text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/40' : 'text-left p-3 rounded-xl border-2 border-slate-200';
+      document.getElementById('btnModeFree').className = f ? 'text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition-all' : 'text-left p-3 rounded-xl border-2 border-slate-200 transition-all';
+      document.getElementById('btnModeSectional').className = !f ? 'text-left p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 transition-all' : 'text-left p-3 rounded-xl border-2 border-slate-200 transition-all';
       document.getElementById('sectionalPresetsBox').classList.toggle('hidden', f);
       document.querySelectorAll('.preset-btn').forEach(b => b.className = Number(b.dataset.preset) === setupConfig.minutes ? 'preset-btn px-3 py-1.5 rounded-lg text-xs font-bold border bg-indigo-600 text-white' : 'preset-btn px-3 py-1.5 rounded-lg text-xs font-bold border bg-white text-slate-700');
-      document.getElementById('btnMarkSsc').className = ssc ? 'p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 text-left font-extrabold text-sm' : 'p-3 rounded-xl border-2 border-slate-200 text-left font-extrabold text-sm';
-      document.getElementById('btnMarkSimple').className = !ssc ? 'p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 text-left font-extrabold text-sm' : 'p-3 rounded-xl border-2 border-slate-200 text-left font-extrabold text-sm';
+      document.getElementById('btnMarkSsc').className = ssc ? 'p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-left font-extrabold text-sm transition-all' : 'p-3 rounded-xl border-2 border-slate-200 text-left font-extrabold text-sm transition-all';
+      document.getElementById('btnMarkSimple').className = !ssc ? 'p-3 rounded-xl border-2 border-indigo-600 bg-indigo-50/50 text-left font-extrabold text-sm transition-all' : 'p-3 rounded-xl border-2 border-slate-200 text-left font-extrabold text-sm transition-all';
     }
 
     function beginCbtTest() {
@@ -827,7 +1025,7 @@
       document.getElementById('cbtQuestionBox').innerHTML = renderQuestionText(q);
 
       const sel = cbt.answers[cbt.index];
-      document.getElementById('cbtOptionsBox').innerHTML = q.options.map((opt, idx) => `<button type="button" onclick="cbt.answers[cbt.index]=${idx};renderCbtQuestion();" class="w-full text-left px-4 py-3.5 rounded-xl border-2 flex items-center gap-3 ${sel === idx ? 'border-indigo-600 bg-indigo-50/70' : 'border-slate-200 bg-white hover:border-indigo-300'}"><span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${sel === idx ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${String.fromCharCode(65 + idx)}</span><span class="text-sm font-semibold">${formatRichText(opt)}</span></button>`).join('');
+      document.getElementById('cbtOptionsBox').innerHTML = q.options.map((opt, idx) => `<button type="button" onclick="cbt.answers[cbt.index]=${idx};renderCbtQuestion();" class="w-full text-left px-4 py-3.5 rounded-2xl border-2 flex items-center gap-3 transition-all ${sel === idx ? 'border-indigo-600 bg-indigo-50/75 shadow-xs' : 'border-slate-200 bg-white hover:border-indigo-300'}"><span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${sel === idx ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${String.fromCharCode(65 + idx)}</span><span class="text-sm font-semibold">${formatRichText(opt)}</span></button>`).join('');
 
       const tw = document.getElementById('cbtTrickWrap'), tb = document.getElementById('cbtTrickBox'), tt = document.getElementById('cbtTrickBtnText');
       if (q.trick && q.trick.trim()) {
@@ -907,7 +1105,7 @@
       const c = document.getElementById('analysisReviewList');
       c.innerHTML = list.map(item => {
         const q = item.q, bm = progress.bookmarks.includes(q.id);
-        return `<article id="rev-q-${item.idx}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5"><div class="flex justify-between items-center"><div class="flex gap-1.5 items-center"><span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Q${item.idx + 1}</span><span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold capitalize ${item.status === 'correct' ? 'bg-emerald-50 text-emerald-700' : (item.status === 'wrong' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100')}">${item.status}</span><span class="px-2 py-0.5 rounded-lg bg-slate-100 text-[11px] font-mono font-bold">⏱ ${formatSecShort(item.time)}</span></div><button type="button" onclick="toggleBookmark('${escapeJsStr(q.id)}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${bm ? 'bg-indigo-50 text-indigo-600 border-indigo-300' : 'bg-white text-slate-500'}">${bm ? '🔖 Saved' : '🔖 Save'}</button></div><div class="space-y-1.5">${renderQuestionText(q)}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold flex gap-2.5 ${oi === q.answer ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : (oi === item.userAns ? 'bg-rose-50 border-rose-400 text-rose-900' : 'bg-slate-50 border-slate-200')}"><span class="font-extrabold">${String.fromCharCode(65 + oi)}.</span><span>${formatRichText(o)}</span></div>`).join('')}</div>${q.solution ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase text-indigo-600 mb-1">Solution</div>${formatRichText(q.solution)}</div>` : ''}${q.trick ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950 whitespace-pre-line"><strong class="text-amber-800">⚡ Ultra Calci Trick: </strong>${formatRichText(q.trick)}</div>` : ''}</article>`;
+        return `<article id="rev-q-${item.idx}" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3.5"><div class="flex justify-between items-center"><div class="flex gap-1.5 items-center"><span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Q${item.idx + 1}</span><span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold capitalize ${item.status === 'correct' ? 'bg-emerald-50 text-emerald-700' : (item.status === 'wrong' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100')}">${item.status}</span><span class="px-2 py-0.5 rounded-lg bg-slate-100 text-[11px] font-mono font-bold">⏱ ${formatSecShort(item.time)}</span></div><button type="button" onclick="toggleBookmark('${escapeJsStr(q.id)}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${bm ? 'bg-indigo-50 text-indigo-600 border-indigo-300' : 'bg-white text-slate-500'}">${bm ? '🔖 Saved' : '🔖 Save'}</button></div><div class="space-y-1.5">${renderQuestionText(q)}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${q.options.map((o, oi) => `<div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold flex gap-2.5 ${oi === q.answer ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : (oi === item.userAns ? 'bg-rose-50 border-rose-400 text-rose-900' : 'bg-slate-50 border-slate-200')}"><span class="font-extrabold">${String.fromCharCode(65 + oi)}.</span><span>${formatRichText(o)}</span></div>`).join('')}</div>${q.solution ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase text-indigo-600 mb-1">Solution</div>${formatRichText(q.solution)}</div>` : ''}${q.trick ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950 whitespace-pre-line"><strong class="text-amber-800">⚡ Ultra Calci Trick: </strong>${formatRichText(q.trick)}</div>` : ''}</article>`;
       }).join('');
       renderMath(c);
     }
@@ -919,10 +1117,10 @@
     function renderSavedView() {
       const ids = new Set(getAllQuestions().map(q => q.id)), ms = progress.mistakes.filter(id => ids.has(id)), bs = progress.bookmarks.filter(id => ids.has(id));
       document.getElementById('savedMistakeCount').textContent = ms.length; document.getElementById('savedBookmarkCount').textContent = bs.length;
-      document.querySelectorAll('.saved-sub-btn').forEach(b => b.className = b.dataset.savedtab === savedSubTab ? 'saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white text-indigo-600' : 'saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600');
+      document.querySelectorAll('.saved-sub-btn').forEach(b => b.className = b.dataset.savedtab === savedSubTab ? 'saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-extrabold bg-white text-indigo-600 shadow-xs' : 'saved-sub-btn px-3.5 py-2 rounded-lg text-xs font-bold text-slate-600');
       document.getElementById('mistakeActionBanner').classList.toggle('hidden', savedSubTab !== 'mistakes' || !ms.length);
       const list = savedSubTab === 'mistakes' ? ms : bs, c = document.getElementById('savedListContainer');
-      c.innerHTML = list.length ? list.map(id => { const q = findQuestionById(id); if (!q) return ''; return `<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3"><div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(q.chapter)} • ${escapeHtml(q.set)}</span><button type="button" onclick="${savedSubTab === 'mistakes' ? `removeFromMistakes('${escapeJsStr(q.id)}')` : `toggleBookmark('${escapeJsStr(q.id)}')`}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">Remove</button></div><div>${renderQuestionText(q)}</div>${q.solution ? `<div class="rounded-xl bg-slate-50 border p-3.5 text-xs whitespace-pre-line">${formatRichText(q.solution)}</div>` : ''}${q.trick ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs whitespace-pre-line"><strong>⚡ Ultra Calci Trick: </strong>${formatRichText(q.trick)}</div>` : ''}</article>`; }).join('') : `<div class="bg-white rounded-2xl border p-10 text-center text-sm text-slate-500">Nothing saved here yet.</div>`;
+      c.innerHTML = list.length ? list.map(id => { const q = findQuestionById(id); if (!q) return ''; return `<article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3"><div class="flex justify-between"><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(q.chapter)} • ${escapeHtml(q.set)}</span><button type="button" onclick="${savedSubTab === 'mistakes' ? `removeFromMistakes('${escapeJsStr(q.id)}')` : `toggleBookmark('${escapeJsStr(q.id)}')`}" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">Remove</button></div><div>${renderQuestionText(q)}</div>${q.solution ? `<div class="rounded-xl bg-slate-50 border p-3.5 text-xs whitespace-pre-line">${formatRichText(q.solution)}</div>` : ''}${q.trick ? `<div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs whitespace-pre-line"><strong>⚡ Ultra Calci Trick: </strong>${formatRichText(q.trick)}</div>` : ''}</article>`; }).join('') : `<div class="bg-white rounded-2xl border p-10 text-center text-sm text-slate-500">Nothing saved here yet.</div>`;
       renderMath(c);
     }
 
