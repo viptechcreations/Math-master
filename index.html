@@ -1407,7 +1407,7 @@
             id: b.id || `b-${i}`, name: b.name || `Batch ${i + 1}`, subtitle: b.subtitle || '', thumb: b.thumb || '',
             folder: String(b.folder || `./data/${b.id}`).replace(/\/+$/, ''),
             dppFiles: Array.isArray(b.dpp_files) && b.dpp_files.length ? b.dpp_files : ['dpp.json'],
-            notesFile: b.notes_file || 'notes.json',
+            notesFiles: Array.isArray(b.notes_files) && b.notes_files.length ? b.notes_files : (b.notes_file ? [b.notes_file] : ['notes.json']),
             notesTestFiles: Array.isArray(b.notes_test_files) && b.notes_test_files.length ? b.notes_test_files : ['notes_test.json']
           }));
           const res = await Promise.allSettled(clean.map(async b => {
@@ -1415,12 +1415,13 @@
             const [dppArr, ntArr, notesArr] = await Promise.all([
               Promise.allSettled(b.dppFiles.map(f => fetchArraySilent(resolveUrl(f)))),
               Promise.allSettled(b.notesTestFiles.map(f => fetchArraySilent(resolveUrl(f)))),
-              fetchArraySilent(resolveUrl(b.notesFile))
+              Promise.allSettled(b.notesFiles.map(f => fetchArraySilent(resolveUrl(f))))
             ]);
-            const dppOut = [], ntOut = []; let idx = 0, nIdx = 0;
+            const dppOut = [], ntOut = [], notesOut = []; let idx = 0, nIdx = 0;
             dppArr.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) r.value.forEach(item => dppOut.push(normalizeQuestion(item, idx++, 'dpp', b))); });
             ntArr.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) r.value.forEach(item => ntOut.push(normalizeQuestion(item, nIdx++, 'notes_test', b))); });
-            if (Array.isArray(notesArr) && notesArr.length) courseNotesMap[b.id] = notesArr;
+            notesArr.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) notesOut.push(...r.value); });
+            if (notesOut.length) courseNotesMap[b.id] = notesOut;
             return { dppOut, ntOut };
           }));
           const mergedDpp = [], mergedNt = [];
