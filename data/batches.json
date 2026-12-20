@@ -7,9 +7,11 @@
     "folder": "./data/infinity-batch",
     "notes_files": [
       "notes.json"
+      "simp_c2_notes.json"
     ],
     "notes_test_files": [
       "notes_test.json"
+      "simp_c2_test.json"
     ],
     "dpp_files": [
       "dpp.json"
