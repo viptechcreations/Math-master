@@ -1610,28 +1610,31 @@
         document.getElementById('courseDppTestPanel').classList.toggle('hidden', courseSubTab !== 'dpp_test');
 
         if (courseSubTab === 'notes') {
-          const books = (courseNotesMap[b.id] && courseNotesMap[b.id].length) ? courseNotesMap[b.id] : DEFAULT_COURSE_NOTES;
+          const books = getGroupedCourseBooks(b.id);
           document.getElementById('dppBatchSetCount').textContent = `${books.length} Books`;
           document.getElementById('courseNotesCountBadge').textContent = `${books.length} Books`;
           document.getElementById('courseNotesGrid').innerHTML = books.map((bk, idx) => {
             const theme = BOOK_THEMES[idx % BOOK_THEMES.length];
             const chNum = String(idx + 1).padStart(2, '0');
+            const partCount = bk.parts.length;
+            const partLabel = partCount === 1 ? (bk.parts[0].pages || '1 Class') : `${partCount} Classes`;
+            const subLine = partCount === 1 ? (bk.parts[0].subtitle || 'Class Notes') : bk.parts.map(p => p.partTitle).join(' • ');
             return `
-              <button type="button" onclick="openCourseNoteBook('${escapeJsStr(b.id)}', ${idx})" class="book-stage text-left group focus:outline-none">
+              <button type="button" onclick="openCourseNoteBook('${escapeJsStr(b.id)}', ${idx}, 0)" class="book-stage text-left group focus:outline-none">
                 <div class="book-3d bg-gradient-to-br ${theme} text-white p-3.5 sm:p-4 flex flex-col justify-between">
                   <div class="book-gloss"></div>
                   <div class="relative z-10 flex items-center justify-between pl-2.5">
                     <span class="px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-xs text-[10px] font-black tracking-wider">CH ${chNum}</span>
-                    <span class="text-[10px] font-extrabold text-white/80">${escapeHtml(bk.pages || 'PDF')}</span>
+                    <span class="text-[10px] font-extrabold text-white/90">${escapeHtml(partLabel)}</span>
                   </div>
                   <div class="relative z-10 pl-2.5 my-auto space-y-1.5">
                     <div class="w-8 h-0.5 rounded-full bg-amber-300/90"></div>
-                    <h4 class="font-black text-sm sm:text-base leading-snug tracking-tight drop-shadow-xs">${escapeHtml(bk.chapter || bk.title || `Chapter ${idx + 1}`)}</h4>
-                    <p class="text-[10px] font-semibold text-indigo-100/90 line-clamp-2">${escapeHtml(bk.subtitle || 'Class Notes')}</p>
+                    <h4 class="font-black text-sm sm:text-base leading-snug tracking-tight drop-shadow-xs">${escapeHtml(bk.bookName)}</h4>
+                    <p class="text-[10px] font-semibold text-indigo-100/90 line-clamp-2">${escapeHtml(subLine)}</p>
                   </div>
                   <div class="relative z-10 pl-2.5 flex items-center justify-between pt-2 border-t border-white/15">
                     <span class="text-[10px] font-extrabold text-white/90">Math Master</span>
-                    <span class="text-[10px] font-black bg-white/20 group-hover:bg-white group-hover:text-indigo-700 px-2 py-0.5 rounded-md transition-colors">Read →</span>
+                    <span class="text-[10px] font-black bg-white/20 group-hover:bg-white group-hover:text-indigo-700 px-2 py-0.5 rounded-md transition-colors">Open →</span>
                   </div>
                 </div>
               </button>
@@ -1665,15 +1668,59 @@
       } else renderAnalysisView();
     }
     function setCourseSubTab(tab) { courseSubTab = tab; renderDppSection(); }
-    function openCourseNoteBook(batchId, idx) {
-      const books = (courseNotesMap[batchId] && courseNotesMap[batchId].length) ? courseNotesMap[batchId] : DEFAULT_COURSE_NOTES;
-      const bk = books[idx]; if (!bk) return;
-      document.getElementById('nrChapterBadge').textContent = `Chapter ${String(idx + 1).padStart(2, '0')} • ${bk.subtitle || 'Class Notes'}`;
-      document.getElementById('nrTitle').textContent = bk.chapter || bk.title || 'Class Notes';
+    function getGroupedCourseBooks(batchId) {
+      const raw = (courseNotesMap[batchId] && courseNotesMap[batchId].length) ? courseNotesMap[batchId] : DEFAULT_COURSE_NOTES;
+      const map = new Map();
+      raw.forEach((item, i) => {
+        const fullTitle = String(item.chapter || item.title || `Chapter ${i + 1}`).trim();
+        let bookName = String(item.book || '').trim();
+        let partTitle = String(item.part || '').trim();
+        if (!bookName) {
+          const splitMatch = fullTitle.match(/^(.+?)\s*(?:—|–|-)\s*(.+)$/);
+          if (splitMatch) {
+            bookName = splitMatch[1].trim();
+            if (!partTitle) partTitle = splitMatch[2].trim();
+          } else {
+            bookName = fullTitle;
+          }
+        }
+        if (!map.has(bookName)) map.set(bookName, { bookName, parts: [] });
+        const group = map.get(bookName);
+        group.parts.push({ ...item, partTitle: partTitle || `Class ${group.parts.length + 1}` });
+      });
+      return Array.from(map.values());
+    }
+
+    function openCourseNoteBook(batchId, bookIdx, partIdx) {
+      const books = getGroupedCourseBooks(batchId);
+      const book = books[bookIdx]; if (!book) return;
+      const pIdx = Math.max(0, Math.min(book.parts.length - 1, Number(partIdx) || 0));
+      const bk = book.parts[pIdx]; if (!bk) return;
+
+      document.getElementById('nrChapterBadge').textContent = `Book ${String(bookIdx + 1).padStart(2, '0')} • ${bk.partTitle}${bk.subtitle ? ' • ' + bk.subtitle : ''}`;
+      document.getElementById('nrTitle').textContent = book.bookName;
+
       const body = document.getElementById('nrBody');
+      const tabsBar = book.parts.length > 1 ? `
+        <div class="bg-white border-b border-slate-200 px-3.5 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          ${book.parts.map((p, i) => `
+            <button type="button" onclick="openCourseNoteBook('${escapeJsStr(batchId)}', ${bookIdx}, ${i})" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-extrabold border transition-all ${i === pIdx ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-xs' : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-indigo-300'}">${escapeHtml(p.partTitle)}</button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const footerNav = book.parts.length > 1 ? `
+        <div class="bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-2 shrink-0">
+          <button type="button" ${pIdx === 0 ? 'disabled' : `onclick="openCourseNoteBook('${escapeJsStr(batchId)}', ${bookIdx}, ${pIdx - 1})"`} class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs disabled:opacity-40">← Previous Class</button>
+          <span class="text-[11px] font-extrabold text-slate-500">${pIdx + 1} / ${book.parts.length}</span>
+          <button type="button" ${pIdx === book.parts.length - 1 ? 'disabled' : `onclick="openCourseNoteBook('${escapeJsStr(batchId)}', ${bookIdx}, ${pIdx + 1})"`} class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs disabled:opacity-40">Next Class →</button>
+        </div>
+      ` : '';
+
       const sections = Array.isArray(bk.sections) ? bk.sections : [];
       if (sections.length) {
         body.innerHTML = `
+          ${tabsBar}
           <div class="flex-1 overflow-y-auto bg-slate-50 p-4 sm:p-6 space-y-4">
             ${bk.summary ? `<div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-4 text-xs sm:text-sm font-semibold text-indigo-950">${formatRichText(bk.summary)}</div>` : ''}
             ${sections.map((sec, sIdx) => `
@@ -1689,10 +1736,11 @@
               </article>
             `).join('')}
           </div>
+          ${footerNav}
         `;
         renderMath(body);
       } else {
-        body.innerHTML = `<div class="p-6 sm:p-8 overflow-y-auto h-full flex flex-col items-center justify-center text-center space-y-3 bg-white"><div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl">📖</div><h4 class="text-lg font-black text-slate-900">${escapeHtml(bk.chapter || 'Chapter Notes')}</h4><p class="text-xs sm:text-sm text-slate-600 max-w-md">${escapeHtml(bk.summary || 'Is chapter ke JSON notes abhi add nahi hue hain.')}</p></div>`;
+        body.innerHTML = `${tabsBar}<div class="flex-1 p-6 sm:p-8 overflow-y-auto flex flex-col items-center justify-center text-center space-y-3 bg-white"><div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl">📖</div><h4 class="text-lg font-black text-slate-900">${escapeHtml(bk.partTitle || book.bookName)}</h4><p class="text-xs sm:text-sm text-slate-600 max-w-md">${escapeHtml(bk.summary || 'Is class ke JSON notes abhi add nahi hue hain.')}</p></div>${footerNav}`;
       }
       document.getElementById('notesReaderModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
