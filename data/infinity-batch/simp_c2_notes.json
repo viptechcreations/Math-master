@@ -1,0 +1,32 @@
+[
+  {
+    "id": "inf-simp-c2",
+    "chapter": "Simplification — Class 2",
+    "subtitle": "Cube Identities, Fourth Power & a+b+c",
+    "pages": "3 Topics • 26 Qs",
+    "summary": "सरलीकरण (Simplification) की Class 2 में Cube Identities (घन सर्वसमिकाएँ), Power $1/2$ & Scaling Concepts, Type 3 (Cube Numericals) और Type 4 (Fourth Power, Sixth Power & $a+b+c$) के सवाल शामिल हैं।",
+    "sections": [
+      {
+        "heading": "PART 2: Cube Identities (घन सर्वसमिकाएँ)",
+        "content": "SSC और Railway परीक्षाओं में सबसे ज़्यादा इस्तेमाल होने वाली 6 घन सर्वसमिकाएँ:",
+        "formula": "1. $(a + b)^3 = a^3 + b^3 + 3ab(a + b)$\n2. $(a - b)^3 = a^3 - b^3 - 3ab(a - b)$\n3. $a^3 + b^3 = (a + b)(a^2 - ab + b^2)$\n4. $a^3 - b^3 = (a - b)(a^2 + ab + b^2)$\n5. $a^3 + b^3 = (a + b)^3 - 3ab(a + b)$\n6. $a^3 + b^3 + c^3 - 3abc = (a + b + c)(a^2 + b^2 + c^2 - ab - bc - ca)$",
+        "trick": "• अगर $a + b = 1$ हो, तो $a^3 + b^3 = 1 - 3ab$।\n• अगर $a + b + c = 0$ हो, तो $a^3 + b^3 + c^3 = 3abc$।",
+        "example": "Q: $(0.54)^3 + (0.46)^3 = ?$\nSol: यहाँ $a + b = 1$ है $\\Rightarrow 1 - 3(0.54)(0.46) = 1 - 0.7452 = 0.2548$।"
+      },
+      {
+        "heading": "TYPE 3: Cube Identity Numericals & Key Concepts",
+        "content": "1. Power $1/2$: $x^{1/2} = \\sqrt{x}$ (जैसे $16^{1/2} = 4$ और $4^{3/2} = (\\sqrt{4})^3 = 8$)।\n2. Scaling: अगर हर संख्या $10$ गुना (या $3$ गुना) हो, तो square में $10^2$ गुना और cube में $10^3$ (या $3^3$) गुना हो जाता है।",
+        "formula": "$\\frac{a^3 + b^3}{a^2 - ab + b^2} = a + b$\n$\\frac{a^3 - b^3}{a^2 + ab + b^2} = a - b$",
+        "trick": "पहले देखो बीच वाला term $a \\times b$ है या नहीं (जैसे $0.69 = 2.3 \\times 0.3$)। अगर है, तो answer सीधा $a \\pm b$।",
+        "example": "Q: $\\frac{(2.3)^3 - 0.027}{(2.3)^2 + 0.69 + 0.09} = ?$\nSol: $0.027 = (0.3)^3$ और $2.3 \\times 0.3 = 0.69 \\Rightarrow a - b = 2.3 - 0.3 = 2$।"
+      },
+      {
+        "heading": "TYPE 4: Fourth Power, Sixth Power & $a + b + c$",
+        "content": "बड़ी घात ($4$ या $6$) और तीन संख्याओं ($a, b, c$) वाले व्यंजकों को बिना गुणा किए सीधे identity से हल करें:",
+        "formula": "$\\frac{a^4 - b^4}{a^2 + b^2} = a^2 - b^2$   |   $\\frac{a^4 - b^4}{a^2 - b^2} = a^2 + b^2$\n$\\frac{a^6 - b^6}{a^4 + a^2b^2 + b^4} = a^2 - b^2$\n$\\frac{a^3 + b^3 + c^3 - 3abc}{a^2 + b^2 + c^2 - ab - bc - ca} = a + b + c$",
+        "trick": "Sign + Unit Digit: अगर $a < b$ है (जैसे $3.8^4 - 4.9^4$), तो answer हमेशा negative होगा — positive options तुरंत काट दो।",
+        "example": "Q: $\\frac{(0.9)^6 - (0.4)^6}{(0.9)^4 + 0.1296 + (0.4)^4} = ?$\nSol: $(0.9)^2 - (0.4)^2 = 0.81 - 0.16 = 0.65$।"
+      }
+    ]
+  }
+]
