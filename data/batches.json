@@ -6,15 +6,16 @@
     "thumb": "./images/infinity-batch.jpg",
     "folder": "./data/infinity-batch",
     "notes_files": [
-      "notes.json"
+      "notes.json",
       "simp_c2_notes.json"
     ],
     "notes_test_files": [
-      "notes_test.json"
+      "notes_test.json",
       "simp_c2_test.json"
     ],
     "dpp_files": [
-      "dpp.json"
+      "dpp.json",
+      "simp_dpp2.json"
     ]
   },
   {
