@@ -1,0 +1,32 @@
+[
+  {
+    "id": "inf-simp-c1",
+    "chapter": "Simplification — Class 1",
+    "subtitle": "Algebraic Identities, Type 1 & Type 2",
+    "pages": "3 Topics • 14 Qs",
+    "summary": "सरलीकरण (Simplification) की Class 1 में सबसे ज़्यादा पूछे जाने वाली Square Identities, Type 1 ($a^2 - b^2$) और Type 2 ($(a+b)^2, (a-b)^2$) के सवाल और Ultra Calci Tricks शामिल हैं।",
+    "sections": [
+      {
+        "heading": "PART 1: Algebraic Identities (बीजीय सर्वसमिकाएँ)",
+        "content": "ये 6 वर्ग सर्वसमिकाएँ (Square Identities) SSC और Railway के हर एग्जाम में सीधे इस्तेमाल होती हैं:",
+        "formula": "1. $(a + b)^2 = a^2 + 2ab + b^2$ (जोड़ का वर्ग)\n2. $(a - b)^2 = a^2 - 2ab + b^2$ (अंतर का वर्ग)\n3. $a^2 - b^2 = (a + b)(a - b)$ (सबसे ज़्यादा काम आता है)\n4. $(a + b)^2 + (a - b)^2 = 2(a^2 + b^2) \\Rightarrow \\frac{(a+b)^2 + (a-b)^2}{a^2 + b^2} = 2$\n5. $(a + b)^2 - (a - b)^2 = 4ab \\Rightarrow \\frac{(a+b)^2 - (a-b)^2}{ab} = 4$\n6. $(a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca)$",
+        "trick": "बड़ी संख्याओं का वर्ग (square) कभी मत करो — हमेशा ऊपर दी गई identity का pattern पहचानो।",
+        "example": "तीन वर्ग + सारे $2ab$ वाले जोड़े दिखें $\\Rightarrow$ सीधा $(a + b + c)^2$ लगाओ।"
+      },
+      {
+        "heading": "TYPE 1: $a^2 - b^2$ Numericals ($a^2 - b^2$ वाले प्रश्न)",
+        "content": "जब दो बड़ी संख्याओं या decimals के वर्गों का अंतर निकालना हो, तो कभी भी सीधा वर्ग न करें।",
+        "formula": "$a^2 - b^2 = (a + b)(a - b)$\n$\\frac{a^2 - b^2}{a - b} = a + b$\n$\\sqrt{a^2 - b^2} = \\sqrt{(a + b)(a - b)}$",
+        "trick": "Ultra Calci (Unit Digit + ÷3):\n• $a^2 - b^2$ का unit digit: सिर्फ़ आख़िरी अंक लो ($999^2 \\to 1, 998^2 \\to 4; 1 - 4 \\to 11 - 4 = 7$)।\n• Decimal में जैसे $9.8 \\times 6.9$: आख़िरी अंक $8 \\times 9 = 72 \\to 2$।\n• अगर कोई factor 3 से divisible है, तो answer भी 3 से divisible होगा — options का digit sum check करो।",
+        "example": "Q: $999^2 - 998^2 = ?$\nSol: $(999 + 998)(999 - 998) = 1997 \\times 1 = 1997$\n\nQ: $\\sqrt{272^2 - 128^2} = ?$\nSol: $\\sqrt{(272 + 128)(272 - 128)} = \\sqrt{400 \\times 144} = 20 \\times 12 = 240$"
+      },
+      {
+        "heading": "TYPE 2: $(a + b)^2$ & $(a - b)^2$ Numericals",
+        "content": "इन सवालों में लंबी गणना करने की कोई ज़रूरत नहीं होती — बस बीच का चिह्न ($+$ या $-$) देखकर सीधा उत्तर टिक करें।",
+        "formula": "$\\frac{(a + b)^2 + (a - b)^2}{a^2 + b^2} = 2$\n$\\frac{(a + b)^2 - (a - b)^2}{ab} = 4$\n$a^2 \\pm 2ab + b^2 = (a \\pm b)^2$\n$\\frac{(a + b + c)^2}{a + b + c} = a + b + c$",
+        "trick": "जोड़ो तो 2, घटाओ तो 4 — बिना किसी calculation के!\n• $(a+b)^2 + (a-b)^2$ के नीचे $a^2+b^2$ हो $\\Rightarrow$ Answer हमेशा $2$।\n• $(a+b)^2 - (a-b)^2$ के नीचे $ab$ हो $\\Rightarrow$ Answer हमेशा $4$।",
+        "example": "Q: $\\frac{(555 + 444)^2 + (555 - 444)^2}{555 \\times 555 + 444 \\times 444} = ?$\nSol: बीच में $+$ है $\\Rightarrow$ सीधा Answer $= 2$।\n\nQ: $\\frac{(326 + 222)^2 - (326 - 222)^2}{326 \\times 222} = ?$\nSol: बीच में $-$ है $\\Rightarrow$ सीधा Answer $= 4$।"
+      }
+    ]
+  }
+]
