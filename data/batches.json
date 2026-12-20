@@ -5,7 +5,9 @@
     "subtitle": "Arithmetic + Advanced • Abhinay Sharma 2.0",
     "thumb": "./images/infinity-batch.jpg",
     "folder": "./data/infinity-batch",
-    "notes_file": "notes.json",
+    "notes_files": [
+      "notes.json"
+    ],
     "notes_test_files": [
       "notes_test.json"
     ],
@@ -19,7 +21,6 @@
     "subtitle": "Complete Maths VOD • Chapter-wise DPPs",
     "thumb": "./images/selection-vod-1.jpg",
     "folder": "./data/selection-vod-1",
-    "notes_file": "class_notes.json",
     "notes_files": [
       "class_notes.json"
     ],
@@ -57,7 +58,6 @@
     "subtitle": "Fast Calculation Tricks & Drills",
     "thumb": "./images/ultra-calci-1.jpg",
     "folder": "./data/ultra-calci-1",
-    "notes_file": "class_notes.json",
     "notes_files": [
       "class_notes.json"
     ],
