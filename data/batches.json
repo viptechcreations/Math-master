@@ -1,11 +1,30 @@
 [
   {
+    "id": "infinity-batch",
+    "name": "Maths Special — Infinity Batch",
+    "subtitle": "Arithmetic + Advanced • Abhinay Sharma 2.0",
+    "thumb": "./images/infinity-batch.jpg",
+    "folder": "./data/infinity-batch",
+    "notes_file": "notes.json",
+    "notes_test_files": [
+      "notes_test.json"
+    ],
+    "dpp_files": [
+      "dpp.json"
+    ]
+  },
+  {
     "id": "selection-vod-1",
     "name": "Selection VOD 1.0",
+    "subtitle": "Complete Maths VOD • Chapter-wise DPPs",
     "thumb": "./images/selection-vod-1.jpg",
     "folder": "./data/selection-vod-1",
+    "notes_file": "class_notes.json",
     "notes_files": [
       "class_notes.json"
+    ],
+    "notes_test_files": [
+      "notes_test.json"
     ],
     "dpp_files": [
       "dpp.json",
@@ -35,10 +54,15 @@
   {
     "id": "ultra-calci-1",
     "name": "Calculation King — Ultra Calci Batch 1.1",
+    "subtitle": "Fast Calculation Tricks & Drills",
     "thumb": "./images/ultra-calci-1.jpg",
     "folder": "./data/ultra-calci-1",
+    "notes_file": "class_notes.json",
     "notes_files": [
       "class_notes.json"
+    ],
+    "notes_test_files": [
+      "notes_test.json"
     ],
     "dpp_files": [
       "dpp.json"
