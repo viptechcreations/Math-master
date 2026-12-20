@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Math Master — PYQ &amp; DPP Practice</title>
+  <title>Math Master — PYQ &amp; Courses</title>
   <meta name="theme-color" content="#4f46e5" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -139,6 +139,73 @@
     .transform-style-3d { transform-style: preserve-3d; }
     .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     .rotate-y-180 { transform: rotateY(180deg); }
+  
+    /* 3D Hardcover Chapter Books */
+    .book-stage {
+      perspective: 1100px;
+      padding: 6px 4px 12px;
+    }
+    .book-3d {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      transform-style: preserve-3d;
+      transform: rotateY(-14deg) rotateX(2deg);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      border-radius: 5px 14px 14px 5px;
+      box-shadow:
+        -8px 14px 24px -6px rgba(15, 23, 42, 0.28),
+        inset 10px 0 18px -6px rgba(0, 0, 0, 0.28),
+        inset -2px 0 4px rgba(255, 255, 255, 0.25);
+    }
+    .book-stage:hover .book-3d {
+      transform: rotateY(-26deg) rotateX(3deg) translateY(-6px) scale(1.02);
+      box-shadow:
+        -16px 22px 34px -8px rgba(79, 70, 229, 0.34),
+        inset 12px 0 20px -6px rgba(0, 0, 0, 0.32);
+    }
+    .book-stage:active .book-3d {
+      transform: rotateY(-10deg) scale(0.98);
+    }
+    /* Book Spine Crease */
+    .book-3d::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 12px;
+      width: 3px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.28), rgba(255,255,255,0.22), rgba(0,0,0,0.12));
+      pointer-events: none;
+    }
+    /* Realistic 3D White Paper Pages Edge on Right */
+    .book-3d::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -9px;
+      width: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #f8fafc 0px,
+        #f8fafc 1.5px,
+        #cbd5e1 1.5px,
+        #cbd5e1 2.5px
+      );
+      border-radius: 0 3px 3px 0;
+      transform: rotateY(78deg);
+      transform-origin: left center;
+      box-shadow: 2px 0 6px rgba(0,0,0,0.15);
+      pointer-events: none;
+    }
+    .book-gloss {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.04) 38%, transparent 60%);
+      pointer-events: none;
+    }
   </style>
 </head>
 <body class="min-h-screen font-sans antialiased flex flex-col pb-28 md:pb-14">
@@ -156,14 +223,14 @@
           <div class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">
             Math <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Master</span>
           </div>
-          <div class="text-[11px] font-semibold text-slate-500 mt-1">PYQ &amp; DPP Practice Arena</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-1">PYQ &amp; Courses Practice Arena</div>
         </div>
       </button>
 
       <nav class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-2xl border border-slate-200/80">
         <button type="button" onclick="switchTab('home')" data-nav="home" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Home</button>
         <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">PYQ</button>
-        <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">DPP</button>
+        <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Courses</button>
         <a href="./marathons.html" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition-all">🔥 Marathons</a>
         <button type="button" onclick="switchTab('saved')" data-nav="saved" class="desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
           <span>Saved</span>
@@ -228,7 +295,7 @@
                 ⚡ Start PYQ Mocks
               </button>
               <button type="button" onclick="switchTab('dpp')" class="px-4 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-extrabold text-sm transition-all hover:-translate-y-0.5 active:scale-95">
-                📚 DPP Tests
+                📚 Courses
               </button>
               <button type="button" onclick="openMistakeBankTestSetup()" class="px-4 py-3 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-200 hover:border-rose-200 font-bold text-sm transition-all active:scale-95">
                 🛡️ Mistakes
@@ -290,7 +357,7 @@
 
         <div onclick="switchTab('dpp')" class="card-lift cursor-pointer relative overflow-hidden bg-white rounded-2xl border border-slate-200/90 hover:border-purple-300 p-4 sm:p-5 shadow-xs">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold text-slate-500">DPP Questions</span>
+            <span class="text-xs font-bold text-slate-500">Courses &amp; DPPs</span>
             <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm">⚡</span>
           </div>
           <div class="text-2xl sm:text-3xl font-black text-slate-900">
@@ -371,9 +438,9 @@
       <div id="dppBatchLobbyPanel" class="space-y-5">
         <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Daily Practice</span>
-            <h2 class="text-xl font-black text-slate-900 mt-0.5">DPP Practice Batches</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Select a batch to open its chapter-wise DPP sets &amp; random mocks</p>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Paid &amp; Practice Batches</span>
+            <h2 class="text-xl font-black text-slate-900 mt-0.5">Courses</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Select a course to open its chapter-wise practice sets &amp; random mocks</p>
           </div>
           <button type="button" onclick="openMistakeBankTestSetup()" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold transition-all">🛡️ Mistake Bank (<span id="lobbyMistakeCount">0</span>)</button>
         </div>
@@ -382,15 +449,53 @@
 
       <div id="dppBatchDetailPanel" class="hidden space-y-5">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="backToDppBatchLobby()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">← All Batches</button>
-          <span id="dppBatchSetCount" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">0 sets</span>
+          <button type="button" onclick="backToDppBatchLobby()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all">← All Courses</button>
+          <span id="dppBatchSetCount" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">3 Sections</span>
         </div>
         <div id="dppBatchBanner" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden"></div>
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-2.5">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Filter by Chapter</div>
-          <div id="dppBatchChapterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- 3-SECTION COURSE SWITCHER -->
+        <div class="grid grid-cols-3 gap-1.5 sm:gap-2 bg-white p-1.5 rounded-2xl border border-slate-200/90 shadow-xs">
+          <button type="button" onclick="setCourseSubTab('notes')" data-ctab="notes" class="course-sub-btn py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5">
+            <span>📖</span><span>Class Notes</span>
+          </button>
+          <button type="button" onclick="setCourseSubTab('notes_test')" data-ctab="notes_test" class="course-sub-btn py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5">
+            <span>📝</span><span>Notes Test</span>
+          </button>
+          <button type="button" onclick="setCourseSubTab('dpp_test')" data-ctab="dpp_test" class="course-sub-btn py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1.5">
+            <span>⚡</span><span>DPP Test</span>
+          </button>
         </div>
-        <div id="dppSetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- SECTION 1: CLASS NOTES (3D BOOKS) -->
+        <div id="courseNotesPanel" class="space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h3 class="text-sm sm:text-base font-black text-slate-900">📖 3D Chapter Class Notes</h3>
+              <p class="text-[11px] text-slate-500">Kisi bhi 3D book par tap karein chapter notes padhne ke liye</p>
+            </div>
+            <span id="courseNotesCountBadge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">0 Books</span>
+          </div>
+          <div id="courseNotesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+        </div>
+
+        <!-- SECTION 2: CLASS NOTES TEST -->
+        <div id="courseNotesTestPanel" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-2.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Filter Notes Test by Chapter</div>
+            <div id="notesTestChapterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+          <div id="notesTestSetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- SECTION 3: DPP TEST -->
+        <div id="courseDppTestPanel" class="hidden space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-xs space-y-2.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Filter DPP Test by Chapter</div>
+            <div id="dppBatchChapterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
+          </div>
+          <div id="dppSetsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
       </div>
 
       <div id="dppAnalysisPanel" class="hidden space-y-5">
@@ -469,7 +574,7 @@
   <nav id="bottomNav" class="md:hidden fixed bottom-3 inset-x-3 z-30 glass-header border border-slate-200/90 rounded-2xl px-1.5 py-1.5 flex items-center justify-around shadow-[0_8px_30px_rgba(15,23,42,0.12)]">
     <button type="button" onclick="switchTab('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">🏠</span><span class="text-[10px] font-extrabold mt-0.5">Home</span></button>
     <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">📄</span><span class="text-[10px] font-extrabold mt-0.5">PYQ</span></button>
-    <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">⚡</span><span class="text-[10px] font-extrabold mt-0.5">DPP</span></button>
+    <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="mobile-nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">📚</span><span class="text-[10px] font-extrabold mt-0.5">Courses</span></button>
     <a href="./marathons.html" class="flex flex-col items-center px-3 py-1.5 rounded-xl text-slate-500"><span class="text-base">🔥</span><span class="text-[10px] font-extrabold mt-0.5">Live</span></a>
     <button type="button" onclick="switchTab('saved')" data-nav="saved" class="mobile-nav-btn relative flex flex-col items-center px-3 py-1.5 rounded-xl transition-all"><span class="text-base">🔖</span><span class="text-[10px] font-extrabold mt-0.5">Saved</span><span id="mobileSavedDot" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-rose-500 ring-2 ring-white"></span></button>
   </nav>
@@ -858,18 +963,53 @@
     </div>
   </div>
 
+
+  <!-- INLINE CLASS NOTES / PDF READER MODAL -->
+  <div id="notesReaderModal" onclick="closeNotesReader()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div onclick="event.stopPropagation()" class="modal-pop bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-4xl h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 px-4 sm:px-5 py-3.5 text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <div id="nrChapterBadge" class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-100">Chapter Notes</div>
+          <h3 id="nrTitle" class="text-sm sm:text-base font-black truncate">Class Notes</h3>
+        </div>
+        <button type="button" onclick="closeNotesReader()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold text-sm shrink-0">✕</button>
+      </div>
+      <div id="nrBody" class="flex-1 bg-slate-100 overflow-hidden relative flex flex-col"></div>
+    </div>
+  </div>
+
   <div id="toastStack" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
   <script>
     const BATCHES_INDEX_URL = './data/batches.json', PYQ_INDEX_URL = './data/pyq.json', FORMULAS_URLS = ['./data/formulas.json', './formulas.json'], STORAGE_KEY = 'math_master_state_v6';
     const BATCH_GRADIENTS = ['from-indigo-600 via-purple-600 to-fuchsia-600', 'from-sky-600 via-blue-600 to-indigo-700', 'from-emerald-600 via-teal-600 to-cyan-600', 'from-amber-500 via-orange-600 to-rose-600'];
-    const DEFAULT_BATCHES = [{ id: 'selection-vod-1', name: 'Selection VOD 1.0', thumb: './images/selection-vod-1.jpg', folder: './data/selection-vod-1' }];
+    const DEFAULT_BATCHES = [
+      { id: 'infinity-batch', name: 'Maths Special — Infinity Batch', subtitle: 'Arithmetic + Advanced • Abhinay Sharma 2.0', thumb: './images/infinity-batch.jpg', folder: './data/infinity-batch', dppFiles: ['dpp.json'] },
+      { id: 'selection-vod-1', name: 'Selection VOD 1.0', subtitle: 'Complete Maths VOD • Chapter-wise DPPs', thumb: './images/selection-vod-1.jpg', folder: './data/selection-vod-1', dppFiles: ['dpp.json'] }
+    ];
     const DEFAULT_PYQ = [{ id: 'ssc-cgl-2026-1325', name: 'SSC CGL 2026 Tier-1 (1325 PYQs)', subtitle: 'All 53 Shifts • Part 3 Chapter-wise Mocks', youtubeUrl: 'https://www.youtube.com/live/HNlnM_dNaRY', thumb: '', chapters: [{ name: 'Number System', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_ns_mock1.json' }, { title: 'Mock 2', qCount: 22, file: './data/pyq/cgl26_ns_mock2.json' }] }, { name: 'Algebra', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_alg_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_alg_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_alg_mock3.json' }, { title: 'Mock 4', qCount: 30, file: './data/pyq/cgl26_alg_mock4.json' }] }, { name: 'Trigonometry', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_trig_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_trig_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_trig_mock3.json' }] }] }];
     const DEFAULT_FORMULAS = [{ id: 'fm-2d-1', topic: 'Mensuration 2D', title: 'Circle', front: 'Circle ($r$): Area & Circumference?', back: 'Area $= \\pi r^2$, Circumference $= 2\\pi r$', trick: '$r=7 \\Rightarrow C=44, A=154$' }];
 
-    let batchesMeta = [], pyqSeriesData = [], pyqLoadedQuestionsMap = {}, dppData = [], formulasData = [];
+    let batchesMeta = [], pyqSeriesData = [], pyqLoadedQuestionsMap = {}, dppData = [], notesTestData = [], courseNotesMap = {}, formulasData = [];
     let currentTab = 'home', currentLang = 'both', pyqSubView = 'lobby', selectedPyqSeriesId = '', selectedPyqChapterName = '', lastTestSource = 'dpp';
-    let dppSubView = 'batches', selectedDppBatch = '', selectedDppChapter = 'All', savedSubTab = 'mistakes', lightboxScale = 1;
+    let dppSubView = 'batches', selectedDppBatch = '', courseSubTab = 'notes', selectedDppChapter = 'All', selectedNotesTestChapter = 'All', savedSubTab = 'mistakes', lightboxScale = 1;
+
+    const BOOK_THEMES = [
+      'from-indigo-600 via-indigo-700 to-purple-800',
+      'from-purple-600 via-violet-700 to-indigo-800',
+      'from-blue-600 via-indigo-700 to-slate-900',
+      'from-violet-600 via-purple-700 to-fuchsia-800',
+      'from-indigo-700 via-blue-700 to-cyan-800',
+      'from-fuchsia-600 via-purple-700 to-indigo-900'
+    ];
+    const DEFAULT_COURSE_NOTES = [
+      { id: 'n-1', chapter: 'Percentage', subtitle: 'Class Notes • Part 1 & 2', pages: 'PDF', pdfUrl: '', summary: 'Percentage to Fraction Table, Successive Change, Election & Venn Diagram concepts.' },
+      { id: 'n-2', chapter: 'Ratio & Proportion', subtitle: 'Class Notes • Complete', pages: 'PDF', pdfUrl: '', summary: 'Ratio Balancing, Coins, Income-Expenditure & Age problems.' },
+      { id: 'n-3', chapter: 'Profit & Loss', subtitle: 'Class Notes • Complete', pages: 'PDF', pdfUrl: '', summary: 'CP-SP-MP Ratio, Dishonest Shopkeeper & Successive Discount.' },
+      { id: 'n-4', chapter: 'Time & Work', subtitle: 'Class Notes • Complete', pages: 'PDF', pdfUrl: '', summary: 'LCM Method, Efficiency, Alternate Days & Pipe-Cistern.' },
+      { id: 'n-5', chapter: 'Number System', subtitle: 'Class Notes • Complete', pages: 'PDF', pdfUrl: '', summary: 'Divisibility Rules, Unit Digit, Remainder Theorem & Factors.' },
+      { id: 'n-6', chapter: 'Algebra', subtitle: 'Class Notes • Complete', pages: 'PDF', pdfUrl: '', summary: 'Identities, Symmetric Expressions, Value Putting & Surds.' }
+    ];
     let progress = { lang: 'both', streak: 1, lastActiveDate: '', solvedIds: [], mistakes: [], bookmarks: [], masteredFormulas: [], totalAttempts: 0, totalCorrect: 0, testsCompleted: 0, bestScores: {} };
     let formulaStudy = { open: false, topic: '', mode: 'flashcards', queue: [], index: 0, flipped: false };
     let setupConfig = { title: '', setKey: '', questions: [], timerMode: 'sectional', minutes: 15, marking: 'ssc', source: 'dpp' };
@@ -1263,16 +1403,31 @@
         if (f1 || f2) formulasData = (f1 || f2).map((x, i) => ({ id: String(x.id || `fm_${i}`), topic: x.topic || 'General', title: x.title || x.front || '', title_hi: x.title_hi || '', front: x.front || x.title || '', back: x.back || x.formula || '', trick: x.trick || x.note || '' }));
         if (pyqRaw) pyqSeriesData = pyqRaw;
         if (batchesRaw) {
-          const clean = batchesRaw.map((b, i) => ({ id: b.id || `b-${i}`, name: b.name || `Batch ${i + 1}`, thumb: b.thumb || '', folder: String(b.folder || `./data/${b.id}`).replace(/\/+$/, ''), dppFiles: Array.isArray(b.dpp_files) && b.dpp_files.length ? b.dpp_files : ['dpp.json'] }));
-          const res = await Promise.allSettled(clean.map(async b => {
-            const arr = await Promise.allSettled(b.dppFiles.map(f => fetchArraySilent(/^(https?:\/\/|\.?\/)/i.test(f) ? f : `${b.folder}/${f.replace(/^\/+/, '')}`)));
-            const out = []; let idx = 0;
-            arr.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) r.value.forEach(item => out.push(normalizeQuestion(item, idx++, 'dpp', b))); });
-            return out;
+          const clean = batchesRaw.map((b, i) => ({
+            id: b.id || `b-${i}`, name: b.name || `Batch ${i + 1}`, subtitle: b.subtitle || '', thumb: b.thumb || '',
+            folder: String(b.folder || `./data/${b.id}`).replace(/\/+$/, ''),
+            dppFiles: Array.isArray(b.dpp_files) && b.dpp_files.length ? b.dpp_files : ['dpp.json'],
+            notesFile: b.notes_file || 'notes.json',
+            notesTestFiles: Array.isArray(b.notes_test_files) && b.notes_test_files.length ? b.notes_test_files : ['notes_test.json']
           }));
-          const merged = []; res.forEach(r => { if (r.status === 'fulfilled' && r.value) merged.push(...r.value); });
+          const res = await Promise.allSettled(clean.map(async b => {
+            const resolveUrl = f => /^(https?:\/\/|\.?\/)/i.test(f) ? f : `${b.folder}/${String(f).replace(/^\/+/, '')}`;
+            const [dppArr, ntArr, notesArr] = await Promise.all([
+              Promise.allSettled(b.dppFiles.map(f => fetchArraySilent(resolveUrl(f)))),
+              Promise.allSettled(b.notesTestFiles.map(f => fetchArraySilent(resolveUrl(f)))),
+              fetchArraySilent(resolveUrl(b.notesFile))
+            ]);
+            const dppOut = [], ntOut = []; let idx = 0, nIdx = 0;
+            dppArr.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) r.value.forEach(item => dppOut.push(normalizeQuestion(item, idx++, 'dpp', b))); });
+            ntArr.forEach(r => { if (r.status === 'fulfilled' && Array.isArray(r.value)) r.value.forEach(item => ntOut.push(normalizeQuestion(item, nIdx++, 'notes_test', b))); });
+            if (Array.isArray(notesArr) && notesArr.length) courseNotesMap[b.id] = notesArr;
+            return { dppOut, ntOut };
+          }));
+          const mergedDpp = [], mergedNt = [];
+          res.forEach(r => { if (r.status === 'fulfilled' && r.value) { mergedDpp.push(...r.value.dppOut); mergedNt.push(...r.value.ntOut); } });
           batchesMeta = clean;
-          if (merged.length) { const s = new Set(); dppData = merged.filter(x => !s.has(x.id) && s.add(x.id)); }
+          if (mergedDpp.length) { const s = new Set(); dppData = mergedDpp.filter(x => !s.has(x.id) && s.add(x.id)); }
+          if (mergedNt.length) { const s = new Set(); notesTestData = mergedNt.filter(x => !s.has(x.id) && s.add(x.id)); }
         }
         refreshAll();
       } catch (e) {} finally { if (icon) setTimeout(() => icon.classList.remove('spin-icon'), 450); if (isManual) showToast('Updated!', 'success'); }
@@ -1283,14 +1438,14 @@
     const formatRichText = s => s ? String(s).replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '') : '';
     const formatMMSS = sec => `${String(Math.floor(Math.max(0, sec || 0) / 60)).padStart(2, '0')}:${String(Math.floor(Math.max(0, sec || 0) % 60)).padStart(2, '0')}`;
     const formatSecShort = sec => { const s = Math.max(0, Math.round(sec || 0)); return s < 60 ? `${s}s` : `${Math.floor(s / 60)}m ${s % 60}s`; };
-    const getAllQuestions = () => [...dppData, ...Object.values(pyqLoadedQuestionsMap)];
+    const getAllQuestions = () => [...dppData, ...notesTestData, ...Object.values(pyqLoadedQuestionsMap)];
     const findQuestionById = id => getAllQuestions().find(q => q.id === id) || null;
 
     function buildBatchCardsData(arr) {
       const map = new Map();
-      batchesMeta.forEach(b => map.set(b.name, { id: b.id, name: b.name, thumb: b.thumb || '', items: [], chapters: new Set(), sets: new Set() }));
-      arr.forEach(item => { const b = item.batch || 'General'; if (!map.has(b)) map.set(b, { id: item.batchId || b, name: b, thumb: item.batch_thumb || '', items: [], chapters: new Set(), sets: new Set() }); const e = map.get(b); e.items.push(item); e.chapters.add(item.chapter); e.sets.add(`${item.chapter}__${item.set}`); });
-      return Array.from(map.values()).filter(b => b.items.length > 0);
+      batchesMeta.forEach(b => map.set(b.name, { id: b.id, name: b.name, subtitle: b.subtitle || '', thumb: b.thumb || '', items: [], chapters: new Set(), sets: new Set() }));
+      arr.forEach(item => { const b = item.batch || 'General'; if (!map.has(b)) map.set(b, { id: item.batchId || b, name: b, subtitle: '', thumb: item.batch_thumb || '', items: [], chapters: new Set(), sets: new Set() }); const e = map.get(b); e.items.push(item); e.chapters.add(item.chapter); e.sets.add(`${item.chapter}__${item.set}`); });
+      return Array.from(map.values());
     }
 
     function openImageLightbox(src) { if (!src) return; lightboxScale = 1; const img = document.getElementById('lightboxImg'); img.src = src; img.style.transform = 'scale(1)'; document.getElementById('lightboxZoomPct').textContent = '100%'; document.getElementById('imageLightbox').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
@@ -1337,7 +1492,7 @@
       document.getElementById('statPyqSeries').textContent = `${pyqSeriesData.length} PYQ series ready`;
       document.getElementById('statDppAttempted').textContent = progress.solvedIds.filter(id => validDpp.has(id)).length;
       document.getElementById('statDppTotal').textContent = `/${dppData.length}`;
-      document.getElementById('statDppBatches').textContent = `${buildBatchCardsData(dppData).length} batches ready`;
+      document.getElementById('statDppBatches').textContent = `${buildBatchCardsData(dppData).length} courses ready`;
       document.getElementById('statAccuracy').textContent = `${progress.totalAttempts > 0 ? Math.round((progress.totalCorrect / progress.totalAttempts) * 100) : 0}%`;
       document.getElementById('statTestsTaken').textContent = `${progress.testsCompleted} tests completed`;
       document.getElementById('statMistakeCount').textContent = progress.mistakes.filter(id => validAll.has(id)).length;
@@ -1437,27 +1592,122 @@
       document.getElementById('dppAnalysisPanel').classList.toggle('hidden', dppSubView !== 'analysis');
       if (dppSubView === 'batches') {
         const bs = buildBatchCardsData(dppData);
-        document.getElementById('dppBatchGrid').innerHTML = bs.length ? bs.map((b, i) => `<div onclick="openDppBatch('${escapeJsStr(b.name)}')" class="card-lift group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">${renderBatchThumbBox(b, BATCH_GRADIENTS[i % BATCH_GRADIENTS.length], 'DPP Batch', `${b.sets.size} DPPs`, '')}<div class="p-4 space-y-3"><h3 class="font-extrabold text-base group-hover:text-indigo-600 transition-colors">${escapeHtml(b.name)}</h3><div class="w-full py-2.5 rounded-xl bg-indigo-50 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-purple-600 text-indigo-700 group-hover:text-white font-bold text-xs text-center transition-all">Open DPP Sets →</div></div></div>`).join('') : `<div class="col-span-full bg-white rounded-2xl border p-10 text-center text-sm text-slate-500">No DPP batches yet.</div>`;
+        document.getElementById('dppBatchGrid').innerHTML = bs.length ? bs.map((b, i) => `<div onclick="openDppBatch('${escapeJsStr(b.name)}')" class="card-lift group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">${renderBatchThumbBox(b, BATCH_GRADIENTS[i % BATCH_GRADIENTS.length], 'Course', b.sets.size ? `${b.sets.size} Sets` : 'New Course', '')}<div class="p-4 flex-1 flex flex-col justify-between gap-3"><div><h3 class="font-extrabold text-base group-hover:text-indigo-600 transition-colors">${escapeHtml(b.name)}</h3>${b.subtitle ? `<p class="text-xs text-slate-500 mt-1">${escapeHtml(b.subtitle)}</p>` : ''}</div><div class="w-full py-2.5 rounded-xl bg-indigo-50 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-purple-600 text-indigo-700 group-hover:text-white font-bold text-xs text-center transition-all">${b.sets.size ? 'Open Course →' : 'View Course →'}</div></div></div>`).join('') : `<div class="col-span-full bg-white rounded-2xl border p-10 text-center text-sm text-slate-500">No courses yet.</div>`;
       } else if (dppSubView === 'detail') {
         const b = buildBatchCardsData(dppData).find(x => x.name === selectedDppBatch); if (!b) return backToDppBatchLobby();
-        document.getElementById('dppBatchBanner').innerHTML = `<div class="p-4"><h2 class="text-lg font-black">${escapeHtml(b.name)}</h2><p class="text-xs text-slate-500">${b.chapters.size} Chapters • ${b.sets.size} DPPs</p></div>`;
-        const chs = ['All', ...Array.from(b.chapters)];
-        document.getElementById('dppBatchChapterPills').innerHTML = chs.map(c => `<button type="button" onclick="selectedDppChapter='${escapeJsStr(c)}';renderDppSection();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${c === selectedDppChapter ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-xs' : 'bg-white text-slate-600 hover:border-indigo-300'}">${escapeHtml(c)}</button>`).join('');
-        const filt = selectedDppChapter === 'All' ? b.items : b.items.filter(q => q.chapter === selectedDppChapter);
-        const sm = new Map(); filt.forEach(item => { const k = `${item.chapter}__${item.set}`; if (!sm.has(k)) sm.set(k, { chapter: item.chapter, set: item.set, qs: [] }); sm.get(k).qs.push(item); });
-        const arr = Array.from(sm.values()); document.getElementById('dppBatchSetCount').textContent = `${arr.length} sets`;
+        document.getElementById('dppBatchBanner').innerHTML = `<div class="flex flex-col sm:flex-row">${b.thumb ? `<div class="w-full sm:w-52 aspect-video sm:h-32 shrink-0 bg-slate-100"><img src="${escapeHtml(b.thumb)}" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" /></div>` : ''}<div class="p-4 flex flex-col justify-center"><span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">Course Workspace</span><h2 class="text-lg font-black text-slate-900">${escapeHtml(b.name)}</h2><p class="text-xs text-slate-500 mt-0.5">${escapeHtml(b.subtitle || `${b.chapters.size} Chapters • ${b.sets.size} DPPs`)}</p></div></div>`;
 
-        let cardsHtml = arr.map(s => `<div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-black mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions</p></div><button type="button" onclick="openSetTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-xs">⚡ Start Test</button></div>`).join('');
+        // Update 3-tab buttons & visibility
+        document.querySelectorAll('.course-sub-btn').forEach(btn => {
+          const active = btn.dataset.ctab === courseSubTab;
+          btn.className = active
+            ? 'course-sub-btn py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm transition-all flex items-center justify-center gap-1.5'
+            : 'course-sub-btn py-2.5 px-2 rounded-xl text-[11px] sm:text-xs font-bold text-slate-600 hover:bg-slate-100 transition-all flex items-center justify-center gap-1.5';
+        });
+        document.getElementById('courseNotesPanel').classList.toggle('hidden', courseSubTab !== 'notes');
+        document.getElementById('courseNotesTestPanel').classList.toggle('hidden', courseSubTab !== 'notes_test');
+        document.getElementById('courseDppTestPanel').classList.toggle('hidden', courseSubTab !== 'dpp_test');
 
-        if (arr.length > 0) {
-          const mockLabel = selectedDppChapter === 'All' ? 'Complete Batch Mock' : `Complete ${selectedDppChapter} Mock`;
-          const mockQCount = Math.min(25, filt.length);
-          cardsHtml += `<div class="card-lift bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 animated-gradient text-white rounded-2xl p-5 shadow-md shadow-indigo-500/20 flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-white/20 text-white text-[11px] font-extrabold">🎲 RANDOM MIX</span><h4 class="text-lg font-black mt-1.5">${escapeHtml(mockLabel)}</h4><p class="text-xs text-indigo-100 mt-0.5">${mockQCount} Random Qs • Har DPP se barabar sawal (${arr.length} DPPs)</p></div><button type="button" onclick="openChapterRandomMockSetup('${escapeJsStr(b.name)}','${escapeJsStr(selectedDppChapter)}')" class="w-full py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-xs shadow-sm">🎲 Start Chapter Mock</button></div>`;
+        if (courseSubTab === 'notes') {
+          const books = (courseNotesMap[b.id] && courseNotesMap[b.id].length) ? courseNotesMap[b.id] : DEFAULT_COURSE_NOTES;
+          document.getElementById('dppBatchSetCount').textContent = `${books.length} Books`;
+          document.getElementById('courseNotesCountBadge').textContent = `${books.length} Books`;
+          document.getElementById('courseNotesGrid').innerHTML = books.map((bk, idx) => {
+            const theme = BOOK_THEMES[idx % BOOK_THEMES.length];
+            const chNum = String(idx + 1).padStart(2, '0');
+            return `
+              <button type="button" onclick="openCourseNoteBook('${escapeJsStr(b.id)}', ${idx})" class="book-stage text-left group focus:outline-none">
+                <div class="book-3d bg-gradient-to-br ${theme} text-white p-3.5 sm:p-4 flex flex-col justify-between">
+                  <div class="book-gloss"></div>
+                  <div class="relative z-10 flex items-center justify-between pl-2.5">
+                    <span class="px-2 py-0.5 rounded-md bg-white/20 backdrop-blur-xs text-[10px] font-black tracking-wider">CH ${chNum}</span>
+                    <span class="text-[10px] font-extrabold text-white/80">${escapeHtml(bk.pages || 'PDF')}</span>
+                  </div>
+                  <div class="relative z-10 pl-2.5 my-auto space-y-1.5">
+                    <div class="w-8 h-0.5 rounded-full bg-amber-300/90"></div>
+                    <h4 class="font-black text-sm sm:text-base leading-snug tracking-tight drop-shadow-xs">${escapeHtml(bk.chapter || bk.title || `Chapter ${idx + 1}`)}</h4>
+                    <p class="text-[10px] font-semibold text-indigo-100/90 line-clamp-2">${escapeHtml(bk.subtitle || 'Class Notes')}</p>
+                  </div>
+                  <div class="relative z-10 pl-2.5 flex items-center justify-between pt-2 border-t border-white/15">
+                    <span class="text-[10px] font-extrabold text-white/90">Math Master</span>
+                    <span class="text-[10px] font-black bg-white/20 group-hover:bg-white group-hover:text-indigo-700 px-2 py-0.5 rounded-md transition-colors">Read →</span>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('');
+        } else if (courseSubTab === 'notes_test') {
+          const ntItems = notesTestData.filter(q => q.batch === b.name || q.batchId === b.id);
+          const ntChs = ['All', ...new Set(ntItems.map(q => q.chapter))];
+          document.getElementById('notesTestChapterPills').innerHTML = ntChs.map(c => `<button type="button" onclick="selectedNotesTestChapter='${escapeJsStr(c)}';renderDppSection();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${c === selectedNotesTestChapter ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-xs' : 'bg-white text-slate-600 hover:border-indigo-300'}">${escapeHtml(c)}</button>`).join('');
+          const filtNt = selectedNotesTestChapter === 'All' ? ntItems : ntItems.filter(q => q.chapter === selectedNotesTestChapter);
+          const smNt = new Map(); filtNt.forEach(item => { const k = `${item.chapter}__${item.set}`; if (!smNt.has(k)) smNt.set(k, { chapter: item.chapter, set: item.set, qs: [] }); smNt.get(k).qs.push(item); });
+          const arrNt = Array.from(smNt.values());
+          document.getElementById('dppBatchSetCount').textContent = `${arrNt.length} Notes Tests`;
+          document.getElementById('notesTestSetsGrid').innerHTML = arrNt.length ? arrNt.map(s => `<div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-purple-50 text-purple-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-black mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions • Class Notes CBT</p></div><button type="button" onclick="openNotesTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-xs">📝 Start Notes Test</button></div>`).join('') : `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2"><div class="text-2xl">📝</div><h3 class="font-extrabold text-slate-900">Class Notes Tests Coming Soon</h3><p class="text-xs text-slate-500">Apni Class Notes Test JSON file <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">data/${escapeHtml(b.id)}/notes_test.json</code> me dalte hi yahan tests show ho jayenge.</p></div>`;
+        } else {
+          const chs = ['All', ...Array.from(b.chapters)];
+          document.getElementById('dppBatchChapterPills').innerHTML = chs.map(c => `<button type="button" onclick="selectedDppChapter='${escapeJsStr(c)}';renderDppSection();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${c === selectedDppChapter ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-xs' : 'bg-white text-slate-600 hover:border-indigo-300'}">${escapeHtml(c)}</button>`).join('');
+          const filt = selectedDppChapter === 'All' ? b.items : b.items.filter(q => q.chapter === selectedDppChapter);
+          const sm = new Map(); filt.forEach(item => { const k = `${item.chapter}__${item.set}`; if (!sm.has(k)) sm.set(k, { chapter: item.chapter, set: item.set, qs: [] }); sm.get(k).qs.push(item); });
+          const arr = Array.from(sm.values()); document.getElementById('dppBatchSetCount').textContent = `${arr.length} DPP sets`;
+
+          let cardsHtml = arr.map(s => `<div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${escapeHtml(s.chapter)}</span><h4 class="text-lg font-black mt-1">${escapeHtml(s.set)}</h4><p class="text-xs text-slate-500">${s.qs.length} Questions</p></div><button type="button" onclick="openSetTestSetup('${escapeJsStr(b.name)}','${escapeJsStr(s.chapter)}','${escapeJsStr(s.set)}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs shadow-xs">⚡ Start Test</button></div>`).join('');
+
+          if (arr.length > 0) {
+            const mockLabel = selectedDppChapter === 'All' ? 'Complete Batch Mock' : `Complete ${selectedDppChapter} Mock`;
+            const mockQCount = Math.min(25, filt.length);
+            cardsHtml += `<div class="card-lift bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 animated-gradient text-white rounded-2xl p-5 shadow-md shadow-indigo-500/20 flex flex-col justify-between gap-4"><div><span class="px-2.5 py-0.5 rounded-lg bg-white/20 text-white text-[11px] font-extrabold">🎲 RANDOM MIX</span><h4 class="text-lg font-black mt-1.5">${escapeHtml(mockLabel)}</h4><p class="text-xs text-indigo-100 mt-0.5">${mockQCount} Random Qs • Har DPP se barabar sawal (${arr.length} DPPs)</p></div><button type="button" onclick="openChapterRandomMockSetup('${escapeJsStr(b.name)}','${escapeJsStr(selectedDppChapter)}')" class="w-full py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 font-extrabold text-xs shadow-sm">🎲 Start Chapter Mock</button></div>`;
+          }
+          document.getElementById('dppSetsGrid').innerHTML = cardsHtml || `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2"><div class="text-2xl">⚡</div><h3 class="font-extrabold text-slate-900">DPP Sets Coming Soon</h3><p class="text-xs text-slate-500">Is course ke DPP JSON sets <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold">data/${escapeHtml(b.id)}/dpp.json</code> me add karte hi yahan show ho jayenge.</p></div>`;
         }
-        document.getElementById('dppSetsGrid').innerHTML = cardsHtml;
       } else renderAnalysisView();
     }
-    function openDppBatch(n) { selectedDppBatch = n; selectedDppChapter = 'All'; dppSubView = 'detail'; renderDppSection(); }
+    function setCourseSubTab(tab) { courseSubTab = tab; renderDppSection(); }
+    function openCourseNoteBook(batchId, idx) {
+      const books = (courseNotesMap[batchId] && courseNotesMap[batchId].length) ? courseNotesMap[batchId] : DEFAULT_COURSE_NOTES;
+      const bk = books[idx]; if (!bk) return;
+      document.getElementById('nrChapterBadge').textContent = `Chapter ${String(idx + 1).padStart(2, '0')} • ${bk.subtitle || 'Class Notes'}`;
+      document.getElementById('nrTitle').textContent = bk.chapter || bk.title || 'Class Notes';
+      const body = document.getElementById('nrBody');
+      const sections = Array.isArray(bk.sections) ? bk.sections : [];
+      if (sections.length) {
+        body.innerHTML = `
+          <div class="flex-1 overflow-y-auto bg-slate-50 p-4 sm:p-6 space-y-4">
+            ${bk.summary ? `<div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-4 text-xs sm:text-sm font-semibold text-indigo-950">${formatRichText(bk.summary)}</div>` : ''}
+            ${sections.map((sec, sIdx) => `
+              <article class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
+                <div class="flex items-center gap-2.5 border-b border-slate-100 pb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[11px] font-black">${String(sIdx + 1).padStart(2, '0')}</span>
+                  <h4 class="font-black text-sm sm:text-base text-slate-900">${formatRichText(sec.heading || sec.title || 'Topic')}</h4>
+                </div>
+                ${sec.content ? `<div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${formatRichText(sec.content)}</div>` : ''}
+                ${sec.formula ? `<div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5 text-xs sm:text-sm font-bold text-indigo-950 whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">📐 Formula / Rule</div>${formatRichText(sec.formula)}</div>` : ''}
+                ${sec.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3.5 text-xs sm:text-sm text-amber-950 whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-1">⚡ Ultra Calci Trick</div>${formatRichText(sec.trick)}</div>` : ''}
+                ${sec.example ? `<div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-950 whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">✅ Solved Example</div>${formatRichText(sec.example)}</div>` : ''}
+              </article>
+            `).join('')}
+          </div>
+        `;
+        renderMath(body);
+      } else {
+        body.innerHTML = `<div class="p-6 sm:p-8 overflow-y-auto h-full flex flex-col items-center justify-center text-center space-y-3 bg-white"><div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-3xl">📖</div><h4 class="text-lg font-black text-slate-900">${escapeHtml(bk.chapter || 'Chapter Notes')}</h4><p class="text-xs sm:text-sm text-slate-600 max-w-md">${escapeHtml(bk.summary || 'Is chapter ke JSON notes abhi add nahi hue hain.')}</p></div>`;
+      }
+      document.getElementById('notesReaderModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeNotesReader() {
+      document.getElementById('notesReaderModal').classList.add('hidden');
+      document.getElementById('nrBody').innerHTML = '';
+      if (!cbt.active && !formulaStudy.open) document.body.style.overflow = '';
+    }
+    function openNotesTestSetup(b, c, s) {
+      const qs = notesTestData.filter(d => d.batch === b && d.chapter === c && d.set === s);
+      if (!qs.length) return;
+      setupConfig = { title: `${c} — ${s} (Notes Test)`, setKey: `NT__${b}__${c}__${s}`, questions: qs, timerMode: 'sectional', minutes: 15, marking: 'ssc', source: 'dpp' };
+      openSetupModal();
+    }
+    function openDppBatch(n) { selectedDppBatch = n; courseSubTab = 'notes'; selectedDppChapter = 'All'; selectedNotesTestChapter = 'All'; dppSubView = 'detail'; renderDppSection(); }
     function backToDppBatchLobby() { dppSubView = 'batches'; renderDppSection(); }
     function openSetTestSetup(b, c, s) { const qs = dppData.filter(d => d.batch === b && d.chapter === c && d.set === s); if (!qs.length) return; setupConfig = { title: `${c} — ${s}`, setKey: `${b}__${c}__${s}`, questions: qs, timerMode: 'sectional', minutes: 15, marking: 'ssc', source: 'dpp' }; openSetupModal(); }
     function openChapterRandomMockSetup(b, ch) {
