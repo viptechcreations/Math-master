@@ -1,5 +1,30 @@
 [
   {
+    "id": "rrb-ntpc-2026-ultra-calci",
+    "name": "RRB NTPC 2026 — Ultra Calci Marathon",
+    "subtitle": "All Ultra Calculation Tricks • Railway PYQs (Abhinay Sir)",
+    "youtubeUrl": "https://www.youtube.com/live/qdOdNrIAltA",
+    "thumb": "",
+    "chapters": [
+      {
+        "name": "Ultra Calci Tricks",
+        "type": "tricks",
+        "subtitle": "All Concepts, Shortcuts & Rules (Video Notes)",
+        "tricksFile": "./data/pyq/ntpc26_uc_tricks.json"
+      },
+      {
+        "name": "Ultra Calci Mixed",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 18,
+            "file": "./data/pyq/ntpc26_uc_mock1.json"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "ssc-cgl-2026-1325",
     "name": "SSC CGL 2026 Tier-1 (1325 PYQs)",
     "subtitle": "All 53 Shifts • Part 3 Chapter-wise Mocks",
