@@ -1,0 +1,47 @@
+[
+  {
+    "heading": "1. Tricks Lagane ka Sahi Sequence (Priority Order)",
+    "content": "Exam me upar likh kar nahi aata ki kaunsi trick lagani hai. Hamesha is order me check karein — aur trick tabhi lagayein jab naturally fit ho (zabardasti nahi):",
+    "formula": "1. Unit Digit (First Priority — 1 second me check)\n2. Digital Sum (jab unit digit same ho)\n3. Multiples / Divisibility (Even/Odd, 4, 5, 3, 9, 8, 11, 7, 13)\n4. Value Putting / Value Hitting\n5. Approximation & Option Elimination",
+    "trick": "Agar 2 options ka unit digit match ho jaye, to Approximation (beech ka round number) ya Digital Sum se turant faisla karein."
+  },
+  {
+    "heading": "2. Unit Digit & Perfect Square Rules",
+    "content": "Jab chaaron options ka last digit alag ho, to $+, -, \\times$ me sirf last digit par kaam karein. Division/Percentage wale sawal me pehle multiplication form banayein.",
+    "formula": "• Perfect Square ka unit digit sirf $0, 1, 4, 5, 6, 9$ ho sakta hai.\n• $2, 3, 7, 8$ kabhi bhi kisi perfect square ka last digit nahi hota (garanteed Non-Perfect Square / Irrational).\n• Perfect square ke last 2 digits hamesha $1$ se $24$ tak ke squares ke last 2 digits me se hi hote hain.",
+    "trick": "Square root nikalte waqt 2 options bachein (jaise $124$ ya $136$), to beech ka round number ($130^2 = 16900$) check karke chhota/bada faisla kar lein.",
+    "example": "Q: $\\sqrt{15376} = ?$\nSol: Last digit $6 \\Rightarrow 124$ ya $136$। $130^2 = 16900$ se chhota hai $\\Rightarrow 124$।"
+  },
+  {
+    "heading": "3. Algebra Power & Perfect Square Shortcuts",
+    "content": "Railway aur SSC me baar-baar aane wale Algebra ke direct patterns:",
+    "formula": "• $x - \\frac{1}{x} = a \\Rightarrow x^2 + \\frac{1}{x^2} = a^2 + 2$\n• $x + \\frac{1}{x} = a \\Rightarrow x^2 + \\frac{1}{x^2} = a^2 - 2$\n• $x^4 + \\frac{1}{x^4}$, $x^6 + \\frac{1}{x^6}$, $x^8 + \\frac{1}{x^8}$ me $+2$ karne par hamesha **Perfect Square** banta hai.\n• $x^n \\pm \\frac{1}{x^n}$ (odd $n = 3, 5, 7\\dots$) hamesha $(x \\pm \\frac{1}{x})$ se divisible hota hai.",
+    "trick": "$(x + \\frac{1}{x})$ aur $(x^5 + \\frac{1}{x^5})$ ka **Unit Digit hamesha same** hota hai, aur dono ko 4 se divide karne par remainder bhi same aata hai.",
+    "example": "Q: $x - \\frac{1}{x} = 5 \\Rightarrow x^4 + \\frac{1}{x^4} = ?$\nSol: Options me $+2$ karo — sirf $727 + 2 = 729 = 27^2$ perfect square hai $\\Rightarrow 727$।"
+  },
+  {
+    "heading": "4. $a^3 + b^3 + c^3 - 3abc$ Remainder & Divisibility Rule",
+    "content": "Bade cubic algebra sawalon ko bina formula expand kiye seconds me solve karne ka tarika:",
+    "formula": "• $a^3 + b^3 + c^3 - 3abc$ hamesha $(a + b + c)$ se **divisible** hota hai.\n• Agar sirf $a^3 + b^3 + c^3$ pucha ho: ise $(a + b + c)$ se divide karne par wahi remainder aayega jo $3abc$ ko $(a + b + c)$ se divide karne par aata hai.",
+    "trick": "Option me check karo ki $(a+b+c)$ se bhag dene par kis option ka remainder $3abc \\pmod{a+b+c}$ ke barabar aa raha hai.",
+    "example": "Q: $x+y+z = 7, xyz = 8 \\Rightarrow x^3+y^3+z^3 = ?$\nSol: $3xyz = 24 \\equiv 3 \\pmod 7$। Options me sirf $73$ ko $7$ se bhag dene par $3$ bachta hai $\\Rightarrow 73$।"
+  },
+  {
+    "heading": "5. Digital Sum (9-Rule) & Negative Digital Sum",
+    "content": "Kisi number ko 9 se divide karne par jo remainder aata hai, wahi Digital Sum (DS) hai (9 ko 0 maano). $+, -, \\times$ par DS bilkul normal kaam karta hai.",
+    "formula": "Division me denominator ko 1 banane ke pairs:\n• $2 \\leftrightarrow 5$  |  $4 \\leftrightarrow 7$  |  $8 \\leftrightarrow 8$\n• Denominator me $3, 6, 9$ aaye to Digital Sum **fail** ho jata hai.",
+    "trick": "Negative Digital Sum: Calculation fast karne ke liye $7$ ko $-2$ aur $8$ ko $-1$ likh sakte hain (jaise $7^3 \\to (-2)^3 = -8 \\to -8 + 9 = 1$)।"
+  },
+  {
+    "heading": "6. Divisibility & Factor Remainder Rules",
+    "content": "Bade numbers ko co-prime factors me tod kar options eliminate karein (jaise $22 = 2 \\times 11$, $24 = 3 \\times 8$, $44 = 4 \\times 11$, $87 = 3 \\times 29$).",
+    "formula": "• **4:** Last 2 digits 4 se katein | **8:** Last 3 digits 8 se katein\n• **7, 11, 13:** Right se 3-3 digits ke pair bana kar unka difference check karein.\n• **Factor Remainder Rule:** Agar $N$ ko $85$ se bhag dene par $23$ bache, to $85$ ke kisi bhi factor ($17$ ya $5$) se bhag dene par seedha $23$ ko hi bhag de dein.",
+    "trick": "Sabse pehle Even/Odd, phir 4, 5 aur 3/9 check karein — zyadaatar sawal 11 ya 37 check kiye bina hi solve ho jate hain."
+  },
+  {
+    "heading": "7. Value Hitting, TSD Inverse Ratio & Integer Check",
+    "content": "Word problems (Profit-Loss, Percentage, TSD) me calculation bachane ke 3 smart tarike:",
+    "formula": "• **Value Hitting:** $x + y = 14, xy = 45 \\Rightarrow$ seedha $x = 9, y = 5$ socho.\n• **TSD (Same Distance):** Speed aur Time ka ratio hamesha **ulṭa (inverse)** hota hai.\n• **Decimal / Integer Check:** Jab answer integer ho, to wahi option sahi hoga jo percentage/decimal ko pura kaat de.",
+    "trick": "Profit-Loss me $30\\%$ profit $= \\frac{3}{10} \\Rightarrow$ Profit $3$ ka multiple aur SP $13$ ka multiple hoga."
+  }
+]
