@@ -987,7 +987,10 @@
       { id: 'infinity-batch', name: 'Maths Special — Infinity Batch', subtitle: 'Arithmetic + Advanced • Abhinay Sharma 2.0', thumb: './images/infinity-batch.jpg', folder: './data/infinity-batch', dppFiles: ['dpp.json'] },
       { id: 'selection-vod-1', name: 'Selection VOD 1.0', subtitle: 'Complete Maths VOD • Chapter-wise DPPs', thumb: './images/selection-vod-1.jpg', folder: './data/selection-vod-1', dppFiles: ['dpp.json'] }
     ];
-    const DEFAULT_PYQ = [{ id: 'ssc-cgl-2026-1325', name: 'SSC CGL 2026 Tier-1 (1325 PYQs)', subtitle: 'All 53 Shifts • Part 3 Chapter-wise Mocks', youtubeUrl: 'https://www.youtube.com/live/HNlnM_dNaRY', thumb: '', chapters: [{ name: 'Number System', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_ns_mock1.json' }, { title: 'Mock 2', qCount: 22, file: './data/pyq/cgl26_ns_mock2.json' }] }, { name: 'Algebra', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_alg_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_alg_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_alg_mock3.json' }, { title: 'Mock 4', qCount: 30, file: './data/pyq/cgl26_alg_mock4.json' }] }, { name: 'Trigonometry', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_trig_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_trig_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_trig_mock3.json' }] }] }];
+    const DEFAULT_PYQ = [
+      { id: 'rrb-ntpc-2026-ultra-calci', name: 'RRB NTPC 2026 — Ultra Calci Marathon', subtitle: 'All Ultra Calculation Tricks • Railway PYQs (Abhinay Sir)', youtubeUrl: 'https://www.youtube.com/live/qdOdNrIAltA', thumb: '', chapters: [{ name: 'Ultra Calci Tricks', type: 'tricks', subtitle: 'All Concepts, Shortcuts & Rules (Video Notes)', tricksFile: './data/pyq/ntpc26_uc_tricks.json' }, { name: 'Ultra Calci Mixed', mocks: [{ title: 'Mock 1', qCount: 18, file: './data/pyq/ntpc26_uc_mock1.json' }] }] },
+      { id: 'ssc-cgl-2026-1325', name: 'SSC CGL 2026 Tier-1 (1325 PYQs)', subtitle: 'All 53 Shifts • Part 3 Chapter-wise Mocks', youtubeUrl: 'https://www.youtube.com/live/HNlnM_dNaRY', thumb: '', chapters: [{ name: 'Number System', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_ns_mock1.json' }, { title: 'Mock 2', qCount: 22, file: './data/pyq/cgl26_ns_mock2.json' }] }, { name: 'Algebra', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_alg_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_alg_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_alg_mock3.json' }, { title: 'Mock 4', qCount: 30, file: './data/pyq/cgl26_alg_mock4.json' }] }, { name: 'Trigonometry', mocks: [{ title: 'Mock 1', qCount: 25, file: './data/pyq/cgl26_trig_mock1.json' }, { title: 'Mock 2', qCount: 25, file: './data/pyq/cgl26_trig_mock2.json' }, { title: 'Mock 3', qCount: 25, file: './data/pyq/cgl26_trig_mock3.json' }] }] }
+    ];
     const DEFAULT_FORMULAS = [{ id: 'fm-2d-1', topic: 'Mensuration 2D', title: 'Circle', front: 'Circle ($r$): Area & Circumference?', back: 'Area $= \\pi r^2$, Circumference $= 2\\pi r$', trick: '$r=7 \\Rightarrow C=44, A=154$' }];
 
     let batchesMeta = [], pyqSeriesData = [], pyqLoadedQuestionsMap = {}, dppData = [], notesTestData = [], courseNotesMap = {}, formulasData = [];
@@ -1550,9 +1553,12 @@
       } else if (pyqSubView === 'chapters') {
         const s = pyqSeriesData.find(x => x.id === selectedPyqSeriesId); if (!s) return backToPyqLobby();
         const chs = s.chapters || [], t = getPyqThumbInfo(s);
-        document.getElementById('pyqChapterCountBadge').textContent = `${chs.length} Chapters`;
-        document.getElementById('pyqSeriesBanner').innerHTML = `<div class="flex flex-col sm:flex-row">${t.url ? `<div class="w-full sm:w-52 aspect-video sm:h-32 shrink-0 bg-slate-100"><img src="${escapeHtml(t.url)}" onload="verifyYtHd(this,'${escapeJsStr(t.vid)}')" onerror="fallbackYtThumb(this,'${escapeJsStr(t.vid)}')" class="w-full h-full object-cover" /></div>` : ''}<div class="p-4 flex flex-col justify-center"><h2 class="text-lg font-black">${escapeHtml(s.name)}</h2><p class="text-xs text-slate-500 mt-1">${escapeHtml(s.subtitle || '')}</p></div></div>`;
+        document.getElementById('pyqChapterCountBadge').textContent = `${chs.length} Folders`;
+        document.getElementById('pyqSeriesBanner').innerHTML = `<div class="flex flex-col sm:flex-row">${t.url ? `<div class="w-full sm:w-56 aspect-video sm:h-36 shrink-0 bg-slate-100"><img src="${escapeHtml(t.url)}" onload="verifyYtHd(this,'${escapeJsStr(t.vid)}')" onerror="fallbackYtThumb(this,'${escapeJsStr(t.vid)}')" class="w-full h-full object-cover" /></div>` : ''}<div class="p-4 flex flex-col justify-center gap-2"><div><h2 class="text-lg font-black text-slate-900">${escapeHtml(s.name)}</h2><p class="text-xs text-slate-500 mt-0.5">${escapeHtml(s.subtitle || '')}</p></div>${s.youtubeUrl ? `<div><a href="${escapeHtml(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-xs transition-all">▶ Watch Marathon Video</a></div>` : ''}</div></div>`;
         document.getElementById('pyqChaptersGrid').innerHTML = chs.map(c => {
+          if (c.type === 'tricks' || c.tricksFile) {
+            return `<div onclick="openPyqTricksFolder('${escapeJsStr(s.id)}','${escapeJsStr(c.name)}')" class="card-lift cursor-pointer bg-gradient-to-br from-amber-50 via-white to-indigo-50 rounded-2xl border-2 border-amber-200 hover:border-amber-400 p-5 shadow-xs flex flex-col justify-between gap-3"><div class="flex justify-between items-center"><span class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center text-lg font-black">⚡</span><span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-[11px] font-extrabold">Concepts &amp; Tricks</span></div><div><h3 class="font-black text-base text-slate-900">${escapeHtml(c.name)}</h3><p class="text-xs text-slate-600 mt-0.5">${escapeHtml(c.subtitle || 'All Ultra Calci Tricks & Shortcuts')}</p></div><div class="text-xs font-extrabold text-amber-700">Open Tricks Folder →</div></div>`;
+          }
           const ms = c.mocks || [], qs = ms.reduce((a, b) => a + (Number(b.qCount) || 25), 0);
           return `<div onclick="openPyqChapter('${escapeJsStr(c.name)}')" class="card-lift cursor-pointer bg-white rounded-2xl border border-slate-200 hover:border-indigo-300 p-5 shadow-xs flex flex-col justify-between gap-3"><div class="flex justify-between"><span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100 text-indigo-600 flex items-center justify-center font-black">Σ</span><span class="px-2.5 py-1 rounded-lg bg-slate-100 text-[11px] font-bold">${ms.length} Mocks</span></div><div><h3 class="font-extrabold text-base">${escapeHtml(c.name)}</h3><p class="text-xs text-slate-500">${qs} Questions</p></div><div class="text-xs font-extrabold text-indigo-600">View Mocks →</div></div>`;
         }).join('');
@@ -1573,6 +1579,45 @@
     function backToPyqLobby() { pyqSubView = 'lobby'; renderPyqSection(); }
     function openPyqChapter(name) { selectedPyqChapterName = name; pyqSubView = 'mocks'; renderPyqSection(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function backToPyqChapters() { pyqSubView = 'chapters'; renderPyqSection(); }
+
+    async function openPyqTricksFolder(sId, chName) {
+      const s = pyqSeriesData.find(x => x.id === sId);
+      const c = s && (s.chapters || []).find(x => x.name === chName);
+      if (!c) return;
+      showToast('Loading Ultra Calci Tricks...', 'success');
+      let sections = Array.isArray(c.sections) ? c.sections : [];
+      if (!sections.length && c.tricksFile) {
+        const raw = await fetchArraySilent(c.tricksFile);
+        if (raw) sections = raw;
+      }
+      document.getElementById('nrChapterBadge').textContent = `${s.name} • Concepts & Tricks`;
+      document.getElementById('nrTitle').textContent = `⚡ ${c.name}`;
+      const body = document.getElementById('nrBody');
+      if (sections.length) {
+        body.innerHTML = `
+          <div class="flex-1 overflow-y-auto bg-slate-50 p-4 sm:p-6 space-y-4">
+            ${s.youtubeUrl ? `<div class="rounded-2xl bg-rose-50 border border-rose-200 p-3.5 flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-rose-900">🎥 Is folder ke saare tricks is Marathon Video se hain</span><a href="${escapeHtml(s.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">▶ Watch Video</a></div>` : ''}
+            ${sections.map((sec, sIdx) => `
+              <article class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-3">
+                <div class="flex items-center gap-2.5 border-b border-slate-100 pb-2.5">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] font-black">${String(sIdx + 1).padStart(2, '0')}</span>
+                  <h4 class="font-black text-sm sm:text-base text-slate-900">${formatRichText(sec.heading || sec.title || 'Trick')}</h4>
+                </div>
+                ${sec.content ? `<div class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${formatRichText(sec.content)}</div>` : ''}
+                ${sec.formula ? `<div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3.5 text-xs sm:text-sm font-bold text-indigo-950 whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1">📐 Concept / Rule</div>${formatRichText(sec.formula)}</div>` : ''}
+                ${sec.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3.5 text-xs sm:text-sm text-amber-950 whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 mb-1">⚡ Ultra Calci Trick</div>${formatRichText(sec.trick)}</div>` : ''}
+                ${sec.example ? `<div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3.5 text-xs sm:text-sm text-emerald-950 whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">✅ Example</div>${formatRichText(sec.example)}</div>` : ''}
+              </article>
+            `).join('')}
+          </div>
+        `;
+        renderMath(body);
+      } else {
+        body.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 bg-white h-full flex items-center justify-center">Tricks file not found: ${escapeHtml(c.tricksFile || '')}</div>`;
+      }
+      document.getElementById('notesReaderModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
 
     async function launchPyqMock(sId, chName, idx) {
       const s = pyqSeriesData.find(x => x.id === sId), c = s && (s.chapters || []).find(x => x.name === chName), m = c && (c.mocks || [])[idx];
