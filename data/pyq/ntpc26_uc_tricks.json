@@ -1,47 +1,121 @@
 [
   {
-    "heading": "1. Tricks Lagane ka Sahi Sequence (Priority Order)",
-    "content": "Exam me upar likh kar nahi aata ki kaunsi trick lagani hai. Hamesha is order me check karein — aur trick tabhi lagayein jab naturally fit ho (zabardasti nahi):",
-    "formula": "1. Unit Digit (First Priority — 1 second me check)\n2. Digital Sum (jab unit digit same ho)\n3. Multiples / Divisibility (Even/Odd, 4, 5, 3, 9, 8, 11, 7, 13)\n4. Value Putting / Value Hitting\n5. Approximation & Option Elimination",
-    "trick": "Agar 2 options ka unit digit match ho jaye, to Approximation (beech ka round number) ya Digital Sum se turant faisla karein."
+    "heading": "1. ULTRA CALCI — आज की सारी 7 Tricks (Golden Rule)",
+    "content": "परीक्षा में सवाल देखकर अपने आप तय करें कि कौन-सी trick लगेगी। Golden Rule: Trick तभी लगाएँ जब अपने आप फिट हो — ज़बरदस्ती नहीं!",
+    "formula": "1. Unit Digit — चारों options का last digit अलग हो\n2. Digital Sum (9 वाला खेल) — unit digit same हो पर digit sum अलग हो\n3. Multiples / Divisibility — answer किसका multiple होगा\n4. Value Putting — $x = 1$ या $\\theta = 45^\\circ$ जैसी value रखो\n5. Value Hitting — शर्त पूरी करने वाली values खुद ढूँढो ($a+b=6, ab=8 \\Rightarrow 4, 2$)\n6. Option Elimination & Symmetry\n7. Vomita — Ulta Remainder Rule",
+    "trick": "हमेशा सबसे आसान check (Unit Digit / Even-Odd / 5 / 3 / 9) से options काटो, फिर बड़ा check लगाओ।"
   },
   {
-    "heading": "2. Unit Digit & Perfect Square Rules",
-    "content": "Jab chaaron options ka last digit alag ho, to $+, -, \\times$ me sirf last digit par kaam karein. Division/Percentage wale sawal me pehle multiplication form banayein.",
-    "formula": "• Perfect Square ka unit digit sirf $0, 1, 4, 5, 6, 9$ ho sakta hai.\n• $2, 3, 7, 8$ kabhi bhi kisi perfect square ka last digit nahi hota (garanteed Non-Perfect Square / Irrational).\n• Perfect square ke last 2 digits hamesha $1$ se $24$ tak ke squares ke last 2 digits me se hi hote hain.",
-    "trick": "Square root nikalte waqt 2 options bachein (jaise $124$ ya $136$), to beech ka round number ($130^2 = 16900$) check karke chhota/bada faisla kar lein.",
-    "example": "Q: $\\sqrt{15376} = ?$\nSol: Last digit $6 \\Rightarrow 124$ ya $136$। $130^2 = 16900$ se chhota hai $\\Rightarrow 124$।"
+    "heading": "2. TRICK 1: UNIT DIGIT (इकाई अंक)",
+    "content": "जब चारों options के अंतिम अंक अलग हों, तो $+, -, \\times$ में सिर्फ़ अंतिम अंकों से उत्तर निकालें।",
+    "formula": "• $347 \\times 28 \\to 7 \\times 8 = 56 \\to 6$\n• $\\%$ या $\\div$ वाला सवाल $\\to$ पहले multiplication बनाओ ($\\times 1.3 = \\times 13 \\div 10$)\n• Perfect Square का unit digit सिर्फ़ $0, 1, 4, 5, 6, 9$ होता है — कभी $2, 3, 7, 8$ नहीं।",
+    "trick": "अगर 2 options का unit digit match हो जाए, तो लगभग मान (Approximation) से फैसला करो।",
+    "example": "Q: $\\sqrt{15376} = ?$\nSol: Last digit $6 \\Rightarrow 124$ या $134$। $130^2 = 16900$ से छोटा है $\\Rightarrow 124$।"
   },
   {
-    "heading": "3. Algebra Power & Perfect Square Shortcuts",
-    "content": "Railway aur SSC me baar-baar aane wale Algebra ke direct patterns:",
-    "formula": "• $x - \\frac{1}{x} = a \\Rightarrow x^2 + \\frac{1}{x^2} = a^2 + 2$\n• $x + \\frac{1}{x} = a \\Rightarrow x^2 + \\frac{1}{x^2} = a^2 - 2$\n• $x^4 + \\frac{1}{x^4}$, $x^6 + \\frac{1}{x^6}$, $x^8 + \\frac{1}{x^8}$ me $+2$ karne par hamesha **Perfect Square** banta hai.\n• $x^n \\pm \\frac{1}{x^n}$ (odd $n = 3, 5, 7\\dots$) hamesha $(x \\pm \\frac{1}{x})$ se divisible hota hai.",
-    "trick": "$(x + \\frac{1}{x})$ aur $(x^5 + \\frac{1}{x^5})$ ka **Unit Digit hamesha same** hota hai, aur dono ko 4 se divide karne par remainder bhi same aata hai.",
-    "example": "Q: $x - \\frac{1}{x} = 5 \\Rightarrow x^4 + \\frac{1}{x^4} = ?$\nSol: Options me $+2$ karo — sirf $727 + 2 = 729 = 27^2$ perfect square hai $\\Rightarrow 727$।"
+    "heading": "3. TRICK 2: DIGITAL SUM (9 वाला खेल)",
+    "content": "किसी संख्या के अंकों को जोड़ते जाओ जब तक एक अंक न बचे ($9 = 0$ मानो)। यह असल में $9$ से भाग देने पर बचा शेषफल (remainder) है।",
+    "formula": "• $+, -, \\times$ तीनों पर Digital Sum सीधा काम करता है।\n• Negative Digital Sum: $7 \\to -2$ और $8 \\to -1$ (जैसे $7^3 \\to (-2)^3 = -8 \\to +1$)।\n• कोई संख्या $9$ से divisible है $\\Leftrightarrow$ उसका Digital Sum $9$ (या $0$) हो।",
+    "trick": "जब options का unit digit एक जैसा हो लेकिन Digital Sum अलग-अलग हो, तब यह trick सबसे तेज़ काम करती है।",
+    "example": "Q: $16^3 - 12^3 = ?$\nSol: DS $= 7^3 - 3^3 = (-2)^3 - 0 = -8 \\equiv 1$। केवल $2368$ ($2+3+6+8 = 19 \\to 1$) सही है।"
   },
   {
-    "heading": "4. $a^3 + b^3 + c^3 - 3abc$ Remainder & Divisibility Rule",
-    "content": "Bade cubic algebra sawalon ko bina formula expand kiye seconds me solve karne ka tarika:",
-    "formula": "• $a^3 + b^3 + c^3 - 3abc$ hamesha $(a + b + c)$ se **divisible** hota hai.\n• Agar sirf $a^3 + b^3 + c^3$ pucha ho: ise $(a + b + c)$ se divide karne par wahi remainder aayega jo $3abc$ ko $(a + b + c)$ se divide karne par aata hai.",
-    "trick": "Option me check karo ki $(a+b+c)$ se bhag dene par kis option ka remainder $3abc \\pmod{a+b+c}$ ke barabar aa raha hai.",
-    "example": "Q: $x+y+z = 7, xyz = 8 \\Rightarrow x^3+y^3+z^3 = ?$\nSol: $3xyz = 24 \\equiv 3 \\pmod 7$। Options me sirf $73$ ko $7$ se bhag dene par $3$ bachta hai $\\Rightarrow 73$।"
+    "heading": "4. TRICK 3: DIVISIBILITY (विभाज्यता)",
+    "content": "बड़ी संख्याओं को co-prime factors में तोड़कर options eliminate करें।",
+    "formula": "• $22 = 2 \\times 11$  |  $24 = 3 \\times 8$  |  $44 = 4 \\times 11$  |  $87 = 3 \\times 29$\n• $4 \\to$ अंतिम 2 अंक  |  $8 \\to$ अंतिम 3 अंक  |  $3/9 \\to$ अंकों का योग\n• $11 \\to$ (विषम स्थानों का योग) $-$ (सम स्थानों का योग) $= 0$ या $11$ का गुणज।",
+    "trick": "पहले छोटा test (Even/Odd, 5, 3, 9) लगाओ — 90% सवाल 11 या 37 check किए बिना ही हल हो जाते हैं।"
   },
   {
-    "heading": "5. Digital Sum (9-Rule) & Negative Digital Sum",
-    "content": "Kisi number ko 9 se divide karne par jo remainder aata hai, wahi Digital Sum (DS) hai (9 ko 0 maano). $+, -, \\times$ par DS bilkul normal kaam karta hai.",
-    "formula": "Division me denominator ko 1 banane ke pairs:\n• $2 \\leftrightarrow 5$  |  $4 \\leftrightarrow 7$  |  $8 \\leftrightarrow 8$\n• Denominator me $3, 6, 9$ aaye to Digital Sum **fail** ho jata hai.",
-    "trick": "Negative Digital Sum: Calculation fast karne ke liye $7$ ko $-2$ aur $8$ ko $-1$ likh sakte hain (jaise $7^3 \\to (-2)^3 = -8 \\to -8 + 9 = 1$)।"
+    "heading": "5. TRICK 4: VOMITA (Ulta Remainder Rule)",
+    "content": "शेषफल (Remainder) वाले सवालों को बिना लंबा भाग दिए हल करने का शॉर्टकट:",
+    "formula": "• **सीधा नियम:** बड़े divisor का remainder पता हो $\\to$ उसके factor (छोटे divisor) का remainder निकालने के लिए सीधे पुराने remainder को भाग दे दो।\n• **उल्टा नियम:** छोटे divisor का remainder पता हो $\\to$ बड़े के possible remainders list करो (जैसे $\\div 3 \\to 1 \\Rightarrow \\div 6 \\to 1$ या $4$; $\\div 5 \\to 3 \\Rightarrow$ last digit $3$ या $8$)।",
+    "example": "Q: $798$ से भाग देने पर $45$ शेष बचता है, तो $21$ से भाग देने पर क्या बचेगा?\nSol: $21$, $798$ का factor है $\\Rightarrow$ सीधा $45 \\div 21 \\Rightarrow$ शेषफल $= 3$।"
   },
   {
-    "heading": "6. Divisibility & Factor Remainder Rules",
-    "content": "Bade numbers ko co-prime factors me tod kar options eliminate karein (jaise $22 = 2 \\times 11$, $24 = 3 \\times 8$, $44 = 4 \\times 11$, $87 = 3 \\times 29$).",
-    "formula": "• **4:** Last 2 digits 4 se katein | **8:** Last 3 digits 8 se katein\n• **7, 11, 13:** Right se 3-3 digits ke pair bana kar unka difference check karein.\n• **Factor Remainder Rule:** Agar $N$ ko $85$ se bhag dene par $23$ bache, to $85$ ke kisi bhi factor ($17$ ya $5$) se bhag dene par seedha $23$ ko hi bhag de dein.",
-    "trick": "Sabse pehle Even/Odd, phir 4, 5 aur 3/9 check karein — zyadaatar sawal 11 ya 37 check kiye bina hi solve ho jate hain."
+    "heading": "6. ALGEBRA ULTRA SHORTCUTS",
+    "content": "Railway और SSC में बार-बार आने वाले Algebra के direct patterns:",
+    "formula": "• $x^4 + \\frac{1}{x^4}$, $x^6 + \\frac{1}{x^6}$, $x^8 + \\frac{1}{x^8}$ में $+2$ करने पर हमेशा **Perfect Square** बनता है।\n• $x^n \\pm \\frac{1}{x^n}$ (odd $n$) हमेशा $(x \\pm \\frac{1}{x})$ से divisible होता है।\n• $(x + \\frac{1}{x})$ और $(x^5 + \\frac{1}{x^5})$ का **Unit Digit हमेशा same** होता है।\n• $a^3 + b^3 + c^3 - 3abc$ हमेशा $(a + b + c)$ से divisible होता है।",
+    "trick": "अगर $a^3 + b^3 + c^3$ पूछा हो, तो उसे $(a+b+c)$ से भाग देने पर वही remainder बचेगा जो $3abc$ को $(a+b+c)$ से भाग देने पर बचता है।"
+  }
+]
+```[span_3](start_span)[span_3](end_span)[span_4](start_span)[span_4](end_span)[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)
+
+---
+
+### 2. `data/pyq.json` (RRB NTPC Marathon के 4 Chapters के साथ)
+
+```json
+[
+  {
+    "id": "rrb-ntpc-2026-ultra-calci",
+    "name": "RRB NTPC 2026 — Ultra Calci Marathon",
+    "subtitle": "All Ultra Calculation Tricks • 78 Railway PYQs (Abhinay Sir)",
+    "youtubeUrl": "https://www.youtube.com/live/qdOdNrIAltA",
+    "thumb": "",
+    "chapters": [
+      {
+        "name": "Ultra Calci Tricks",
+        "type": "tricks",
+        "subtitle": "All 7 Concepts, Shortcuts & Vomita Rule",
+        "tricksFile": "./data/pyq/ntpc26_uc_tricks.json"
+      },
+      {
+        "name": "Simplification",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 16, "file": "./data/pyq/ntpc26_uc_simp.json" }
+        ]
+      },
+      {
+        "name": "Algebra",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 19, "file": "./data/pyq/ntpc26_uc_alg.json" }
+        ]
+      },
+      {
+        "name": "Number System & Divisibility",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 24, "file": "./data/pyq/ntpc26_uc_ns.json" }
+        ]
+      },
+      {
+        "name": "Arithmetic & Misc",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 19, "file": "./data/pyq/ntpc26_uc_arith.json" }
+        ]
+      }
+    ]
   },
   {
-    "heading": "7. Value Hitting, TSD Inverse Ratio & Integer Check",
-    "content": "Word problems (Profit-Loss, Percentage, TSD) me calculation bachane ke 3 smart tarike:",
-    "formula": "• **Value Hitting:** $x + y = 14, xy = 45 \\Rightarrow$ seedha $x = 9, y = 5$ socho.\n• **TSD (Same Distance):** Speed aur Time ka ratio hamesha **ulṭa (inverse)** hota hai.\n• **Decimal / Integer Check:** Jab answer integer ho, to wahi option sahi hoga jo percentage/decimal ko pura kaat de.",
-    "trick": "Profit-Loss me $30\\%$ profit $= \\frac{3}{10} \\Rightarrow$ Profit $3$ ka multiple aur SP $13$ ka multiple hoga."
+    "id": "ssc-cgl-2026-1325",
+    "name": "SSC CGL 2026 Tier-1 (1325 PYQs)",
+    "subtitle": "All 53 Shifts • Part 3 Chapter-wise Mocks",
+    "youtubeUrl": "https://youtu.be/ahfLxkdB-F0?si=ucBC0fsdaNSdLgU_",
+    "thumb": "",
+    "chapters": [
+      {
+        "name": "Number System",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 25, "file": "./data/pyq/cgl26_ns_mock1.json" },
+          { "title": "Mock 2", "qCount": 22, "file": "./data/pyq/cgl26_ns_mock2.json" }
+        ]
+      },
+      {
+        "name": "Algebra",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 25, "file": "./data/pyq/cgl26_alg_mock1.json" },
+          { "title": "Mock 2", "qCount": 25, "file": "./data/pyq/cgl26_alg_mock2.json" },
+          { "title": "Mock 3", "qCount": 25, "file": "./data/pyq/cgl26_alg_mock3.json" },
+          { "title": "Mock 4", "qCount": 30, "file": "./data/pyq/cgl26_alg_mock4.json" }
+        ]
+      },
+      {
+        "name": "Trigonometry",
+        "mocks": [
+          { "title": "Mock 1", "qCount": 25, "file": "./data/pyq/cgl26_trig_mock1.json" },
+          { "title": "Mock 2", "qCount": 25, "file": "./data/pyq/cgl26_trig_mock2.json" },
+          { "title": "Mock 3", "qCount": 25, "file": "./data/pyq/cgl26_trig_mock3.json" }
+        ]
+      }
+    ]
   }
 ]
