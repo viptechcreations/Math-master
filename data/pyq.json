@@ -2,23 +2,53 @@
   {
     "id": "rrb-ntpc-2026-ultra-calci",
     "name": "RRB NTPC 2026 — Ultra Calci Marathon",
-    "subtitle": "All Ultra Calculation Tricks • Railway PYQs (Abhinay Sir)",
+    "subtitle": "All Ultra Calculation Tricks • 78 Railway PYQs (Abhinay Sir)",
     "youtubeUrl": "https://www.youtube.com/live/qdOdNrIAltA",
     "thumb": "",
     "chapters": [
       {
         "name": "Ultra Calci Tricks",
         "type": "tricks",
-        "subtitle": "All Concepts, Shortcuts & Rules (Video Notes)",
+        "subtitle": "All 7 Concepts, Shortcuts & Vomita Rule",
         "tricksFile": "./data/pyq/ntpc26_uc_tricks.json"
       },
       {
-        "name": "Ultra Calci Mixed",
+        "name": "Simplification",
         "mocks": [
           {
             "title": "Mock 1",
-            "qCount": 18,
-            "file": "./data/pyq/ntpc26_uc_mock1.json"
+            "qCount": 16,
+            "file": "./data/pyq/ntpc26_uc_simp.json"
+          }
+        ]
+      },
+      {
+        "name": "Algebra",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 19,
+            "file": "./data/pyq/ntpc26_uc_alg.json"
+          }
+        ]
+      },
+      {
+        "name": "Number System & Divisibility",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 24,
+            "file": "./data/pyq/ntpc26_uc_ns.json"
+          }
+        ]
+      },
+      {
+        "name": "Arithmetic & Misc",
+        "mocks": [
+          {
+            "title": "Mock 1",
+            "qCount": 19,
+            "file": "./data/pyq/ntpc26_uc_arith.json"
           }
         ]
       }
