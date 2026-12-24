@@ -399,3 +399,207 @@
     "trick": "Infinite root $\\sqrt{n(n+1) + \\sqrt{\\dots}}$ ka answer hamesha bada factor $(n+1)$ hota hai. $2 = 1 \\times 2 \\Rightarrow \\csc\\theta = 2 \\Rightarrow \\sin\\theta = \\frac{1}{2}$."
   }
 ]
+[
+  {
+    "id": "cds-2025-2-q32",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $8\\sin\\theta - \\cos\\theta = 4$, where $0 < \\theta < \\pi/2$, then what is $\\csc\\theta$ equal to?",
+    "q_hi": "यदि $8\\sin\\theta - \\cos\\theta = 4$, जहाँ $0 < \\theta < \\pi/2$ है, तो $\\csc\\theta$ किसके बराबर है?",
+    "options": ["$1$", "$3/2$", "$5/3$", "$2$"],
+    "answer": 2,
+    "solution": "Equation ko $8\\sin\\theta - 4 = \\cos\\theta$ likh kar dono taraf square karein: $64\\sin^2\\theta - 64\\sin\\theta + 16 = 1 - \\sin^2\\theta \\Rightarrow 65\\sin^2\\theta - 64\\sin\\theta + 15 = 0$. Factorize karne par $(5\\sin\\theta - 3)(13\\sin\\theta - 5) = 0$. Kyunki $0 < \\theta < \\pi/2$ mein $\\cos\\theta > 0$ hona chahiye, $\\sin\\theta = \\frac{3}{5}$ (aur $\\cos\\theta = \\frac{4}{5}$) equation $8(3/5) - 4/5 = 4$ ko satisfy karta hai. Isliye $\\csc\\theta = \\frac{5}{3}$.",
+    "trick": "Triplet $(3, 4, 5)$ check karein: $\\sin\\theta = \\frac{3}{5}, \\cos\\theta = \\frac{4}{5}$ par $8(3/5) - 4/5 = 4$ turant match ho jata hai $\\Rightarrow \\csc\\theta = \\frac{5}{3}$."
+  },
+  {
+    "id": "cds-2025-2-q33",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $2\\tan\\theta = \\sec^2\\theta - 2$, where $0 < \\theta < \\pi/2$, then what is $\\cot\\theta$ equal to?",
+    "q_hi": "यदि $2\\tan\\theta = \\sec^2\\theta - 2$, जहाँ $0 < \\theta < \\pi/2$ है, तो $\\cot\\theta$ किसके बराबर है?",
+    "options": ["$\\sqrt{2} - 1$", "$\\sqrt{2} + 1$", "$\\sqrt{3} - 1$", "$\\sqrt{3} + 2$"],
+    "answer": 0,
+    "solution": "$\\sec^2\\theta = 1 + \\tan^2\\theta$ rakhne par: $2\\tan\\theta = \\tan^2\\theta - 1 \\Rightarrow \\tan^2\\theta - 2\\tan\\theta - 1 = 0$. Quadratic formula se $\\tan\\theta = \\frac{2 \\pm \\sqrt{8}}{2} = 1 \\pm \\sqrt{2}$. First quadrant mein $\\tan\\theta > 0$, isliye $\\tan\\theta = \\sqrt{2} + 1$. Ab $\\cot\\theta = \\frac{1}{\\sqrt{2} + 1} = \\sqrt{2} - 1$.",
+    "trick": "$\\frac{2\\tan\\theta}{1 - \\tan^2\\theta} = -1 \\Rightarrow \\tan 2\\theta = -1 \\Rightarrow 2\\theta = 135^\\circ \\Rightarrow \\theta = 67.5^\\circ$, jahan $\\cot 67.5^\\circ = \\tan 22.5^\\circ = \\sqrt{2} - 1$."
+  },
+  {
+    "id": "cds-2025-2-q34",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "What is $(\\sec\\theta - \\tan\\theta) - \\sqrt{\\frac{1 - \\sin\\theta}{1 + \\sin\\theta}}$ equal to?",
+    "q_hi": "$(\\sec\\theta - \\tan\\theta) - \\sqrt{\\frac{1 - \\sin\\theta}{1 + \\sin\\theta}}$ किसके बराबर है?",
+    "options": ["$0$", "$2\\tan\\theta$", "$2\\sec\\theta$", "$\\sin\\theta + \\cos\\theta$"],
+    "answer": 0,
+    "solution": "Root ke andar $(1 - \\sin\\theta)$ se upar-neeche multiply karein: $\\sqrt{\\frac{(1 - \\sin\\theta)^2}{1 - \\sin^2\\theta}} = \\frac{1 - \\sin\\theta}{\\cos\\theta} = \\sec\\theta - \\tan\\theta$. Isliye $(\\sec\\theta - \\tan\\theta) - (\\sec\\theta - \\tan\\theta) = 0$.",
+    "trick": "$\\theta = 0^\\circ$ put karein: $(1 - 0) - \\sqrt{\\frac{1}{1}} = 1 - 1 = 0$."
+  },
+  {
+    "id": "cds-2025-2-q35",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $\\cot\\theta = \\sqrt{7}$, then what is $\\frac{\\csc^2\\theta - \\sec^2\\theta}{\\csc^2\\theta + \\sec^2\\theta}$ equal to?",
+    "q_hi": "यदि $\\cot\\theta = \\sqrt{7}$ है, तो $\\frac{\\csc^2\\theta - \\sec^2\\theta}{\\csc^2\\theta + \\sec^2\\theta}$ किसके बराबर है?",
+    "options": ["$1/2$", "$1/3$", "$2/3$", "$3/4$"],
+    "answer": 3,
+    "solution": "Numerator aur denominator ko $\\sec^2\\theta$ se divide karein: $\\frac{\\cot^2\\theta - 1}{\\cot^2\\theta + 1}$. Diya hai $\\cot^2\\theta = 7$, isliye $\\frac{7 - 1}{7 + 1} = \\frac{6}{8} = \\frac{3}{4}$.",
+    "trick": "Direct identity: $\\frac{\\csc^2\\theta - \\sec^2\\theta}{\\csc^2\\theta + \\sec^2\\theta} = \\frac{\\cot^2\\theta - 1}{\\cot^2\\theta + 1} = \\frac{7 - 1}{7 + 1} = \\frac{3}{4}$."
+  },
+  {
+    "id": "cds-2025-2-q36",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The difference between the two acute angles in a right-angled triangle is $\\frac{\\pi}{12}$ radian. One of the acute angles of the triangle is:",
+    "q_hi": "किसी समकोण त्रिभुज के दो न्यूनकोणों का अंतर $\\frac{\\pi}{12}$ रेडियन है। इस त्रिभुज का एक न्यूनकोण है:",
+    "options": ["$60^\\circ$", "$57.5^\\circ$", "$52.5^\\circ$", "$47.5^\\circ$"],
+    "answer": 2,
+    "solution": "Samkon tribhuj ke dono acute angles ka sum $A + B = 90^\\circ$ hota hai. Antar $A - B = \\frac{\\pi}{12} = \\frac{180^\\circ}{12} = 15^\\circ$. Dono ko jodne par $2A = 105^\\circ \\Rightarrow A = 52.5^\\circ$ (aur $B = 37.5^\\circ$).",
+    "trick": "$\\frac{\\pi}{12} = 15^\\circ$, isliye bada acute angle $= \\frac{90^\\circ + 15^\\circ}{2} = 52.5^\\circ$."
+  },
+  {
+    "id": "cds-2025-2-q37",
+    "chapter": "Logarithms",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $\\alpha$ and $\\beta$ are the roots of the equation $\\log_{10}\\left[998 + \\sqrt{x^2 - 18x + 76}\\right] = 3$, then what is $(\\alpha - \\beta)^2$ equal to?",
+    "q_hi": "यदि समीकरण $\\log_{10}\\left[998 + \\sqrt{x^2 - 18x + 76}\\right] = 3$ के मूल $\\alpha$ व $\\beta$ हैं, तो $(\\alpha - \\beta)^2$ किसके बराबर है?",
+    "options": ["$16$", "$25$", "$36$", "$49$"],
+    "answer": 2,
+    "solution": "Log hatane par: $998 + \\sqrt{x^2 - 18x + 76} = 10^3 = 1000 \\Rightarrow \\sqrt{x^2 - 18x + 76} = 2$. Square karne par $x^2 - 18x + 76 = 4 \\Rightarrow x^2 - 18x + 72 = 0$. Iske roots $\\alpha = 12, \\beta = 6$ hain. Isliye $(\\alpha - \\beta)^2 = (12 - 6)^2 = 36$.",
+    "trick": "Quadratic $x^2 - 18x + 72 = 0$ aate hi $(\\alpha - \\beta)^2 = D = 18^2 - 4(72) = 324 - 288 = 36$."
+  },
+  {
+    "id": "cds-2025-2-q38",
+    "chapter": "Logarithms",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $x^4 + y^4 = 14x^2y^2$, then consider the following:\nI. $\\log_{10}(x^2 + y^2) = \\log_{10} x + \\log_{10} y + 2\\log_{10} 2$\nII. $\\log_{10}(x^2 - y^2) = \\log_{10} x + \\log_{10} y + \\log_{10} 2 + 0.5\\log_{10} 3$\nWhich of the above is/are correct?",
+    "q_hi": "यदि $x^4 + y^4 = 14x^2y^2$ है, तो निम्नलिखित पर विचार कीजिए :\nI. $\\log_{10}(x^2 + y^2) = \\log_{10} x + \\log_{10} y + 2\\log_{10} 2$\nII. $\\log_{10}(x^2 - y^2) = \\log_{10} x + \\log_{10} y + \\log_{10} 2 + 0.5\\log_{10} 3$\nउपर्युक्त में से कौन-सा/से सही है/हैं?",
+    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "answer": 2,
+    "solution": "Dono taraf $2x^2y^2$ jodne par: $(x^2 + y^2)^2 = 16x^2y^2 \\Rightarrow x^2 + y^2 = 4xy$. Log lene par $\\log_{10}(x^2 + y^2) = \\log_{10} x + \\log_{10} y + \\log_{10}(2^2) = \\log_{10} x + \\log_{10} y + 2\\log_{10} 2$ (I Sahi). Dono taraf $2x^2y^2$ ghatane par: $(x^2 - y^2)^2 = 12x^2y^2 \\Rightarrow x^2 - y^2 = 2\\sqrt{3}xy$. Log lene par $\\log_{10}(x^2 - y^2) = \\log_{10} x + \\log_{10} y + \\log_{10} 2 + 0.5\\log_{10} 3$ (II Sahi).",
+    "trick": "$14 + 2 = 16$ ($\\sqrt{16} = 4 = 2^2$) aur $14 - 2 = 12$ ($\\sqrt{12} = 2 \\times 3^{0.5}$) — dono statements seedhe match hote hain."
+  },
+  {
+    "id": "cds-2025-2-q39",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Which of the following is/are the factor(s) of $(3x + y)^2 + (3x + y)(x + 5y) - 20(x + 5y)^2$?\nI. $(4x + 13y)$\nII. $(x + 19y)$\nSelect the correct answer using the code given below.",
+    "q_hi": "निम्नलिखित में से कौन-सा/से $(3x + y)^2 + (3x + y)(x + 5y) - 20(x + 5y)^2$ का/के गुणनखंड है/हैं?\nI. $(4x + 13y)$\nII. $(x + 19y)$\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
+    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "answer": 2,
+    "solution": "Maan lo $A = 3x + y$ aur $B = x + 5y$. Expression bana $A^2 + AB - 20B^2 = (A + 5B)(A - 4B)$. Values wapas rakhne par: $A + 5B = (3x + y) + 5(x + 5y) = 8x + 26y = 2(4x + 13y)$ (I Sahi), aur $A - 4B = (3x + y) - 4(x + 5y) = -(x + 19y)$ (II Sahi).",
+    "trick": "Quadratic $A^2 + AB - 20B^2$ ko seedhe $(A + 5B)(A - 4B)$ mein todein — dono factors $2(4x+13y)$ aur $-(x+19y)$ turant dikh jaate hain."
+  },
+  {
+    "id": "cds-2025-2-q40",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "What is $\\frac{\\frac{x}{x - y} + \\frac{y}{y - z} + \\frac{z}{z - x}}{\\frac{x + y}{x - y} + \\frac{y + z}{y - z} + \\frac{z + x}{z - x} + 3}$ equal to?",
+    "q_hi": "$\\frac{\\frac{x}{x - y} + \\frac{y}{y - z} + \\frac{z}{z - x}}{\\frac{x + y}{x - y} + \\frac{y + z}{y - z} + \\frac{z + x}{z - x} + 3}$ किसके बराबर है?",
+    "options": ["$1$", "$1/2$", "$1/3$", "$1/4$"],
+    "answer": 1,
+    "solution": "Denominator ke $+3$ ko teeno terms mein $+1$ karke baant dein: $\\left(\\frac{x + y}{x - y} + 1\\right) + \\left(\\frac{y + z}{y - z} + 1\\right) + \\left(\\frac{z + x}{z - x} + 1\\right) = \\frac{2x}{x - y} + \\frac{2y}{y - z} + \\frac{2z}{z - x} = 2 \\times \\text{Numerator}$. Isliye poore fraction ka maan $\\frac{1}{2}$ hoga.",
+    "trick": "Denominator mein $+3$ ko $1 + 1 + 1$ karke har fraction mein jodne se har term double ho jata hai $\\Rightarrow \\frac{1}{2}$."
+  },
+  {
+    "id": "cds-2025-2-q41",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $p\\sin^2\\alpha + q\\cos^2\\alpha = m$, $q\\sin^2\\beta + p\\cos^2\\beta = n$; $p \\neq m, n$ and $q \\neq m, n$. What is $\\left(\\frac{\\tan\\alpha}{\\tan\\beta}\\right)^2$ equal to?",
+    "q_hi": "मान लीजिए $p\\sin^2\\alpha + q\\cos^2\\alpha = m$, $q\\sin^2\\beta + p\\cos^2\\beta = n$; $p \\neq m, n$ तथा $q \\neq m, n$ है। $\\left(\\frac{\\tan\\alpha}{\\tan\\beta}\\right)^2$ किसके बराबर है?",
+    "options": [
+      "$-\\frac{(m - q)(n - q)}{(m - p)(n - p)}$",
+      "$-\\frac{(m - q)(n - p)}{(m - p)(n - q)}$",
+      "$\\frac{(m - q)(n - q)}{(m - p)(n - p)}$",
+      "$\\frac{(m - q)(n - p)}{(m - p)(n - q)}$"
+    ],
+    "answer": 2,
+    "solution": "Pehli equation mein $m = m(\\sin^2\\alpha + \\cos^2\\alpha)$ rakhne par: $(p - m)\\sin^2\\alpha = (m - q)\\cos^2\\alpha \\Rightarrow \\tan^2\\alpha = \\frac{m - q}{p - m} = -\\frac{m - q}{m - p}$. Isi tarah doosri equation se $\\tan^2\\beta = \\frac{n - p}{q - n} = -\\frac{n - p}{n - q}$. Dono ko divide karne par $\\frac{\\tan^2\\alpha}{\\tan^2\\beta} = \\frac{(m - q)(n - q)}{(m - p)(n - p)}$.",
+    "trick": "$\\alpha = 60^\\circ, \\beta = 30^\\circ$ ($\\frac{\\tan^2\\alpha}{\\tan^2\\beta} = 9$) aur $p = 4, q = 0$ rakhein $\\Rightarrow m = 3, n = 3$. Sirf Option (c) $\\frac{9}{1} = 9$ deta hai."
+  },
+  {
+    "id": "cds-2025-2-q42",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $p\\sin^2\\alpha + q\\cos^2\\alpha = m$, $q\\sin^2\\beta + p\\cos^2\\beta = n$; $p \\neq m, n$ and $q \\neq m, n$. If $\\alpha$ and $\\beta$ are complementary angles, then which one of the following is correct?",
+    "q_hi": "मान लीजिए $p\\sin^2\\alpha + q\\cos^2\\alpha = m$, $q\\sin^2\\beta + p\\cos^2\\beta = n$; $p \\neq m, n$ तथा $q \\neq m, n$ है। यदि $\\alpha$ व $\\beta$ पूरक कोण हैं, तो निम्नलिखित में से कौन-सा एक सही है?",
+    "options": ["$mn - 1 = 0$", "$mn + 1 = 0$", "$m + n = 0$", "$m - n = 0$"],
+    "answer": 3,
+    "solution": "Complementary hone par $\\beta = 90^\\circ - \\alpha$, isliye $\\sin\\beta = \\cos\\alpha$ aur $\\cos\\beta = \\sin\\alpha$. Doosri equation mein rakhne par $n = q\\cos^2\\alpha + p\\sin^2\\alpha = m \\Rightarrow m - n = 0$.",
+    "trick": "$\\alpha = \\beta = 45^\\circ$ rakhte hi $m = n = \\frac{p + q}{2} \\Rightarrow m - n = 0$."
+  },
+  {
+    "id": "cds-2025-2-q43",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\csc\\theta - \\sin\\theta = p$ and $\\sec\\theta - \\cos\\theta = q$. What is $(p\\sin\\theta + q\\cos\\theta)$ equal to?",
+    "q_hi": "मान लीजिए $\\csc\\theta - \\sin\\theta = p$ व $\\sec\\theta - \\cos\\theta = q$ है। $(p\\sin\\theta + q\\cos\\theta)$ किसके बराबर है?",
+    "options": ["$-1$", "$0$", "$1$", "$2$"],
+    "answer": 2,
+    "solution": "Yahan $p = \\frac{1 - \\sin^2\\theta}{\\sin\\theta} = \\frac{\\cos^2\\theta}{\\sin\\theta} \\Rightarrow p\\sin\\theta = \\cos^2\\theta$, aur $q = \\frac{1 - \\cos^2\\theta}{\\cos\\theta} = \\frac{\\sin^2\\theta}{\\cos\\theta} \\Rightarrow q\\cos\\theta = \\sin^2\\theta$. Dono ko jodne par $p\\sin\\theta + q\\cos\\theta = \\cos^2\\theta + \\sin^2\\theta = 1$.",
+    "trick": "$\\theta = 45^\\circ$ rakhein: $p = q = \\frac{1}{\\sqrt{2}} \\Rightarrow \\frac{1}{2} + \\frac{1}{2} = 1$."
+  },
+  {
+    "id": "cds-2025-2-q44",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\csc\\theta - \\sin\\theta = p$ and $\\sec\\theta - \\cos\\theta = q$. What is $p^2q^2(p^2 + q^2 + 3)$ equal to?",
+    "q_hi": "मान लीजिए $\\csc\\theta - \\sin\\theta = p$ व $\\sec\\theta - \\cos\\theta = q$ है। $p^2q^2(p^2 + q^2 + 3)$ किसके बराबर है?",
+    "options": ["$0$", "$1$", "$2$", "$4$"],
+    "answer": 1,
+    "solution": "$p = \\frac{\\cos^2\\theta}{\\sin\\theta}$ aur $q = \\frac{\\sin^2\\theta}{\\cos\\theta} \\Rightarrow pq = \\sin\\theta\\cos\\theta$. Ab $p^2q^2(p^2 + q^2 + 3) = \\sin^2\\theta\\cos^2\\theta\\left(\\frac{\\cos^4\\theta}{\\sin^2\\theta} + \\frac{\\sin^4\\theta}{\\cos^2\\theta} + 3\\right) = \\cos^6\\theta + \\sin^6\\theta + 3\\sin^2\\theta\\cos^2\\theta = (\\sin^2\\theta + \\cos^2\\theta)^3 = 1$.",
+    "trick": "$\\theta = 45^\\circ$ par $p^2 = q^2 = \\frac{1}{2} \\Rightarrow \\frac{1}{4}\\left(\\frac{1}{2} + \\frac{1}{2} + 3\\right) = \\frac{4}{4} = 1$."
+  },
+  {
+    "id": "cds-2025-2-q45",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ and $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$. What is $\\tan^2\\alpha$ equal to?",
+    "q_hi": "मान लीजिए $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ व $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$ है। $\\tan^2\\alpha$ किसके बराबर है?",
+    "options": ["$8$", "$6$", "$4$", "$3$"],
+    "answer": 0,
+    "solution": "Square karne par $\\sin^2\\alpha = \\frac{32}{9}\\sin^2\\beta$ aur $\\cos^2\\alpha = \\frac{4}{27}\\cos^2\\beta$. Dono ko jod kar $\\sin^2\\alpha + \\cos^2\\alpha = 1$ lagayein: $\\frac{32}{9}\\sin^2\\beta + \\frac{4}{27}(1 - \\sin^2\\beta) = 1 \\Rightarrow 92\\sin^2\\beta = 23 \\Rightarrow \\sin^2\\beta = \\frac{1}{4}$ aur $\\cos^2\\beta = \\frac{3}{4}$. Isse $\\sin^2\\alpha = \\frac{8}{9}$ aur $\\cos^2\\alpha = \\frac{1}{9} \\Rightarrow \\tan^2\\alpha = 8$.",
+    "trick": "Direct ratio: $\\frac{\\tan^2\\alpha}{\\tan^2\\beta} = \\frac{32/9}{4/27} = 24$. Options (Q45 & Q46) mein sirf $\\tan^2\\alpha = 8$ aur $\\tan^2\\beta = \\frac{1}{3}$ ka ratio $24$ banta hai!"
+  },
+  {
+    "id": "cds-2025-2-q46",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ and $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$. What is $\\tan^2\\beta$ equal to?",
+    "q_hi": "मान लीजिए $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ व $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$ है। $\\tan^2\\beta$ किसके बराबर है?",
+    "options": ["$1/\\sqrt{2}$", "$3/\\sqrt{2}$", "$1/3$", "$2/3$"],
+    "answer": 2,
+    "solution": "Pichle calculation se $\\sin^2\\beta = \\frac{1}{4}$ aur $\\cos^2\\beta = \\frac{3}{4}$, isliye $\\tan^2\\beta = \\frac{1/4}{3/4} = \\frac{1}{3}$.",
+    "trick": "$\\sin^2\\beta = \\frac{1 - k_2^2}{k_1^2 - k_2^2} = \\frac{23/27}{92/27} = \\frac{1}{4} \\Rightarrow \\tan^2\\beta = \\frac{1}{3}$."
+  },
+  {
+    "id": "cds-2025-2-q47",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$. What is $\\sec\\theta$ equal to?",
+    "q_hi": "मान लीजिए $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$ है। $\\sec\\theta$ किसके बराबर है?",
+    "options": [
+      "$p$",
+      "$\\sqrt{p^2 + 1}$",
+      "$\\frac{1}{\\sqrt{p^2 + 1}}$",
+      "$\\frac{p}{\\sqrt{p^2 + 1}}$"
+    ],
+    "answer": 1,
+    "solution": "Diya hai $\\sec\\theta + \\tan\\theta = \\sqrt{p^2 + 1} + p$. Reciprocal lene par $\\sec\\theta - \\tan\\theta = \\frac{1}{\\sqrt{p^2 + 1} + p} = \\sqrt{p^2 + 1} - p$. Dono equations ko jodne par $2\\sec\\theta = 2\\sqrt{p^2 + 1} \\Rightarrow \\sec\\theta = \\sqrt{p^2 + 1}$.",
+    "trick": "$\\sec^2\\theta - \\tan^2\\theta = 1$ aur $(\\sqrt{p^2 + 1})^2 - p^2 = 1$ ko direct compare karte hi $\\sec\\theta = \\sqrt{p^2 + 1}$ aur $\\tan\\theta = p$ mil jata hai!"
+  }
+]
