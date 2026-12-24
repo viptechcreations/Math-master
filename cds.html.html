@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UPSC CDS Maths (2014–2026) — Math Master</title>
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M364 156V116H148l108 140-108 140h216v-40' fill='none' stroke='%23ffffff' stroke-width='44' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            hindi: ['Noto Sans Devanagari', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="if(window.renderMath)window.renderMath(document.body);"></script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.08) 0px, transparent 45%),
+        radial-gradient(at 100% 10%, rgba(124, 58, 237, 0.07) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-header {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .card-lift {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -10px rgba(79, 70, 229, 0.16);
+    }
+    .katex { font-size: 1.04em; color: inherit; }
+    .katex-display { margin: 0.45em 0; overflow-x: auto; overflow-y: hidden; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes pulseUrgent {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+    }
+    .timer-urgent { animation: pulseUrgent 1s infinite; }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased flex flex-col pb-16">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 glass-header border-b border-slate-200/80 shadow-[0_2px_14px_rgba(15,23,42,0.04)]">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-extrabold transition-all shrink-0">
+          ← Home
+        </a>
+        <div class="min-w-0">
+          <div class="font-black text-sm sm:text-base tracking-tight text-slate-900 truncate">
+            UPSC <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">CDS Maths</span>
+          </div>
+          <div class="text-[11px] font-semibold text-slate-500 truncate">Elementary Mathematics PYQs (2014–2026)</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Bilingual Toggle -->
+        <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-200 text-[11px] sm:text-xs font-bold">
+          <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg transition-all">EN</button>
+          <button type="button" onclick="setLang('hi')" data-lang="hi" class="lang-btn px-2.5 py-1 rounded-lg transition-all">HI</button>
+          <button type="button" onclick="setLang('both')" data-lang="both" class="lang-btn px-2.5 py-1 rounded-lg transition-all">Both</button>
+        </div>
+        <button type="button" onclick="loadCdsData(true)" title="Reload Papers" class="w-9 h-9 rounded-xl bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all">
+          ↻
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6">
+
+    <!-- HERO + LIVE STATS -->
+    <section class="relative overflow-hidden rounded-3xl bg-white border border-indigo-100 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">
+            🎖️ IMA • INA • AFA • Elementary Mathematics
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">CDS Chapter-Wise &amp; Full Paper Arena</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Auto-grouped from <code class="bg-slate-100 px-1.5 py-0.5 rounded font-bold text-indigo-700">data/cds/index.json</code> • CDS Marking (+1 / -0.33)</p>
+        </div>
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center shrink-0">
+          <div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 px-3 py-2.5">
+            <div id="statTotalQs" class="text-lg sm:text-xl font-black text-indigo-700">0</div>
+            <div class="text-[10px] font-bold text-slate-500">Total PYQs</div>
+          </div>
+          <div class="rounded-2xl bg-purple-50/80 border border-purple-100 px-3 py-2.5">
+            <div id="statPapers" class="text-lg sm:text-xl font-black text-purple-700">0</div>
+            <div class="text-[10px] font-bold text-slate-500">Papers</div>
+          </div>
+          <div class="rounded-2xl bg-emerald-50/80 border border-emerald-100 px-3 py-2.5">
+            <div id="statAccuracy" class="text-lg sm:text-xl font-black text-emerald-700">0%</div>
+            <div class="text-[10px] font-bold text-slate-500">Accuracy</div>
+          </div>
+          <div onclick="switchMainMode('bookmarks')" class="cursor-pointer rounded-2xl bg-amber-50/80 border border-amber-200 hover:border-amber-400 px-3 py-2.5 transition-all">
+            <div id="statBookmarks" class="text-lg sm:text-xl font-black text-amber-700">0</div>
+            <div class="text-[10px] font-bold text-amber-800">Saved</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOP MODE SWITCHER -->
+      <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200/80">
+          <button type="button" onclick="switchMainMode('chapters')" data-mode="chapters" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">📚 Chapter-Wise</button>
+          <button type="button" onclick="switchMainMode('papers')" data-mode="papers" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">📄 Full Papers (Year-Wise)</button>
+          <button type="button" onclick="switchMainMode('bookmarks')" data-mode="bookmarks" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">🔖 Bookmarks</button>
+        </div>
+        <div id="loaderStatusPill" class="text-[11px] font-bold text-slate-500">Loading papers...</div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CHAPTER-WISE LOBBY -->
+    <section id="viewChapters" class="space-y-5">
+      <!-- Category Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="inline-flex bg-white p-1 rounded-2xl border border-slate-200 shadow-xs">
+          <button type="button" onclick="setCategoryTab('advanced')" data-cat="advanced" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">📐 Advanced Maths</button>
+          <button type="button" onclick="setCategoryTab('arithmetic')" data-cat="arithmetic" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">⚡ Arithmetic</button>
+          <button type="button" onclick="setCategoryTab('all')" data-cat="all" class="cat-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">All Chapters</button>
+        </div>
+        <div class="text-xs font-semibold text-slate-500">Click any chapter for 25-Q Timed Mocks &amp; Practice</div>
+      </div>
+
+      <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 1B: CHAPTER DETAIL (MOCKS + YEAR FILTER + PRACTICE) -->
+    <section id="viewChapterDetail" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="backToChapters()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm">← All Chapters</button>
+        <div class="flex flex-wrap items-center gap-2" id="chapterMetaActions"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span id="cdCategoryBadge" class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">Advanced Maths</span>
+            <h2 id="cdTitle" class="text-xl sm:text-2xl font-black text-slate-900 mt-1">Chapter Name</h2>
+            <p id="cdSubtitle" class="text-xs text-slate-500 mt-0.5">0 Questions available</p>
+          </div>
+          <button type="button" onclick="startChapterPractice()" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-indigo-500/20 transition-all">
+            📖 All Questions Practice Mode →
+          </button>
+        </div>
+
+        <!-- Year-Wise Filter inside Chapter -->
+        <div class="pt-3 border-t border-slate-100 space-y-2">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Filter by Exam Year</div>
+          <div id="chapterYearPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="text-sm sm:text-base font-black text-slate-900">⏱️ 25-Question Timed Mocks (30 Min • CDS Marking)</h3>
+        <div id="chapterMocksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FULL PAPERS (YEAR-WISE) -->
+    <section id="viewPapers" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+        <h2 class="text-lg font-black text-slate-900">📄 Full Paper Mode (Year-Wise)</h2>
+        <p class="text-xs text-slate-500 mt-0.5">Solve a complete UPSC CDS paper (100 Qs = 120 Min) or practice question-by-question</p>
+      </div>
+      <div id="papersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 3: BOOKMARKS -->
+    <section id="viewBookmarks" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black text-slate-900">🔖 Bookmarked CDS Questions</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Saved in your browser for quick revision</p>
+        </div>
+        <button type="button" onclick="startBookmarksPractice()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">Practice Bookmarks</button>
+      </div>
+      <div id="bookmarksList" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 4: POST-MOCK ANALYSIS -->
+    <section id="viewAnalysis" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">CDS Mock Analysis</span>
+          <h2 id="anTitle" class="text-xl font-black text-slate-900 mt-1">Mock Result</h2>
+          <p id="anSub" class="text-xs text-slate-500"></p>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" onclick="retakeLastMock()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs">Retake</button>
+          <button type="button" onclick="exitAnalysis()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Back</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold text-slate-500">CDS Score</div><div id="anScore" class="text-2xl font-black text-indigo-600 mt-1">0</div><div id="anMax" class="text-[11px] text-slate-400">out of 0</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold text-slate-500">Accuracy</div><div id="anAcc" class="text-2xl font-black text-emerald-600 mt-1">0%</div><div id="anAtt" class="text-[11px] text-slate-400">0 attempted</div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold text-slate-500">C / W / S</div><div class="flex gap-2 mt-1.5 font-black text-base"><span class="text-emerald-600"><span id="anC">0</span>✓</span><span class="text-rose-600"><span id="anW">0</span>✗</span><span class="text-slate-400"><span id="anS">0</span>–</span></div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4"><div class="text-xs font-semibold text-slate-500">Time Taken</div><div id="anTime" class="text-2xl font-black text-slate-900 mt-1 font-mono">00:00</div><div id="anMarking" class="text-[11px] text-amber-600">+1 / -0.33</div></div>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="anFilterPills"></div>
+      <div id="anReviewList" class="space-y-4"></div>
+    </section>
+
+  </main>
+
+  <!-- LIVE QUIZ / MOCK OVERLAY -->
+  <div id="quizOverlay" class="hidden fixed inset-0 z-40 bg-slate-50 flex flex-col">
+    <!-- Top Bar -->
+    <div class="bg-white border-b border-slate-200 px-3.5 sm:px-6 py-3 flex items-center justify-between gap-2 shrink-0">
+      <div class="min-w-0">
+        <div id="qzTitle" class="font-extrabold text-sm sm:text-base text-slate-900 truncate">CDS Mock</div>
+        <div class="text-[11px] font-semibold text-slate-500 flex items-center gap-2">
+          <span id="qzModeLabel" class="text-indigo-600 font-bold">Timed Mock</span>
+          <span>•</span>
+          <label class="inline-flex items-center gap-1 cursor-pointer select-none">
+            <input id="negMarkToggle" type="checkbox" checked onchange="toggleNegMarking()" class="accent-indigo-600 rounded" />
+            <span id="negMarkText">+1 / -0.33</span>
+          </label>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="qzTimerBadge" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-extrabold">⏱ <span id="qzTimerText">30:00</span></div>
+        <button type="button" onclick="togglePalette(true)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">☰ Palette</button>
+        <button type="button" id="qzSubmitBtn" onclick="finishQuiz(false)" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">Submit</button>
+      </div>
+    </div>
+    <div class="w-full h-1.5 bg-slate-200 shrink-0"><div id="qzProgress" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300" style="width:0%"></div></div>
+
+    <!-- Question Area -->
+    <div class="flex-1 overflow-y-auto px-3.5 sm:px-6 py-5">
+      <div class="max-w-3xl mx-auto bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-extrabold">Q <span id="qzNum">1</span> / <span id="qzTotal">1</span></span>
+            <span id="qzExamBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold"></span>
+            <span id="qzMarkedPill" class="hidden px-2.5 py-1 rounded-xl bg-purple-100 text-purple-700 text-[11px] font-bold">Marked</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="qzBookmarkBtn" onclick="toggleCurrentBookmark()" class="px-2.5 py-1 rounded-lg border text-xs font-bold transition-all">🔖 Save</button>
+            <div class="inline-flex bg-slate-100 p-0.5 rounded-lg border border-slate-200 text-[11px] font-bold">
+              <button type="button" onclick="setLang('en')" data-lang="en" class="lang-btn px-2 py-0.5 rounded-md">EN</button>
+              <button type="button" onclick="setLang('hi')" data-lang="hi" class="lang-btn px-2 py-0.5 rounded-md">HI</button>
+              <button type="button" onclick="setLang('both')" data-lang="both" class="lang-btn px-2 py-0.5 rounded-md">Both</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="qzQuestionBox" class="space-y-3"></div>
+        <div id="qzOptionsBox" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- Practice Mode Instant Solution & Trick Box -->
+        <div id="qzPracticeFeedback" class="hidden space-y-3 pt-2"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="bg-white border-t border-slate-200 px-3.5 sm:px-6 py-3 shrink-0">
+      <div class="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button type="button" onclick="toggleMarkReview()" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-700 font-bold text-xs"><span id="qzMarkLabel">Mark Review</span></button>
+          <button type="button" onclick="clearCurrentAnswer()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Clear</button>
+        </div>
+        <div class="flex gap-2 ml-auto">
+          <button type="button" id="qzPrevBtn" onclick="quizPrev()" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm disabled:opacity-40">← Prev</button>
+          <button type="button" id="qzNextBtn" onclick="quizNext()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs sm:text-sm shadow-sm"><span id="qzNextLabel">Save &amp; Next</span> →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palette Drawer -->
+    <div id="paletteDrawer" onclick="togglePalette(false)" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex justify-end">
+      <div onclick="event.stopPropagation()" class="w-full max-w-xs bg-white h-full shadow-2xl flex flex-col">
+        <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+          <div>
+            <h3 class="font-extrabold text-slate-900">Question Palette</h3>
+            <p id="paletteStats" class="text-xs font-semibold text-emerald-600">0 Answered</p>
+          </div>
+          <button type="button" onclick="togglePalette(false)" class="w-8 h-8 rounded-xl bg-slate-100 font-bold">✕</button>
+        </div>
+        <div class="px-5 py-2.5 bg-slate-50 border-b border-slate-100 flex flex-wrap gap-2 text-[10px] font-bold">
+          <span class="px-2 py-0.5 rounded bg-emerald-500 text-white">Answered</span>
+          <span class="px-2 py-0.5 rounded bg-purple-600 text-white">Marked</span>
+          <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700">Unanswered</span>
+        </div>
+        <div class="p-5 flex-1 overflow-y-auto"><div id="paletteGrid" class="grid grid-cols-5 gap-2"></div></div>
+        <div class="p-4 border-t border-slate-100">
+          <button type="button" onclick="togglePalette(false); finishQuiz(false);" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Submit / Exit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPTS & TRICKS MODAL -->
+  <div id="tricksModal" onclick="closeTricksModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[86vh] flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-4 text-white flex justify-between items-center">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-100">CDS Concepts &amp; Tricks</div>
+          <h3 id="tmTitle" class="text-base sm:text-lg font-black">Chapter Tricks</h3>
+        </div>
+        <button type="button" onclick="closeTricksModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold">✕</button>
+      </div>
+      <div id="tmBody" class="p-5 overflow-y-auto flex-1 bg-slate-50 space-y-4"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <script>
+    // ==================== CONFIG & FIXED CHAPTER BUCKETS ====================
+    const CDS_INDEX_URL = './data/cds/index.json';
+    const STORAGE_KEY = 'math_master_cds_state_v1';
+
+    const CHAPTER_BUCKETS = {
+      advanced: [
+        'Number System',
+        'Algebra',
+        'Logarithms',
+        'Trigonometry',
+        'Geometry',
+        'Mensuration 2D',
+        'Mensuration 3D',
+        'Statistics & DI',
+        'Set Theory'
+      ],
+      arithmetic: [
+        'Time & Work',
+        'Time, Speed & Distance',
+        'Percentage',
+        'Profit, Loss & Discount',
+        'Ratio & Proportion',
+        'SI & CI',
+        'Mixture & Alligation',
+        'Average'
+      ]
+    };
+
+    // ==================== STATE ====================
+    let allQuestions = [];
+    let loadedPapersCount = 0;
+    let chapterMetaMap = {}; // Optional { "Algebra": { tricksFile: "...", youtubeUrl: "..." } }
+    let mainMode = 'chapters'; // chapters | chapterDetail | papers | bookmarks | analysis
+    let categoryTab = 'advanced'; // advanced | arithmetic | all
+    let selectedChapter = '';
+    let selectedYearFilter = 'All';
+    let lang = 'en'; // en | hi | both
+
+    let state = {
+      lang: 'en',
+      solvedIds: [],
+      bookmarks: [],
+      totalAttempts: 0,
+      totalCorrect: 0,
+      bestScores: {}
+    };
+
+    let quiz = {
+      active: false,
+      mode: 'mock', // 'mock' | 'practice'
+      title: '',
+      key: '',
+      questions: [],
+      index: 0,
+      answers: {},
+      marked: {},
+      negMarking: true,
+      remainingSec: 1800,
+      elapsedSec: 0,
+      timerId: null
+    };
+    let lastMockParams = null;
+    let lastAnalysis = null;
+    let anFilter = 'all';
+
+    // ==================== HELPERS ====================
+    const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    const escJs = s => String(s || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\n/g, ' ');
+    const rich = s => s ? String(s).replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '') : '';
+    const fmtMMSS = sec => `${String(Math.floor(Math.max(0, sec) / 60)).padStart(2, '0')}:${String(Math.floor(Math.max(0, sec) % 60)).padStart(2, '0')}`;
+
+    function renderMath(el) {
+      const target = el || document.body;
+      if (typeof window.renderMathInElement === 'function') {
+        try {
+          window.renderMathInElement(target, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        } catch (e) {}
+      }
+    }
+    window.renderMath = renderMath;
+
+    function toast(msg, isErr) {
+      const box = document.getElementById('toastBox');
+      const d = document.createElement('div');
+      d.className = `${isErr ? 'bg-rose-600' : 'bg-slate-900'} text-white px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold transition-opacity duration-200`;
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(() => { d.style.opacity = '0'; setTimeout(() => d.remove(), 220); }, 2000);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) Object.assign(state, JSON.parse(raw));
+        lang = state.lang || 'en';
+      } catch (e) {}
+    }
+    function saveState() {
+      try {
+        state.lang = lang;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ==================== DATA LOADER ====================
+    async function loadCdsData(isManual) {
+      const statusEl = document.getElementById('loaderStatusPill');
+      statusEl.textContent = 'Loading papers...';
+      try {
+        const idxRes = await fetch(`${CDS_INDEX_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!idxRes.ok) throw new Error('index.json not found');
+        const idxJson = await idxRes.json();
+
+        let paperPaths = [];
+        if (Array.isArray(idxJson)) {
+          paperPaths = idxJson;
+        } else if (idxJson && Array.isArray(idxJson.papers)) {
+          paperPaths = idxJson.papers;
+          if (idxJson.chapterMeta && typeof idxJson.chapterMeta === 'object') {
+            chapterMetaMap = idxJson.chapterMeta;
+          }
+        }
+
+        const results = await Promise.all(
+          paperPaths.map(async path => {
+            try {
+              const r = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+              if (!r.ok) return [];
+              const arr = await r.json();
+              return Array.isArray(arr) ? arr : [];
+            } catch (e) {
+              return [];
+            }
+          })
+        );
+
+        const seen = new Set();
+        const merged = [];
+        loadedPapersCount = 0;
+
+        results.forEach(arr => {
+          if (arr.length) loadedPapersCount++;
+          arr.forEach((raw, i) => {
+            const id = String(raw.id || `cds-auto-${merged.length}-${i}`).trim();
+            if (seen.has(id)) return;
+            seen.add(id);
+            merged.push({
+              id,
+              chapter: String(raw.chapter || 'Number System').trim(),
+              set: String(raw.set || raw.exam || 'CDS PYQ').trim(),
+              exam: String(raw.exam || raw.set || 'CDS PYQ').trim(),
+              q_en: String(raw.q_en || '').trim(),
+              q_hi: String(raw.q_hi || '').trim(),
+              options: Array.isArray(raw.options) ? raw.options.map(String) : [],
+              answer: typeof raw.answer === 'number' ? raw.answer : 0,
+              solution: String(raw.solution || '').trim(),
+              trick: String(raw.trick || '').trim()
+            });
+          });
+        });
+
+        allQuestions = merged;
+        statusEl.textContent = `Loaded ${allQuestions.length} Qs from ${loadedPapersCount} paper(s)`;
+        if (isManual) toast('CDS papers refreshed!');
+      } catch (e) {
+        allQuestions = [];
+        loadedPapersCount = 0;
+        statusEl.textContent = 'Add data/cds/index.json to load PYQs';
+        if (isManual) toast('Could not load data/cds/index.json', true);
+      }
+      renderAll();
+    }
+
+    // ==================== UI & NAVIGATION ====================
+    function setLang(newLang) {
+      lang = newLang;
+      saveState();
+      updateLangBtns();
+      if (quiz.active) renderQuizQuestion();
+      if (mainMode === 'bookmarks') renderBookmarks();
+      if (mainMode === 'analysis') renderAnalysisReview();
+    }
+
+    function updateLangBtns() {
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = b.dataset.lang === lang
+          ? 'lang-btn px-2.5 py-1 rounded-lg bg-white text-indigo-600 shadow-xs transition-all'
+          : 'lang-btn px-2.5 py-1 rounded-lg text-slate-500 transition-all';
+      });
+    }
+
+    function switchMainMode(mode) {
+      mainMode = mode;
+      ['viewChapters', 'viewChapterDetail', 'viewPapers', 'viewBookmarks', 'viewAnalysis'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      if (mode === 'chapters') document.getElementById('viewChapters').classList.remove('hidden');
+      if (mode === 'chapterDetail') document.getElementById('viewChapterDetail').classList.remove('hidden');
+      if (mode === 'papers') document.getElementById('viewPapers').classList.remove('hidden');
+      if (mode === 'bookmarks') document.getElementById('viewBookmarks').classList.remove('hidden');
+      if (mode === 'analysis') document.getElementById('viewAnalysis').classList.remove('hidden');
+
+      document.querySelectorAll('.mode-tab-btn').forEach(b => {
+        const active = b.dataset.mode === mode || (mode === 'chapterDetail' && b.dataset.mode === 'chapters');
+        b.className = active
+          ? 'mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-600 shadow-xs transition-all'
+          : 'mode-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-indigo-600 transition-all';
+      });
+
+      if (mode === 'chapters') renderChaptersGrid();
+      if (mode === 'chapterDetail') renderChapterDetail();
+      if (mode === 'papers') renderPapersGrid();
+      if (mode === 'bookmarks') renderBookmarks();
+      if (mode === 'analysis') renderAnalysisView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setCategoryTab(cat) {
+      categoryTab = cat;
+      renderChaptersGrid();
+    }
+
+    function renderAll() {
+      updateLangBtns();
+      document.getElementById('statTotalQs').textContent = allQuestions.length;
+      document.getElementById('statPapers').textContent = loadedPapersCount;
+      const acc = state.totalAttempts > 0 ? Math.round((state.totalCorrect / state.totalAttempts) * 100) : 0;
+      document.getElementById('statAccuracy').textContent = `${acc}%`;
+      const validIds = new Set(allQuestions.map(q => q.id));
+      document.getElementById('statBookmarks').textContent = state.bookmarks.filter(id => validIds.has(id)).length;
+      switchMainMode(mainMode);
+    }
+
+    // ==================== CHAPTER-WISE VIEW ====================
+    function getChapterCategory(chName) {
+      if (CHAPTER_BUCKETS.advanced.includes(chName)) return 'Advanced Maths';
+      if (CHAPTER_BUCKETS.arithmetic.includes(chName)) return 'Arithmetic';
+      return 'Other';
+    }
+
+    function renderChaptersGrid() {
+      document.querySelectorAll('.cat-tab-btn').forEach(b => {
+        b.className = b.dataset.cat === categoryTab
+          ? 'cat-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-xs transition-all'
+          : 'cat-tab-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all';
+      });
+
+      let list = [];
+      if (categoryTab === 'advanced') list = [...CHAPTER_BUCKETS.advanced];
+      else if (categoryTab === 'arithmetic') list = [...CHAPTER_BUCKETS.arithmetic];
+      else list = [...CHAPTER_BUCKETS.advanced, ...CHAPTER_BUCKETS.arithmetic];
+
+      // Include any extra chapters present in JSON that aren't in fixed buckets
+      const fixedSet = new Set([...CHAPTER_BUCKETS.advanced, ...CHAPTER_BUCKETS.arithmetic]);
+      const extraChapters = [...new Set(allQuestions.map(q => q.chapter))].filter(c => !fixedSet.has(c));
+      if (categoryTab === 'all' && extraChapters.length) list.push(...extraChapters);
+
+      const grid = document.getElementById('chaptersGrid');
+      grid.innerHTML = list.map(ch => {
+        const qs = allQuestions.filter(q => q.chapter.toLowerCase() === ch.toLowerCase());
+        const count = qs.length;
+        const mockCount = count ? Math.ceil(count / 25) : 0;
+        const solved = qs.filter(q => state.solvedIds.includes(q.id)).length;
+        const pct = count ? Math.round((solved / count) * 100) : 0;
+        const catLabel = getChapterCategory(ch);
+
+        return `
+          <div onclick="openChapter('${escJs(ch)}')" class="card-lift cursor-pointer bg-white rounded-2xl border border-slate-200/90 hover:border-indigo-300 p-5 shadow-xs flex flex-col justify-between gap-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-[10px] font-extrabold ${catLabel === 'Advanced Maths' ? 'bg-indigo-50 text-indigo-700' : 'bg-purple-50 text-purple-700'}">${esc(catLabel)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-extrabold">${mockCount} ${mockCount === 1 ? 'Mock' : 'Mocks'}</span>
+            </div>
+            <div>
+              <h3 class="font-black text-base text-slate-900">${esc(ch)}</h3>
+              <p class="text-xs font-semibold text-slate-500 mt-0.5">${count} Qs (2014–2026) • ${solved} solved</p>
+            </div>
+            <div class="space-y-2">
+              <div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full" style="width:${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs font-extrabold text-indigo-600">
+                <span>${count ? 'Open Mocks & Practice →' : 'Waiting for PYQs'}</span>
+                <span>${pct}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openChapter(chName) {
+      selectedChapter = chName;
+      selectedYearFilter = 'All';
+      switchMainMode('chapterDetail');
+    }
+
+    function backToChapters() {
+      switchMainMode('chapters');
+    }
+
+    function renderChapterDetail() {
+      const chQs = allQuestions.filter(q => q.chapter.toLowerCase() === selectedChapter.toLowerCase());
+      const years = ['All', ...new Set(chQs.map(q => q.exam).filter(Boolean))];
+      const filteredQs = selectedYearFilter === 'All' ? chQs : chQs.filter(q => q.exam === selectedYearFilter);
+
+      document.getElementById('cdCategoryBadge').textContent = getChapterCategory(selectedChapter);
+      document.getElementById('cdTitle').textContent = selectedChapter;
+      document.getElementById('cdSubtitle').textContent = `${filteredQs.length} Questions (${selectedYearFilter === 'All' ? 'All Years' : selectedYearFilter})`;
+
+      // Optional Concepts & Tricks + YouTube link from index.json chapterMeta
+      const meta = chapterMetaMap[selectedChapter] || {};
+      const metaBox = document.getElementById('chapterMetaActions');
+      let metaHtml = '';
+      if (meta.tricksFile) {
+        metaHtml += `<button type="button" onclick="openTricksModal('${escJs(selectedChapter)}','${escJs(meta.tricksFile)}')" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs">⚡ Concepts & Tricks</button>`;
+      }
+      if (meta.youtubeUrl) {
+        metaHtml += `<a href="${esc(meta.youtubeUrl)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs">▶ Watch Video</a>`;
+      }
+      metaBox.innerHTML = metaHtml;
+
+      // Year Filter Pills
+      document.getElementById('chapterYearPills').innerHTML = years.map(yr => `
+        <button type="button" onclick="selectedYearFilter='${escJs(yr)}';renderChapterDetail();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${yr === selectedYearFilter ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-xs' : 'bg-white text-slate-600 border-slate-200 hover:border-indigo-300'}">${esc(yr === 'All' ? 'All Years' : yr)}</button>
+      `).join('');
+
+      // Auto-chunk into 25-Q Timed Mocks
+      const mocksGrid = document.getElementById('chapterMocksGrid');
+      if (!filteredQs.length) {
+        mocksGrid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Is chapter me abhi koi PYQ nahi hai. Naya paper JSON <code>data/cds/index.json</code> me add karein.</div>`;
+        return;
+      }
+
+      const chunks = [];
+      for (let i = 0; i < filteredQs.length; i += 25) {
+        chunks.push(filteredQs.slice(i, i + 25));
+      }
+
+      mocksGrid.innerHTML = chunks.map((chunk, idx) => {
+        const mockKey = `CDS_CH__${selectedChapter}__${selectedYearFilter}__M${idx + 1}`;
+        const best = state.bestScores[mockKey];
+        const mins = chunk.length === 25 ? 30 : Math.max(5, Math.round(chunk.length * 1.2));
+        return `
+          <div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${esc(selectedChapter)}</span>
+                ${best !== undefined ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Best: ${esc(best)}</span>` : ''}
+              </div>
+              <h4 class="text-lg font-black text-slate-900">Mock ${idx + 1}</h4>
+              <p class="text-xs text-slate-500">${chunk.length} Questions • ${mins} Min • +1 / -0.33</p>
+            </div>
+            <button type="button" onclick="launchChapterMock(${idx})" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold text-xs shadow-sm">
+              ⚡ Start Timed Mock
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function launchChapterMock(chunkIdx) {
+      const chQs = allQuestions.filter(q => q.chapter.toLowerCase() === selectedChapter.toLowerCase());
+      const filteredQs = selectedYearFilter === 'All' ? chQs : chQs.filter(q => q.exam === selectedYearFilter);
+      const chunk = filteredQs.slice(chunkIdx * 25, (chunkIdx + 1) * 25);
+      if (!chunk.length) return;
+      const mins = chunk.length === 25 ? 30 : Math.max(5, Math.round(chunk.length * 1.2));
+      const key = `CDS_CH__${selectedChapter}__${selectedYearFilter}__M${chunkIdx + 1}`;
+      startQuiz({
+        mode: 'mock',
+        title: `${selectedChapter} — Mock ${chunkIdx + 1}`,
+        key,
+        questions: chunk,
+        minutes: mins
+      });
+    }
+
+    function startChapterPractice() {
+      const chQs = allQuestions.filter(q => q.chapter.toLowerCase() === selectedChapter.toLowerCase());
+      const filteredQs = selectedYearFilter === 'All' ? chQs : chQs.filter(q => q.exam === selectedYearFilter);
+      if (!filteredQs.length) return toast('No questions in this chapter yet', true);
+      startQuiz({
+        mode: 'practice',
+        title: `${selectedChapter} — Practice (${selectedYearFilter})`,
+        key: '',
+        questions: filteredQs,
+        minutes: 0
+      });
+    }
+
+    // ==================== FULL PAPERS (YEAR-WISE) ====================
+    function renderPapersGrid() {
+      const map = new Map();
+      allQuestions.forEach(q => {
+        const k = q.exam || q.set || 'CDS Paper';
+        if (!map.has(k)) map.set(k, []);
+        map.get(k).push(q);
+      });
+      const papers = Array.from(map.entries());
+      const grid = document.getElementById('papersGrid');
+      if (!papers.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No papers loaded yet.</div>`;
+        return;
+      }
+      grid.innerHTML = papers.map(([examName, qs]) => {
+        const mins = qs.length >= 90 ? 120 : Math.max(10, Math.round(qs.length * 1.2));
+        const key = `CDS_PAPER__${examName}`;
+        const best = state.bestScores[key];
+        return `
+          <div class="card-lift bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">🎖️ Full Paper</span>
+                ${best !== undefined ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold">Best: ${esc(best)}</span>` : ''}
+              </div>
+              <h3 class="text-lg font-black text-slate-900">${esc(examName)}</h3>
+              <p class="text-xs text-slate-500">${qs.length} Questions • ${mins} Min • CDS Marking</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="launchFullPaper('${escJs(examName)}','mock')" class="py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold text-xs">⏱️ Timed Test</button>
+              <button type="button" onclick="launchFullPaper('${escJs(examName)}','practice')" class="py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs">📖 Practice</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function launchFullPaper(examName, mode) {
+      const qs = allQuestions.filter(q => (q.exam || q.set) === examName);
+      if (!qs.length) return;
+      const mins = qs.length >= 90 ? 120 : Math.max(10, Math.round(qs.length * 1.2));
+      startQuiz({
+        mode,
+        title: `${examName} (${mode === 'mock' ? 'Full Paper' : 'Practice'})`,
+        key: mode === 'mock' ? `CDS_PAPER__${examName}` : '',
+        questions: qs,
+        minutes: mode === 'mock' ? mins : 0
+      });
+    }
+
+    // ==================== BOOKMARKS ====================
+    function renderBookmarks() {
+      const list = state.bookmarks.map(id => allQuestions.find(q => q.id === id)).filter(Boolean);
+      const box = document.getElementById('bookmarksList');
+      if (!list.length) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Koi question bookmarked nahi hai.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(q => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">${esc(q.chapter)}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">🏷️ ${esc(q.exam)}</span>
+            </div>
+            <button type="button" onclick="toggleBookmarkById('${escJs(q.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold">Remove</button>
+          </div>
+          <div>${renderQText(q)}</div>
+          <div class="text-xs font-extrabold text-emerald-700">Correct Answer: (${String.fromCharCode(65 + q.answer)}) ${rich(q.options[q.answer] || '')}</div>
+          ${q.solution ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs whitespace-pre-line"><div class="text-[10px] font-extrabold uppercase text-indigo-600 mb-1">Solution</div>${rich(q.solution)}</div>` : ''}
+          ${q.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3.5 text-xs text-amber-950 whitespace-pre-line"><strong>⚡ Exam-Hall Trick: </strong>${rich(q.trick)}</div>` : ''}
+        </article>
+      `).join('');
+      renderMath(box);
+    }
+
+    function startBookmarksPractice() {
+      const qs = state.bookmarks.map(id => allQuestions.find(q => q.id === id)).filter(Boolean);
+      if (!qs.length) return toast('No bookmarked questions', true);
+      startQuiz({ mode: 'practice', title: 'Bookmarked CDS Questions', key: '', questions: qs, minutes: 0 });
+    }
+
+    function toggleBookmarkById(id) {
+      const i = state.bookmarks.indexOf(id);
+      if (i === -1) state.bookmarks.push(id);
+      else state.bookmarks.splice(i, 1);
+      saveState();
+      const validIds = new Set(allQuestions.map(q => q.id));
+      document.getElementById('statBookmarks').textContent = state.bookmarks.filter(x => validIds.has(x)).length;
+      if (mainMode === 'bookmarks') renderBookmarks();
+      if (mainMode === 'analysis') renderAnalysisReview();
+    }
+
+    // ==================== QUIZ / MOCK ENGINE ====================
+    function renderQText(q) {
+      let html = '';
+      if ((lang === 'en' || lang === 'both') && q.q_en) {
+        html += `<div class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line">${rich(q.q_en)}</div>`;
+      }
+      if ((lang === 'hi' || lang === 'both') && q.q_hi) {
+        html += `<div class="font-hindi ${lang === 'both' && q.q_en ? 'text-slate-600 font-medium text-sm' : 'text-slate-900 font-bold text-sm sm:text-base'} leading-relaxed whitespace-pre-line">${rich(q.q_hi)}</div>`;
+      }
+      if (!html) html = `<div class="text-sm font-bold text-slate-900">${rich(q.q_en || q.q_hi)}</div>`;
+      return html;
+    }
+
+    function startQuiz(params) {
+      lastMockParams = params;
+      if (quiz.timerId) clearInterval(quiz.timerId);
+      quiz = {
+        active: true,
+        mode: params.mode,
+        title: params.title,
+        key: params.key,
+        questions: [...params.questions],
+        index: 0,
+        answers: {},
+        marked: {},
+        negMarking: document.getElementById('negMarkToggle').checked,
+        remainingSec: (params.minutes || 0) * 60,
+        elapsedSec: 0,
+        timerId: null
+      };
+
+      document.getElementById('qzTitle').textContent = quiz.title;
+      document.getElementById('qzModeLabel').textContent = quiz.mode === 'mock' ? 'Timed Mock' : 'Practice Mode';
+      document.getElementById('qzTotal').textContent = quiz.questions.length;
+      document.getElementById('qzSubmitBtn').textContent = quiz.mode === 'mock' ? 'Submit' : 'Finish';
+      document.getElementById('quizOverlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      updateTimerUI();
+      renderQuizQuestion();
+
+      quiz.timerId = setInterval(() => {
+        if (!quiz.active) return;
+        quiz.elapsedSec++;
+        if (quiz.mode === 'mock') {
+          quiz.remainingSec--;
+          updateTimerUI();
+          if (quiz.remainingSec <= 0) finishQuiz(true);
+        } else {
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function toggleNegMarking() {
+      quiz.negMarking = document.getElementById('negMarkToggle').checked;
+      document.getElementById('negMarkText').textContent = quiz.negMarking ? '+1 / -0.33' : '+1 / 0';
+    }
+
+    function updateTimerUI() {
+      const badge = document.getElementById('qzTimerBadge');
+      const txt = document.getElementById('qzTimerText');
+      txt.textContent = fmtMMSS(quiz.mode === 'mock' ? quiz.remainingSec : quiz.elapsedSec);
+      badge.className = (quiz.mode === 'mock' && quiz.remainingSec <= 60)
+        ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 text-white font-mono text-xs sm:text-sm font-extrabold timer-urgent'
+        : 'inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-900 text-white font-mono text-xs sm:text-sm font-extrabold';
+    }
+
+    function renderQuizQuestion() {
+      const q = quiz.questions[quiz.index];
+      if (!q) return;
+      const sel = quiz.answers[quiz.index];
+      const isMarked = Boolean(quiz.marked[quiz.index]);
+      const isBookmarked = state.bookmarks.includes(q.id);
+
+      document.getElementById('qzNum').textContent = quiz.index + 1;
+      document.getElementById('qzProgress').style.width = `${((quiz.index + 1) / quiz.questions.length) * 100}%`;
+      document.getElementById('qzMarkedPill').classList.toggle('hidden', !isMarked);
+      document.getElementById('qzMarkLabel').textContent = isMarked ? 'Unmark' : 'Mark Review';
+      document.getElementById('qzPrevBtn').disabled = quiz.index === 0;
+      document.getElementById('qzNextLabel').textContent = quiz.index === quiz.questions.length - 1 ? 'Finish' : 'Save & Next';
+
+      const eb = document.getElementById('qzExamBadge');
+      if (q.exam) { eb.textContent = `🏷️ ${q.exam}`; eb.classList.remove('hidden'); }
+      else eb.classList.add('hidden');
+
+      const bmBtn = document.getElementById('qzBookmarkBtn');
+      bmBtn.textContent = isBookmarked ? '🔖 Saved' : '🔖 Save';
+      bmBtn.className = isBookmarked
+        ? 'px-2.5 py-1 rounded-lg border border-indigo-300 bg-indigo-50 text-indigo-700 text-xs font-bold'
+        : 'px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs font-bold';
+
+      document.getElementById('qzQuestionBox').innerHTML = renderQText(q);
+
+      document.getElementById('qzOptionsBox').innerHTML = q.options.map((opt, oi) => {
+        let cls = 'border-slate-200 bg-white hover:border-indigo-300';
+        let badgeCls = 'bg-slate-100 text-slate-600';
+        if (quiz.mode === 'practice' && sel !== undefined) {
+          if (oi === q.answer) { cls = 'border-emerald-500 bg-emerald-50'; badgeCls = 'bg-emerald-600 text-white'; }
+          else if (oi === sel) { cls = 'border-rose-500 bg-rose-50'; badgeCls = 'bg-rose-600 text-white'; }
+        } else if (sel === oi) {
+          cls = 'border-indigo-600 bg-indigo-50/75 shadow-xs';
+          badgeCls = 'bg-indigo-600 text-white';
+        }
+        return `
+          <button type="button" onclick="selectOption(${oi})" class="w-full text-left px-4 py-3.5 rounded-2xl border-2 flex items-center gap-3 transition-all ${cls}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${String.fromCharCode(65 + oi)}</span>
+            <span class="text-sm font-semibold">${rich(opt)}</span>
+          </button>
+        `;
+      }).join('');
+
+      const fb = document.getElementById('qzPracticeFeedback');
+      if (quiz.mode === 'practice' && sel !== undefined) {
+        fb.classList.remove('hidden');
+        fb.innerHTML = `
+          ${q.solution ? `<div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase text-indigo-600 mb-1">📘 Solution</div>${rich(q.solution)}</div>` : ''}
+          ${q.trick ? `<div class="rounded-2xl bg-amber-50 border-l-4 border-amber-500 p-4 text-xs sm:text-sm text-amber-950 whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase text-amber-700 mb-1">⚡ Exam-Hall Trick</div>${rich(q.trick)}</div>` : ''}
+        `;
+      } else {
+        fb.classList.add('hidden');
+        fb.innerHTML = '';
+      }
+
+      renderMath(document.getElementById('quizOverlay'));
+    }
+
+    function selectOption(oi) {
+      quiz.answers[quiz.index] = oi;
+      const q = quiz.questions[quiz.index];
+      if (quiz.mode === 'practice' && q && oi === q.answer && !state.solvedIds.includes(q.id)) {
+        state.solvedIds.push(q.id);
+        saveState();
+      }
+      renderQuizQuestion();
+    }
+
+    function clearCurrentAnswer() { delete quiz.answers[quiz.index]; renderQuizQuestion(); }
+    function toggleMarkReview() {
+      if (quiz.marked[quiz.index]) delete quiz.marked[quiz.index];
+      else quiz.marked[quiz.index] = true;
+      renderQuizQuestion();
+    }
+    function toggleCurrentBookmark() {
+      const q = quiz.questions[quiz.index];
+      if (!q) return;
+      toggleBookmarkById(q.id);
+      renderQuizQuestion();
+    }
+    function quizPrev() { if (quiz.index > 0) { quiz.index--; renderQuizQuestion(); } }
+    function quizNext() {
+      if (quiz.index < quiz.questions.length - 1) { quiz.index++; renderQuizQuestion(); }
+      else finishQuiz(false);
+    }
+
+    function togglePalette(show) {
+      const el = document.getElementById('paletteDrawer');
+      if (show) {
+        document.getElementById('paletteStats').textContent = `${Object.keys(quiz.answers).length} / ${quiz.questions.length} Answered`;
+        document.getElementById('paletteGrid').innerHTML = quiz.questions.map((_, i) => {
+          const cls = quiz.marked[i]
+            ? 'bg-purple-600 text-white'
+            : (quiz.answers[i] !== undefined ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-700');
+          return `<button type="button" onclick="quiz.index=${i};togglePalette(false);renderQuizQuestion();" class="h-10 rounded-xl font-extrabold text-xs ${cls} ${i === quiz.index ? 'ring-2 ring-offset-2 ring-indigo-600' : ''}">${i + 1}</button>`;
+        }).join('');
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function finishQuiz(isAuto) {
+      if (quiz.timerId) clearInterval(quiz.timerId);
+      quiz.active = false;
+      togglePalette(false);
+      document.getElementById('quizOverlay').classList.add('hidden');
+      document.body.style.overflow = '';
+
+      if (quiz.mode === 'practice') {
+        renderAll();
+        return;
+      }
+
+      const neg = quiz.negMarking ? (1 / 3) : 0;
+      let c = 0, w = 0, s = 0;
+      const items = quiz.questions.map((q, idx) => {
+        const ua = quiz.answers[idx];
+        let status = 'skipped';
+        if (ua === undefined) s++;
+        else if (ua === q.answer) {
+          status = 'correct'; c++;
+          if (!state.solvedIds.includes(q.id)) state.solvedIds.push(q.id);
+        } else {
+          status = 'wrong'; w++;
+        }
+        return { q, idx, userAns: ua, status };
+      });
+
+      const score = Number((c * 1 - w * neg).toFixed(2));
+      const maxScore = quiz.questions.length;
+      const att = c + w;
+      state.totalAttempts += att;
+      state.totalCorrect += c;
+      if (quiz.key) {
+        const prev = state.bestScores[quiz.key];
+        const prevVal = prev ? parseFloat(String(prev).split('/')[0]) : -Infinity;
+        if (score >= prevVal) state.bestScores[quiz.key] = `${score}/${maxScore}`;
+      }
+      saveState();
+
+      lastAnalysis = {
+        title: quiz.title,
+        score,
+        maxScore,
+        c, w, s, att,
+        acc: att ? Math.round((c / att) * 100) : 0,
+        time: quiz.elapsedSec,
+        marking: quiz.negMarking ? '+1 / -0.33' : '+1 / 0',
+        items
+      };
+      anFilter = 'all';
+      if (isAuto) toast('Time up! Auto-submitted.', true);
+      switchMainMode('analysis');
+    }
+
+    // ==================== ANALYSIS ====================
+    function renderAnalysisView() {
+      const a = lastAnalysis;
+      if (!a) return switchMainMode('chapters');
+      document.getElementById('anTitle').textContent = a.title;
+      document.getElementById('anSub').textContent = `${a.items.length} Questions • Marking: ${a.marking}`;
+      document.getElementById('anScore').textContent = a.score;
+      document.getElementById('anMax').textContent = `out of ${a.maxScore}`;
+      document.getElementById('anAcc').textContent = `${a.acc}%`;
+      document.getElementById('anAtt').textContent = `${a.att} attempted`;
+      document.getElementById('anC').textContent = a.c;
+      document.getElementById('anW').textContent = a.w;
+      document.getElementById('anS').textContent = a.s;
+      document.getElementById('anTime').textContent = fmtMMSS(a.time);
+      document.getElementById('anMarking').textContent = a.marking;
+      renderAnalysisReview();
+    }
+
+    function renderAnalysisReview() {
+      const a = lastAnalysis;
+      if (!a) return;
+      const pills = [
+        { k: 'all', l: `All (${a.items.length})` },
+        { k: 'correct', l: `Correct (${a.c})` },
+        { k: 'wrong', l: `Wrong (${a.w})` },
+        { k: 'skipped', l: `Skipped (${a.s})` }
+      ];
+      document.getElementById('anFilterPills').innerHTML = pills.map(p => `
+        <button type="button" onclick="anFilter='${p.k}';renderAnalysisReview();" class="px-3 py-1.5 rounded-xl text-xs font-bold border ${anFilter === p.k ? 'bg-indigo-600 text-white border-transparent' : 'bg-white text-slate-600 border-slate-200'}">${p.l}</button>
+      `).join('');
+
+      const list = a.items.filter(x => anFilter === 'all' || x.status === anFilter);
+      const box = document.getElementById('anReviewList');
+      box.innerHTML = list.map(item => {
+        const q = item.q;
+        const bm = state.bookmarks.includes(q.id);
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3.5">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div class="flex flex-wrap gap-1.5 items-center">
+                <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Q${item.idx + 1}</span>
+                <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold capitalize ${item.status === 'correct' ? 'bg-emerald-50 text-emerald-700' : (item.status === 'wrong' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100')}">${item.status}</span>
+                ${q.exam ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">🏷️ ${esc(q.exam)}</span>` : ''}
+              </div>
+              <button type="button" onclick="toggleBookmarkById('${escJs(q.id)}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${bm ? 'bg-indigo-50 text-indigo-700 border-indigo-300' : 'bg-white text-slate-500'}">${bm ? '🔖 Saved' : '🔖 Save'}</button>
+            </div>
+            <div>${renderQText(q)}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${q.options.map((o, oi) => `
+                <div class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold flex gap-2 ${oi === q.answer ? 'bg-emerald-50 border-emerald-400 text-emerald-900' : (oi === item.userAns ? 'bg-rose-50 border-rose-400 text-rose-900' : 'bg-slate-50 border-slate-200')}">
+                  <span class="font-extrabold">${String.fromCharCode(65 + oi)}.</span><span>${rich(o)}</span>
+                </div>
+              `).join('')}
+            </div>
+            ${q.solution ? `<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm whitespace-pre-line"><div class="text-[11px] font-extrabold uppercase text-indigo-600 mb-1">📘 Solution</div>${rich(q.solution)}</div>` : ''}
+            ${q.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3.5 text-xs sm:text-sm text-amber-950 whitespace-pre-line"><strong>⚡ Exam-Hall Trick: </strong>${rich(q.trick)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+      renderMath(box);
+    }
+
+    function retakeLastMock() { if (lastMockParams) startQuiz(lastMockParams); }
+    function exitAnalysis() { switchMainMode(selectedChapter ? 'chapterDetail' : 'chapters'); }
+
+    // ==================== CONCEPTS & TRICKS MODAL ====================
+    async function openTricksModal(chName, url) {
+      document.getElementById('tmTitle').textContent = `⚡ ${chName} — Concepts & Tricks`;
+      const body = document.getElementById('tmBody');
+      body.innerHTML = `<div class="text-center py-8 text-xs font-bold text-slate-500">Loading tricks...</div>`;
+      document.getElementById('tricksModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      try {
+        const r = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!r.ok) throw new Error();
+        const arr = await r.json();
+        body.innerHTML = arr.map((sec, i) => `
+          <article class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+            <h4 class="font-black text-sm text-slate-900">${i + 1}. ${rich(sec.heading || sec.title || 'Concept')}</h4>
+            ${sec.content ? `<div class="text-xs text-slate-700 whitespace-pre-line">${rich(sec.content)}</div>` : ''}
+            ${sec.formula ? `<div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs font-bold text-indigo-950 whitespace-pre-line">${rich(sec.formula)}</div>` : ''}
+            ${sec.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3 text-xs text-amber-950 whitespace-pre-line"><strong>⚡ Trick: </strong>${rich(sec.trick)}</div>` : ''}
+          </article>
+        `).join('');
+        renderMath(body);
+      } catch (e) {
+        body.innerHTML = `<div class="text-center py-8 text-xs font-bold text-rose-600">Tricks file not found: ${esc(url)}</div>`;
+      }
+    }
+    function closeTricksModal() {
+      document.getElementById('tricksModal').classList.add('hidden');
+      if (!quiz.active) document.body.style.overflow = '';
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateLangBtns();
+      loadCdsData(false);
+    });
+  </script>
+</body>
+</html>
