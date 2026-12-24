@@ -6,7 +6,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $p(x)$ be a polynomial. When $p(x)$ is divided by $(x - 1)$, it leaves $2$ as the remainder. When $p(x)$ is divided by $(x - 2)$, it leaves $1$ as the remainder. What is the remainder when $p(x)$ is divided by $(x - 1)(x - 2)$?",
     "q_hi": "मान लीजिए $p(x)$ एक बहुपद है। $p(x)$ को $(x - 1)$ से भाग देने पर $2$ शेषफल बचता है। $p(x)$ को $(x - 2)$ से भाग देने पर $1$ शेषफल बचता है। $p(x)$ को $(x - 1)(x - 2)$ से भाग देने पर क्या शेषफल बचेगा?",
-    "options": ["$3$", "$-3$", "$3 - x$", "$3 - 2x$"],
+    "options": [
+      "$3$",
+      "$-3$",
+      "$3 - x$",
+      "$3 - 2x$"
+    ],
     "answer": 2,
     "solution": "Quadratic divisor $(x - 1)(x - 2)$ se divide karne par remainder linear hoga, maan lo $R(x) = ax + b$. Remainder Theorem se: $p(1) = a + b = 2$ aur $p(2) = 2a + b = 1$. Dono equations ko ghatane par $a = -1$ aur $b = 3$ milta hai. Isliye $R(x) = 3 - x$.",
     "trick": "Options mein $x = 1$ par $2$ aur $x = 2$ par $1$ sirf Option (c) $3 - x$ deta hai."
@@ -18,7 +23,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Consider the following in respect of a positive real number $x$:\nI. $x + \\frac{1}{x} > 1$\nII. $\\left(x + \\frac{1}{x}\\right)^2 > 2$\nIII. $\\left(x + \\frac{1}{x}\\right)^4 > 9$\nWhich of the above are correct?",
     "q_hi": "किसी धनात्मक वास्तविक संख्या $x$ के संदर्भ में निम्नलिखित पर विचार कीजिए :\nI. $x + \\frac{1}{x} > 1$\nII. $\\left(x + \\frac{1}{x}\\right)^2 > 2$\nIII. $\\left(x + \\frac{1}{x}\\right)^4 > 9$\nउपर्युक्त में से कौन-से सही हैं?",
-    "options": ["I and II only", "II and III only", "I and III only", "I, II and III"],
+    "options": [
+      "I and II only",
+      "II and III only",
+      "I and III only",
+      "I, II and III"
+    ],
     "answer": 3,
     "solution": "Har positive real number $x > 0$ ke liye AM-GM inequality se $x + \\frac{1}{x} \\ge 2$ hota hai. Isliye: I. $x + \\frac{1}{x} \\ge 2 > 1$ (Sahi), II. $\\left(x + \\frac{1}{x}\\right)^2 \\ge 4 > 2$ (Sahi), III. $\\left(x + \\frac{1}{x}\\right)^4 \\ge 16 > 9$ (Sahi). Teeno sahi hain.",
     "trick": "Minimum value $x = 1$ par milti hai ($2$). Powers check karein: $2 > 1$, $4 > 2$, $16 > 9$ — sab True."
@@ -30,7 +40,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $p$ and $q$ be natural numbers such that $q > p$. What is the largest value of $p$ such that $q^2 - 5p - 4$ is negative?",
     "q_hi": "मान लीजिए $p$ व $q$ ($q > p$) प्राकृतिक संख्याएँ हैं। $q^2 - 5p - 4$ को ऋणात्मक होने के लिए $p$ का सबसे बड़ा मान क्या है?",
-    "options": ["$3$", "$4$", "$5$", "$6$"],
+    "options": [
+      "$3$",
+      "$4$",
+      "$5$",
+      "$6$"
+    ],
     "answer": 0,
     "solution": "$q^2 - 5p - 4 < 0$ rakhne aur $p$ ko maximum karne ke liye $q$ ka sabse chhota maan $q = p + 1$ lenge. $(p + 1)^2 - 5p - 4 < 0 \\Rightarrow p^2 - 3p - 3 < 0$. $p = 3$ par $9 - 9 - 3 = -3 < 0$ (Sahi), lekin $p = 4$ par $16 - 12 - 3 = 1 > 0$ (Galat). Isliye max $p = 3$.",
     "trick": "$q = p + 1$ rakh kar options check karein: $p = 4, q = 5 \\Rightarrow 25 - 20 - 4 = +1$ (fail); $p = 3, q = 4 \\Rightarrow 16 - 15 - 4 = -3$ (pass)."
@@ -42,7 +57,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $x$ and $y$ be natural numbers, each less than $20$, such that $x, y, x + y$ and $x - y$ are prime numbers. How many such combinations of $(x, y, x + y, x - y)$ are possible?",
     "q_hi": "मान लीजिए $x$ व $y$ प्राकृतिक संख्याएँ हैं। प्रत्येक संख्या $20$ से कम इस प्रकार है कि $x, y, x + y$ और $x - y$ अभाज्य संख्याएँ हैं। $(x, y, x + y, x - y)$ के ऐसे कितने संचय संभव हैं?",
-    "options": ["One", "Two", "Three", "None"],
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "None"
+    ],
     "answer": 0,
     "solution": "$x - y$ prime hone se $x > y$. Agar $x, y$ dono odd primes hon, toh $x + y$ even ($> 2$) hoga jo prime nahi ho sakta. Isliye $y = 2$ hona zaroori hai. Ab $(x - 2), x, (x + 2)$ teen lagatar odd primes hain, jo sirf $(3, 5, 7)$ par sambhav hai ($x = 5$). Sirf ek hi combination $(5, 2, 7, 3)$ possible hai.",
     "trick": "Lagatar 3 odd primes ka triplet sirf $(3, 5, 7)$ hota hai, isliye $x = 5, y = 2$ ekmatra answer hai."
@@ -54,7 +74,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $(x + 1)(x + p)(x^2 + p^2) = x^4 - 1$, then what is the value of $p$?",
     "q_hi": "यदि $(x + 1)(x + p)(x^2 + p^2) = x^4 - 1$ है, तो $p$ का मान क्या है?",
-    "options": ["$-1$", "$0$", "$1$", "Cannot be determined"],
+    "options": [
+      "$-1$",
+      "$0$",
+      "$1$",
+      "Cannot be determined"
+    ],
     "answer": 0,
     "solution": "$x^4 - 1 = (x^2 - 1)(x^2 + 1) = (x + 1)(x - 1)(x^2 + 1)$. Ise $(x + 1)(x + p)(x^2 + p^2)$ se compare karne par $p = -1$ milta hai.",
     "trick": "Constant term compare karein: $1 \\times p \\times p^2 = -1 \\Rightarrow p^3 = -1 \\Rightarrow p = -1$."
@@ -66,7 +91,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $(2 + \\sqrt{3})^x + (2 - \\sqrt{3})^x = 2$, then what is $(2 + \\sqrt{3})^x - (2 - \\sqrt{3})^x$ equal to?",
     "q_hi": "यदि $(2 + \\sqrt{3})^x + (2 - \\sqrt{3})^x = 2$ है, तो $(2 + \\sqrt{3})^x - (2 - \\sqrt{3})^x$ किसके बराबर है?",
-    "options": ["$0$", "$0.5$", "$1$", "$1.5$"],
+    "options": [
+      "$0$",
+      "$0.5$",
+      "$1$",
+      "$1.5$"
+    ],
     "answer": 0,
     "solution": "Kyunki $(2 + \\sqrt{3})(2 - \\sqrt{3}) = 1$, maan lo $t = (2 + \\sqrt{3})^x$, toh $t + \\frac{1}{t} = 2 \\Rightarrow t = 1$ (yani $x = 0$). Isliye $t - \\frac{1}{t} = 1 - 1 = 0$.",
     "trick": "Seedhe $x = 0$ rakhein: $1 + 1 = 2$ satisfy ho gaya $\\Rightarrow 1 - 1 = 0$."
@@ -78,7 +108,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $\\frac{1}{a} + \\frac{1}{b} = \\frac{5}{6}$ and $\\frac{1}{a^2} + \\frac{1}{b^2} = \\frac{13}{36}$, then what is $\\frac{1}{a^3} + \\frac{1}{b^3}$ equal to?",
     "q_hi": "यदि $\\frac{1}{a} + \\frac{1}{b} = \\frac{5}{6}$ तथा $\\frac{1}{a^2} + \\frac{1}{b^2} = \\frac{13}{36}$ है, तो $\\frac{1}{a^3} + \\frac{1}{b^3}$ किसके बराबर है?",
-    "options": ["$\\frac{31}{216}$", "$\\frac{35}{216}$", "$\\frac{37}{216}$", "$\\frac{41}{216}$"],
+    "options": [
+      "$\\frac{31}{216}$",
+      "$\\frac{35}{216}$",
+      "$\\frac{37}{216}$",
+      "$\\frac{41}{216}$"
+    ],
     "answer": 1,
     "solution": "Maan lo $u = \\frac{1}{a}, v = \\frac{1}{b}$. Diya hai $u + v = \\frac{5}{6}$ aur $u^2 + v^2 = \\frac{13}{36}$. $(u + v)^2 = u^2 + v^2 + 2uv \\Rightarrow \\frac{25}{36} = \\frac{13}{36} + 2uv \\Rightarrow uv = \\frac{1}{6}$. Ab $u^3 + v^3 = (u + v)(u^2 + v^2 - uv) = \\frac{5}{6}\\left(\\frac{13}{36} - \\frac{6}{36}\\right) = \\frac{35}{216}$.",
     "trick": "Direct guess: $a = 2, b = 3$ par dono equations match hoti hain $\\Rightarrow \\frac{1}{8} + \\frac{1}{27} = \\frac{35}{216}$."
@@ -90,7 +125,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is the remainder when $x^6$ is divided by $x^2 + 1$?",
     "q_hi": "$x^6$ को $x^2 + 1$ से भाग देने पर क्या शेषफल बचेगा?",
-    "options": ["$-1$", "$0$", "$1$", "$x + 1$"],
+    "options": [
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$x + 1$"
+    ],
     "answer": 0,
     "solution": "$x^2 + 1 = 0 \\Rightarrow x^2 = -1$. Ise $x^6 = (x^2)^3$ mein rakhne par remainder $= (-1)^3 = -1$.",
     "trick": "$x^2 = -1$ put karte hi $(-1)^3 = -1$ — 2 second ka sawal!"
@@ -119,7 +159,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $\\log_{10} 2 = 0.301$ and $\\log_{10} 3 = 0.477$, then what is the number of digits in the expansion of $60^{60}$?",
     "q_hi": "यदि $\\log_{10} 2 = 0.301$ तथा $\\log_{10} 3 = 0.477$ है, तो $60^{60}$ के प्रसार में अंकों की संख्या क्या है?",
-    "options": ["$105$", "$106$", "$107$", "$108$"],
+    "options": [
+      "$105$",
+      "$106$",
+      "$107$",
+      "$108$"
+    ],
     "answer": 2,
     "solution": "$\\log_{10}(60^{60}) = 60\\log_{10}(2 \\times 3 \\times 10) = 60(0.301 + 0.477 + 1) = 60 \\times 1.778 = 106.68$. Kul digits $= \\lfloor 106.68 \\rfloor + 1 = 107$.",
     "trick": "$\\log_{10} 60 = 1.778 \\Rightarrow 60 \\times 1.778 = 106.68 \\Rightarrow$ integer part $+ 1 = 107$."
@@ -131,7 +176,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is the remainder when $(17^{25} + 19^{25})$ is divided by $18$?",
     "q_hi": "$(17^{25} + 19^{25})$ को $18$ से भाग देने पर क्या शेषफल बचेगा?",
-    "options": ["$0$", "$1$", "$3$", "$9$"],
+    "options": [
+      "$0$",
+      "$1$",
+      "$3$",
+      "$9$"
+    ],
     "answer": 0,
     "solution": "$17 \\equiv -1 \\pmod{18}$ aur $19 \\equiv +1 \\pmod{18}$. Isliye $17^{25} + 19^{25} \\equiv (-1)^{25} + 1^{25} = -1 + 1 = 0 \\pmod{18}$.",
     "trick": "Odd power $n$ ke liye $a^n + b^n$ hamesha $(a + b)$ se divisible hota hai. $17 + 19 = 36$, jo $18$ se poora kat-ta hai $\\Rightarrow 0$."
@@ -143,7 +193,12 @@
     "exam": "CDS 2 2025",
     "q_en": "The HCF of $x$ and $y$ is $H$. Consider the following statements in respect of the HCF of $p = \\frac{x^3 + y^3}{x^2 - xy + y^2}$ and $q = \\frac{x^3 - y^3}{x^2 + xy + y^2}$:\nI. The HCF of $p$ and $q$ can be $H$.\nII. The HCF of $p$ and $q$ can be $2H$.\nWhich of the statements given above is/are correct?",
     "q_hi": "$x$ और $y$ का HCF, $H$ है। $p = \\frac{x^3 + y^3}{x^2 - xy + y^2}$ व $q = \\frac{x^3 - y^3}{x^2 + xy + y^2}$ के HCF के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए :\nI. $p$ व $q$ का HCF, $H$ हो सकता है।\nII. $p$ व $q$ का HCF, $2H$ हो सकता है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
-    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
     "answer": 2,
     "solution": "Simplify karne par $p = x + y$ aur $q = x - y$. Maan lo $x = Ha, y = Hb$ jahan $\\gcd(a, b) = 1$. Agar ek even aur ek odd ho ($a = 2, b = 1$), toh $\\gcd(3, 1) = 1 \\Rightarrow \\text{HCF} = H$ (I Sahi). Agar dono odd hon ($a = 3, b = 1$), toh $\\gcd(4, 2) = 2 \\Rightarrow \\text{HCF} = 2H$ (II Sahi).",
     "trick": "Rule yaad rakhein: $\\gcd(x + y, x - y)$ hamesha ya toh $H$ hota hai ya $2H$."
@@ -155,7 +210,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $x^4 = x^2 + 1$, where $x > 0$, then what is $2x^4$ equal to?",
     "q_hi": "यदि $x^4 = x^2 + 1$, जहाँ $x > 0$ है, तो $2x^4$ किसके बराबर है?",
-    "options": ["$2 + \\sqrt{3}$", "$3 + \\sqrt{5}$", "$5 - 2\\sqrt{3}$", "$3 - \\sqrt{5}$"],
+    "options": [
+      "$2 + \\sqrt{3}$",
+      "$3 + \\sqrt{5}$",
+      "$5 - 2\\sqrt{3}$",
+      "$3 - \\sqrt{5}$"
+    ],
     "answer": 1,
     "solution": "$x^4 - x^2 - 1 = 0$ ko $x^2$ mein quadratic solve karein: $x^2 = \\frac{1 + \\sqrt{5}}{2}$ (kyunki $x^2 > 0$). Isliye $2x^4 = 2(x^2 + 1) = (1 + \\sqrt{5}) + 2 = 3 + \\sqrt{5}$.",
     "trick": "Golden ratio: $x^2 = \\frac{1 + \\sqrt{5}}{2} \\Rightarrow 2x^4 = 2x^2 + 2 = 3 + \\sqrt{5}$."
@@ -184,7 +244,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $n$ is a natural number less than $7$, then what is the number of values of $n$ for which $(12n + 2)$ and $(8n + 1)$ are relatively prime?",
     "q_hi": "यदि $n$ प्राकृतिक संख्या है जो $7$ से कम है, तो $n$ के मानों की संख्या कितनी है, जिनके लिए $(12n + 2)$ तथा $(8n + 1)$ सापेक्षिक अभाज्य संख्याएँ हैं?",
-    "options": ["$6$", "$5$", "$4$", "$3$"],
+    "options": [
+      "$6$",
+      "$5$",
+      "$4$",
+      "$3$"
+    ],
     "answer": 0,
     "solution": "Maan lo $d = \\gcd(12n + 2, 8n + 1)$. Toh $d$, $3(8n + 1) - 2(12n + 2) = -1$ ko bhi divide karega $\\Rightarrow d = 1$ har natural number $n$ ke liye. $7$ se kam total $6$ natural numbers ($1$ se $6$) hain, aur sabhi $6$ ke liye yeh co-prime hain.",
     "trick": "$3(8n + 1) - 2(12n + 2) = -1 \\Rightarrow$ HCF hamesha $1$ hoga, matlab sabhi $6$ values valid hain."
@@ -196,7 +261,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is the HCF of $x^3 + y^3 + 3xy - 1$ and $(x + y)^4 - 1$?",
     "q_hi": "$x^3 + y^3 + 3xy - 1$ तथा $(x + y)^4 - 1$ का HCF क्या है?",
-    "options": ["$x + y$", "$x + y + 1$", "$x + y - 1$", "$1$"],
+    "options": [
+      "$x + y$",
+      "$x + y + 1$",
+      "$x + y - 1$",
+      "$1$"
+    ],
     "answer": 2,
     "solution": "Identity $a^3 + b^3 + c^3 - 3abc$ mein $a = x, b = y, c = -1$ rakhne par: $x^3 + y^3 - 1 + 3xy = (x + y - 1)(x^2 + y^2 + 1 - xy + y + x)$. Doosra expression: $(x + y)^4 - 1 = (x + y - 1)(x + y + 1)((x + y)^2 + 1)$. Common factor (HCF) $= x + y - 1$.",
     "trick": "Pehle polynomial mein $x + y = 1$ ($x = 1, y = 0$) rakhne par $1 + 0 + 0 - 1 = 0$ aata hai $\\Rightarrow (x + y - 1)$ pakka factor hai."
@@ -208,7 +278,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $x = n(n + 1)(n + 2)$, where $n$ is an even natural number. Which of the following statements is/are correct?\nI. $x$ is always divisible by $48$.\nII. $x^2$ is always divisible by $144$.\nSelect the correct answer using the code given below:",
     "q_hi": "मान लीजिए $x = n(n + 1)(n + 2)$ है, जहाँ $n$ एक सम प्राकृतिक संख्या है। निम्नलिखित कथनों में से कौन-सा/से सही है/हैं?\nI. $x$ सदैव $48$ से विभाजित होता है।\nII. $x^2$ सदैव $144$ से विभाजित होता है।\nनीचे दिए गए कूट का प्रयोग कर उत्तर चुनिए।",
-    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
     "answer": 1,
     "solution": "Sabse chhota even natural number $n = 2$ lein: $x = 2 \\times 3 \\times 4 = 24$, jo $48$ se divisible nahi hai (Statement I Galat). General case mein $n = 2k$ par $x = 2k(2k + 1)(2k + 2) = 4k(k + 1)(2k + 1)$ hamesha $8 \\times 3 = 24$ se divisible hota hai. Isliye $x^2$ hamesha $24^2 = 576$ (yani $144$) se divisible hoga (Statement II Sahi).",
     "trick": "$n = 2$ rakhte hi $x = 24$ aur $x^2 = 576$ milta hai: $24$, $48$ se nahi kat-ta (I False), $576$, $144$ se $4$ baar kat-ta hai (II True)."
@@ -237,13 +312,16 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $XYZ$ be a $3$-digit number. Let $D$ be the difference between $XYZ$ and $ZYX$. What is the remainder when $D$ is divided by $99$?",
     "q_hi": "मान लीजिए $XYZ$ $3$ अंकों की एक संख्या है। मान लीजिए $XYZ$ तथा $ZYX$ का अंतर $D$ है। $D$ को $99$ से भाग देने पर क्या शेषफल होगा?",
-    "options": ["$0$", "$1$", "$7$", "$9$"],
+    "options": [
+      "$0$",
+      "$1$",
+      "$7$",
+      "$9$"
+    ],
     "answer": 0,
     "solution": "$XYZ = 100X + 10Y + Z$ aur $ZYX = 100Z + 10Y + X$. Inka antar $D = |XYZ - ZYX| = 99|X - Z|$. Kyunki $D$ hamesha $99$ ka multiple hota hai, isliye $99$ se bhaag dene par remainder $0$ aayega.",
     "trick": "3-digit number aur uske reverse ka difference hamesha $99|X - Z|$ hota hai $\\Rightarrow$ Remainder $= 0$."
-  }
-]
-[
+  },
   {
     "id": "cds-2025-2-q20",
     "chapter": "Number System",
@@ -251,7 +329,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $p$ and $q$ be two natural numbers such that $(p + q)^{p + q}$ is divisible by $512$. What is the least value of $(p + q)$?",
     "q_hi": "मान लीजिए $p$ व $q$ दो प्राकृतिक संख्याएँ इस प्रकार हैं कि $(p + q)^{p + q}$, $512$ से विभाजित होता है। $(p + q)$ का सबसे कम मान क्या है?",
-    "options": ["$4$", "$6$", "$8$", "$12$"],
+    "options": [
+      "$4$",
+      "$6$",
+      "$8$",
+      "$12$"
+    ],
     "answer": 2,
     "solution": "Maan lo $n = p + q$. Humein chahiye ki $n^n$, $512 = 2^9$ se divisible ho. Options check karein: $n = 4$ par $4^4 = 2^8$ (fail); $n = 6$ par $6^6 = 2^6 \\times 3^6$ (fail); $n = 8$ par $8^8 = (2^3)^8 = 2^{24}$, jo $2^9$ se poora divisible hai. Isliye $(p + q)$ ka sabse kam maan $8$ hai.",
     "trick": "$512 = 2^9$ hai, matlab $n^n$ mein $2$ ki power $\\ge 9$ honi chahiye: $4^4 = 2^8$ (kam), $6^6$ mein $2^6$ (kam), $8^8 = 2^{24}$ (pass)."
@@ -263,7 +346,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is $\\frac{(a + b)^2}{(c - a)(c + a + b)} + \\frac{(a + b)c}{c^2 + bc - a^2 - ab} - \\frac{(a + 2b + c)}{2(c - a)}$, $a \\neq b$, $b \\neq c$, $c \\neq a$ equal to?",
     "q_hi": "$\\frac{(a + b)^2}{(c - a)(c + a + b)} + \\frac{(a + b)c}{c^2 + bc - a^2 - ab} - \\frac{(a + 2b + c)}{2(c - a)}$, $a \\neq b$, $b \\neq c$, $c \\neq a$ किसके बराबर है?",
-    "options": ["$-1/2$", "$0$", "$1/2$", "$1$"],
+    "options": [
+      "$-1/2$",
+      "$0$",
+      "$1/2$",
+      "$1$"
+    ],
     "answer": 0,
     "solution": "Doosre term ka denominator factorize karein: $c^2 + bc - a^2 - ab = (c^2 - a^2) + b(c - a) = (c - a)(c + a + b)$. Pehle do terms jod dein: $\\frac{(a + b)(a + b + c)}{(c - a)(c + a + b)} = \\frac{a + b}{c - a}$. Ab teesra term ghatayein: $\\frac{a + b}{c - a} - \\frac{a + 2b + c}{2(c - a)} = \\frac{2a + 2b - a - 2b - c}{2(c - a)} = \\frac{a - c}{2(c - a)} = -\\frac{1}{2}$.",
     "trick": "Value putting: $a = 1, b = 2, c = 3$ rakhein $\\Rightarrow \\frac{9}{12} + \\frac{9}{12} - \\frac{8}{4} = \\frac{3}{2} - 2 = -\\frac{1}{2}$."
@@ -275,7 +363,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $a^b = b^a$, then what is $\\frac{a \\times \\left(\\frac{a}{b}\\right)^{\\frac{a}{b}}}{a^{\\left(\\frac{a}{b}\\right)}}$ equal to?",
     "q_hi": "यदि $a^b = b^a$ है, तो $\\frac{a \\times \\left(\\frac{a}{b}\\right)^{\\frac{a}{b}}}{a^{\\left(\\frac{a}{b}\\right)}}$ किसके बराबर है?",
-    "options": ["$1$", "$ab$", "$b$", "$a^b$"],
+    "options": [
+      "$1$",
+      "$ab$",
+      "$b$",
+      "$a^b$"
+    ],
     "answer": 0,
     "solution": "Expression simplify karein: $\\frac{a \\times a^{a/b} / b^{a/b}}{a^{a/b}} = \\frac{a}{b^{a/b}}$. Diya hai $a^b = b^a \\Rightarrow a = b^{a/b}$ (dono taraf $\\frac{1}{b}$ power lene par). Isliye $\\frac{a}{b^{a/b}} = \\frac{a}{a} = 1$.",
     "trick": "$a = 2, b = 4$ rakhein ($2^4 = 4^2 = 16$). Seedha $\\frac{2 \\times (1/2)^{1/2}}{2^{1/2}} = \\frac{\\sqrt{2}}{\\sqrt{2}} = 1$."
@@ -287,7 +380,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $x = 2 + 2^{1/2} + 2^{3/2}$, then what is $x^2 - 4x - 10$ equal to?",
     "q_hi": "यदि $x = 2 + 2^{1/2} + 2^{3/2}$ है, तो $x^2 - 4x - 10$ किसके बराबर है?",
-    "options": ["$0$", "$1$", "$4$", "$6$"],
+    "options": [
+      "$0$",
+      "$1$",
+      "$4$",
+      "$6$"
+    ],
     "answer": 2,
     "solution": "$2^{3/2} = 2\\sqrt{2}$ hota hai, isliye $x = 2 + \\sqrt{2} + 2\\sqrt{2} = 2 + 3\\sqrt{2} \\Rightarrow x - 2 = 3\\sqrt{2}$. Dono taraf square karne par: $(x - 2)^2 = 18 \\Rightarrow x^2 - 4x + 4 = 18 \\Rightarrow x^2 - 4x = 14$. Isliye $x^2 - 4x - 10 = 14 - 10 = 4$.",
     "trick": "$x - 2 = 3\\sqrt{2}$ likhte hi $(x - 2)^2 = 18$, aur $x^2 - 4x - 10 = (x - 2)^2 - 14 = 18 - 14 = 4$."
@@ -333,7 +431,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $x - \\frac{1}{x} = 2$, $x > 0$; then what is $x^2 - \\frac{1}{x^2}$ equal to?",
     "q_hi": "यदि $x - \\frac{1}{x} = 2$, $x > 0$ है; तो $x^2 - \\frac{1}{x^2}$ किसके बराबर है?",
-    "options": ["$6$", "$4\\sqrt{2}$", "$4$", "$2\\sqrt{2}$"],
+    "options": [
+      "$6$",
+      "$4\\sqrt{2}$",
+      "$4$",
+      "$2\\sqrt{2}$"
+    ],
     "answer": 1,
     "solution": "Pehle $x + \\frac{1}{x}$ nikalein: $\\left(x + \\frac{1}{x}\\right)^2 = \\left(x - \\frac{1}{x}\\right)^2 + 4 = 2^2 + 4 = 8 \\Rightarrow x + \\frac{1}{x} = 2\\sqrt{2}$ (kyunki $x > 0$). Ab $x^2 - \\frac{1}{x^2} = \\left(x - \\frac{1}{x}\\right)\\left(x + \\frac{1}{x}\\right) = 2 \\times 2\\sqrt{2} = 4\\sqrt{2}$.",
     "trick": "Agar $x - \\frac{1}{x} = k$ ho, toh $x^2 - \\frac{1}{x^2} = k\\sqrt{k^2 + 4} = 2\\sqrt{8} = 4\\sqrt{2}$."
@@ -345,7 +448,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $(a - b)^2 + (b - c)^2 + (c - a)^2 = 6$ and $a^2 + b^2 + c^2 = 29$, then what is $(a + b + c)$ equal to?",
     "q_hi": "यदि $(a - b)^2 + (b - c)^2 + (c - a)^2 = 6$ तथा $a^2 + b^2 + c^2 = 29$ है, तो $(a + b + c)$ किसके बराबर है?",
-    "options": ["$\\pm 9$", "$\\pm 8$", "$\\pm 6$", "$\\pm 3$"],
+    "options": [
+      "$\\pm 9$",
+      "$\\pm 8$",
+      "$\\pm 6$",
+      "$\\pm 3$"
+    ],
     "answer": 0,
     "solution": "Expand karne par: $(a - b)^2 + (b - c)^2 + (c - a)^2 = 2(a^2 + b^2 + c^2) - 2(ab + bc + ca) = 6$. Value rakhne par: $2(29) - 2(ab + bc + ca) = 6 \\Rightarrow 2(ab + bc + ca) = 58 - 6 = 52$. Ab $(a + b + c)^2 = (a^2 + b^2 + c^2) + 2(ab + bc + ca) = 29 + 52 = 81 \\Rightarrow a + b + c = \\pm 9$.",
     "trick": "Direct identity: $(a + b + c)^2 + (a - b)^2 + (b - c)^2 + (c - a)^2 = 3(a^2 + b^2 + c^2) \\Rightarrow (a+b+c)^2 = 3(29) - 6 = 81 \\Rightarrow \\pm 9$."
@@ -357,7 +465,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $p = \\frac{\\sqrt{5} - 2}{\\sqrt{5} + 2}$ and $q = \\frac{\\sqrt{5} + 2}{\\sqrt{5} - 2}$, then what is $\\left(\\frac{p}{q} + \\frac{q}{p}\\right)$ equal to?",
     "q_hi": "यदि $p = \\frac{\\sqrt{5} - 2}{\\sqrt{5} + 2}$ तथा $q = \\frac{\\sqrt{5} + 2}{\\sqrt{5} - 2}$ है, तो $\\left(\\frac{p}{q} + \\frac{q}{p}\\right)$ किसके बराबर है?",
-    "options": ["$18$", "$8\\sqrt{5}$", "$322$", "$72\\sqrt{5}$"],
+    "options": [
+      "$18$",
+      "$8\\sqrt{5}$",
+      "$322$",
+      "$72\\sqrt{5}$"
+    ],
     "answer": 2,
     "solution": "Yahan $pq = 1$ hai, isliye $\\frac{p}{q} + \\frac{q}{p} = \\frac{p^2 + q^2}{pq} = p^2 + q^2$. Rationalize karne par $p = (\\sqrt{5} - 2)^2 = 9 - 4\\sqrt{5}$ aur $q = (\\sqrt{5} + 2)^2 = 9 + 4\\sqrt{5}$. Dono ko jod kar $p + q = 18$. Ab $p^2 + q^2 = (p + q)^2 - 2pq = 18^2 - 2 = 324 - 2 = 322$.",
     "trick": "Jab $\\frac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}+\\sqrt{b}}$ aur uska ulta ho, toh $p + q = 2\\left(\\frac{a+b}{a-b}\\right) = 2(9) = 18 \\Rightarrow p^2 + q^2 = 18^2 - 2 = 322$."
@@ -369,7 +482,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is the digit at hundreds place of the number $(25)^{10}$?",
     "q_hi": "संख्या $(25)^{10}$ में सैकड़ा अंक क्या है?",
-    "options": ["$1$", "$2$", "$5$", "$6$"],
+    "options": [
+      "$1$",
+      "$2$",
+      "$5$",
+      "$6$"
+    ],
     "answer": 3,
     "solution": "$25$ ki powers ke last $3$ digits dekhein: $25^1 = 25$, $25^2 = 625$, $25^3 = 15625$, $25^4 = 390625$. Kyunki $625 \\times 25 = 15625 \\equiv 625 \\pmod{1000}$, isliye har $n \\ge 2$ ke liye $25^n$ ke aakhiri teen ank hamesha $625$ hote hain. Isliye hundreds place digit $6$ hoga.",
     "trick": "Golden Number System Rule: $25^n$ ($n \\ge 2$) hamesha `$625$` par khatam hota hai $\\Rightarrow$ Hundreds digit $= 6$."
@@ -381,7 +499,12 @@
     "exam": "CDS 2 2025",
     "q_en": "A number $N$ is such that when divided by $4, 6, 7$ or $9$, it leaves $3$ as remainder. What is the smallest $4$-digit number that satisfies this property?",
     "q_hi": "एक संख्या $N$ इस प्रकार है कि इसको $4, 6, 7$ या $9$ से भाग देने पर $3$ शेषफल बचता है। इस स्थिति को संतुष्ट करने वाली $4$ अंकों की सबसे छोटी संख्या क्या है?",
-    "options": ["$1003$", "$1005$", "$1007$", "$1011$"],
+    "options": [
+      "$1003$",
+      "$1005$",
+      "$1007$",
+      "$1011$"
+    ],
     "answer": 3,
     "solution": "Pehle $\\text{LCM}(4, 6, 7, 9)$ nikalein $= 4 \\times 9 \\times 7 = 252$. Sabse chhota $4$-digit multiple of $252$ hai $252 \\times 4 = 1008$. Har case mein $3$ remainder chahiye, isliye $N = 1008 + 3 = 1011$.",
     "trick": "9 ki divisibility rule lagayein: $N - 3$ hamesha $9$ se katna chahiye. Options mein se $3$ ghatane par sirf $1011 - 3 = 1008$ (digit sum $9$) divisible hai!"
@@ -393,13 +516,16 @@
     "exam": "CDS 2 2025",
     "q_en": "If $\\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\dots}}}} = \\csc\\theta$, then what is $\\sin\\theta$ equal to?",
     "q_hi": "यदि $\\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\dots}}}} = \\csc\\theta$ है, तो $\\sin\\theta$ किसके बराबर है?",
-    "options": ["$1$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{1}{\\sqrt{2}}$", "$\\frac{1}{2}$"],
+    "options": [
+      "$1$",
+      "$\\frac{\\sqrt{3}}{2}$",
+      "$\\frac{1}{\\sqrt{2}}$",
+      "$\\frac{1}{2}$"
+    ],
     "answer": 3,
     "solution": "Maan lo $x = \\sqrt{2 + \\sqrt{2 + \\dots}} \\Rightarrow x = \\sqrt{2 + x}$. Square karein: $x^2 - x - 2 = 0 \\Rightarrow (x - 2)(x + 1) = 0$. Kyunki $x > 0$, isliye $x = 2$. Diya hai $\\csc\\theta = 2 \\Rightarrow \\sin\\theta = \\frac{1}{2}$.",
     "trick": "Infinite root $\\sqrt{n(n+1) + \\sqrt{\\dots}}$ ka answer hamesha bada factor $(n+1)$ hota hai. $2 = 1 \\times 2 \\Rightarrow \\csc\\theta = 2 \\Rightarrow \\sin\\theta = \\frac{1}{2}$."
-  }
-]
-[
+  },
   {
     "id": "cds-2025-2-q32",
     "chapter": "Trigonometry",
@@ -407,7 +533,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $8\\sin\\theta - \\cos\\theta = 4$, where $0 < \\theta < \\pi/2$, then what is $\\csc\\theta$ equal to?",
     "q_hi": "यदि $8\\sin\\theta - \\cos\\theta = 4$, जहाँ $0 < \\theta < \\pi/2$ है, तो $\\csc\\theta$ किसके बराबर है?",
-    "options": ["$1$", "$3/2$", "$5/3$", "$2$"],
+    "options": [
+      "$1$",
+      "$3/2$",
+      "$5/3$",
+      "$2$"
+    ],
     "answer": 2,
     "solution": "Equation ko $8\\sin\\theta - 4 = \\cos\\theta$ likh kar dono taraf square karein: $64\\sin^2\\theta - 64\\sin\\theta + 16 = 1 - \\sin^2\\theta \\Rightarrow 65\\sin^2\\theta - 64\\sin\\theta + 15 = 0$. Factorize karne par $(5\\sin\\theta - 3)(13\\sin\\theta - 5) = 0$. Kyunki $0 < \\theta < \\pi/2$ mein $\\cos\\theta > 0$ hona chahiye, $\\sin\\theta = \\frac{3}{5}$ (aur $\\cos\\theta = \\frac{4}{5}$) equation $8(3/5) - 4/5 = 4$ ko satisfy karta hai. Isliye $\\csc\\theta = \\frac{5}{3}$.",
     "trick": "Triplet $(3, 4, 5)$ check karein: $\\sin\\theta = \\frac{3}{5}, \\cos\\theta = \\frac{4}{5}$ par $8(3/5) - 4/5 = 4$ turant match ho jata hai $\\Rightarrow \\csc\\theta = \\frac{5}{3}$."
@@ -419,7 +550,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $2\\tan\\theta = \\sec^2\\theta - 2$, where $0 < \\theta < \\pi/2$, then what is $\\cot\\theta$ equal to?",
     "q_hi": "यदि $2\\tan\\theta = \\sec^2\\theta - 2$, जहाँ $0 < \\theta < \\pi/2$ है, तो $\\cot\\theta$ किसके बराबर है?",
-    "options": ["$\\sqrt{2} - 1$", "$\\sqrt{2} + 1$", "$\\sqrt{3} - 1$", "$\\sqrt{3} + 2$"],
+    "options": [
+      "$\\sqrt{2} - 1$",
+      "$\\sqrt{2} + 1$",
+      "$\\sqrt{3} - 1$",
+      "$\\sqrt{3} + 2$"
+    ],
     "answer": 0,
     "solution": "$\\sec^2\\theta = 1 + \\tan^2\\theta$ rakhne par: $2\\tan\\theta = \\tan^2\\theta - 1 \\Rightarrow \\tan^2\\theta - 2\\tan\\theta - 1 = 0$. Quadratic formula se $\\tan\\theta = \\frac{2 \\pm \\sqrt{8}}{2} = 1 \\pm \\sqrt{2}$. First quadrant mein $\\tan\\theta > 0$, isliye $\\tan\\theta = \\sqrt{2} + 1$. Ab $\\cot\\theta = \\frac{1}{\\sqrt{2} + 1} = \\sqrt{2} - 1$.",
     "trick": "$\\frac{2\\tan\\theta}{1 - \\tan^2\\theta} = -1 \\Rightarrow \\tan 2\\theta = -1 \\Rightarrow 2\\theta = 135^\\circ \\Rightarrow \\theta = 67.5^\\circ$, jahan $\\cot 67.5^\\circ = \\tan 22.5^\\circ = \\sqrt{2} - 1$."
@@ -431,7 +567,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is $(\\sec\\theta - \\tan\\theta) - \\sqrt{\\frac{1 - \\sin\\theta}{1 + \\sin\\theta}}$ equal to?",
     "q_hi": "$(\\sec\\theta - \\tan\\theta) - \\sqrt{\\frac{1 - \\sin\\theta}{1 + \\sin\\theta}}$ किसके बराबर है?",
-    "options": ["$0$", "$2\\tan\\theta$", "$2\\sec\\theta$", "$\\sin\\theta + \\cos\\theta$"],
+    "options": [
+      "$0$",
+      "$2\\tan\\theta$",
+      "$2\\sec\\theta$",
+      "$\\sin\\theta + \\cos\\theta$"
+    ],
     "answer": 0,
     "solution": "Root ke andar $(1 - \\sin\\theta)$ se upar-neeche multiply karein: $\\sqrt{\\frac{(1 - \\sin\\theta)^2}{1 - \\sin^2\\theta}} = \\frac{1 - \\sin\\theta}{\\cos\\theta} = \\sec\\theta - \\tan\\theta$. Isliye $(\\sec\\theta - \\tan\\theta) - (\\sec\\theta - \\tan\\theta) = 0$.",
     "trick": "$\\theta = 0^\\circ$ put karein: $(1 - 0) - \\sqrt{\\frac{1}{1}} = 1 - 1 = 0$."
@@ -443,7 +584,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $\\cot\\theta = \\sqrt{7}$, then what is $\\frac{\\csc^2\\theta - \\sec^2\\theta}{\\csc^2\\theta + \\sec^2\\theta}$ equal to?",
     "q_hi": "यदि $\\cot\\theta = \\sqrt{7}$ है, तो $\\frac{\\csc^2\\theta - \\sec^2\\theta}{\\csc^2\\theta + \\sec^2\\theta}$ किसके बराबर है?",
-    "options": ["$1/2$", "$1/3$", "$2/3$", "$3/4$"],
+    "options": [
+      "$1/2$",
+      "$1/3$",
+      "$2/3$",
+      "$3/4$"
+    ],
     "answer": 3,
     "solution": "Numerator aur denominator ko $\\sec^2\\theta$ se divide karein: $\\frac{\\cot^2\\theta - 1}{\\cot^2\\theta + 1}$. Diya hai $\\cot^2\\theta = 7$, isliye $\\frac{7 - 1}{7 + 1} = \\frac{6}{8} = \\frac{3}{4}$.",
     "trick": "Direct identity: $\\frac{\\csc^2\\theta - \\sec^2\\theta}{\\csc^2\\theta + \\sec^2\\theta} = \\frac{\\cot^2\\theta - 1}{\\cot^2\\theta + 1} = \\frac{7 - 1}{7 + 1} = \\frac{3}{4}$."
@@ -455,7 +601,12 @@
     "exam": "CDS 2 2025",
     "q_en": "The difference between the two acute angles in a right-angled triangle is $\\frac{\\pi}{12}$ radian. One of the acute angles of the triangle is:",
     "q_hi": "किसी समकोण त्रिभुज के दो न्यूनकोणों का अंतर $\\frac{\\pi}{12}$ रेडियन है। इस त्रिभुज का एक न्यूनकोण है:",
-    "options": ["$60^\\circ$", "$57.5^\\circ$", "$52.5^\\circ$", "$47.5^\\circ$"],
+    "options": [
+      "$60^\\circ$",
+      "$57.5^\\circ$",
+      "$52.5^\\circ$",
+      "$47.5^\\circ$"
+    ],
     "answer": 2,
     "solution": "Samkon tribhuj ke dono acute angles ka sum $A + B = 90^\\circ$ hota hai. Antar $A - B = \\frac{\\pi}{12} = \\frac{180^\\circ}{12} = 15^\\circ$. Dono ko jodne par $2A = 105^\\circ \\Rightarrow A = 52.5^\\circ$ (aur $B = 37.5^\\circ$).",
     "trick": "$\\frac{\\pi}{12} = 15^\\circ$, isliye bada acute angle $= \\frac{90^\\circ + 15^\\circ}{2} = 52.5^\\circ$."
@@ -467,7 +618,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $\\alpha$ and $\\beta$ are the roots of the equation $\\log_{10}\\left[998 + \\sqrt{x^2 - 18x + 76}\\right] = 3$, then what is $(\\alpha - \\beta)^2$ equal to?",
     "q_hi": "यदि समीकरण $\\log_{10}\\left[998 + \\sqrt{x^2 - 18x + 76}\\right] = 3$ के मूल $\\alpha$ व $\\beta$ हैं, तो $(\\alpha - \\beta)^2$ किसके बराबर है?",
-    "options": ["$16$", "$25$", "$36$", "$49$"],
+    "options": [
+      "$16$",
+      "$25$",
+      "$36$",
+      "$49$"
+    ],
     "answer": 2,
     "solution": "Log hatane par: $998 + \\sqrt{x^2 - 18x + 76} = 10^3 = 1000 \\Rightarrow \\sqrt{x^2 - 18x + 76} = 2$. Square karne par $x^2 - 18x + 76 = 4 \\Rightarrow x^2 - 18x + 72 = 0$. Iske roots $\\alpha = 12, \\beta = 6$ hain. Isliye $(\\alpha - \\beta)^2 = (12 - 6)^2 = 36$.",
     "trick": "Quadratic $x^2 - 18x + 72 = 0$ aate hi $(\\alpha - \\beta)^2 = D = 18^2 - 4(72) = 324 - 288 = 36$."
@@ -479,7 +635,12 @@
     "exam": "CDS 2 2025",
     "q_en": "If $x^4 + y^4 = 14x^2y^2$, then consider the following:\nI. $\\log_{10}(x^2 + y^2) = \\log_{10} x + \\log_{10} y + 2\\log_{10} 2$\nII. $\\log_{10}(x^2 - y^2) = \\log_{10} x + \\log_{10} y + \\log_{10} 2 + 0.5\\log_{10} 3$\nWhich of the above is/are correct?",
     "q_hi": "यदि $x^4 + y^4 = 14x^2y^2$ है, तो निम्नलिखित पर विचार कीजिए :\nI. $\\log_{10}(x^2 + y^2) = \\log_{10} x + \\log_{10} y + 2\\log_{10} 2$\nII. $\\log_{10}(x^2 - y^2) = \\log_{10} x + \\log_{10} y + \\log_{10} 2 + 0.5\\log_{10} 3$\nउपर्युक्त में से कौन-सा/से सही है/हैं?",
-    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
     "answer": 2,
     "solution": "Dono taraf $2x^2y^2$ jodne par: $(x^2 + y^2)^2 = 16x^2y^2 \\Rightarrow x^2 + y^2 = 4xy$. Log lene par $\\log_{10}(x^2 + y^2) = \\log_{10} x + \\log_{10} y + \\log_{10}(2^2) = \\log_{10} x + \\log_{10} y + 2\\log_{10} 2$ (I Sahi). Dono taraf $2x^2y^2$ ghatane par: $(x^2 - y^2)^2 = 12x^2y^2 \\Rightarrow x^2 - y^2 = 2\\sqrt{3}xy$. Log lene par $\\log_{10}(x^2 - y^2) = \\log_{10} x + \\log_{10} y + \\log_{10} 2 + 0.5\\log_{10} 3$ (II Sahi).",
     "trick": "$14 + 2 = 16$ ($\\sqrt{16} = 4 = 2^2$) aur $14 - 2 = 12$ ($\\sqrt{12} = 2 \\times 3^{0.5}$) — dono statements seedhe match hote hain."
@@ -491,7 +652,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Which of the following is/are the factor(s) of $(3x + y)^2 + (3x + y)(x + 5y) - 20(x + 5y)^2$?\nI. $(4x + 13y)$\nII. $(x + 19y)$\nSelect the correct answer using the code given below.",
     "q_hi": "निम्नलिखित में से कौन-सा/से $(3x + y)^2 + (3x + y)(x + 5y) - 20(x + 5y)^2$ का/के गुणनखंड है/हैं?\nI. $(4x + 13y)$\nII. $(x + 19y)$\nनीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए।",
-    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
     "answer": 2,
     "solution": "Maan lo $A = 3x + y$ aur $B = x + 5y$. Expression bana $A^2 + AB - 20B^2 = (A + 5B)(A - 4B)$. Values wapas rakhne par: $A + 5B = (3x + y) + 5(x + 5y) = 8x + 26y = 2(4x + 13y)$ (I Sahi), aur $A - 4B = (3x + y) - 4(x + 5y) = -(x + 19y)$ (II Sahi).",
     "trick": "Quadratic $A^2 + AB - 20B^2$ ko seedhe $(A + 5B)(A - 4B)$ mein todein — dono factors $2(4x+13y)$ aur $-(x+19y)$ turant dikh jaate hain."
@@ -503,7 +669,12 @@
     "exam": "CDS 2 2025",
     "q_en": "What is $\\frac{\\frac{x}{x - y} + \\frac{y}{y - z} + \\frac{z}{z - x}}{\\frac{x + y}{x - y} + \\frac{y + z}{y - z} + \\frac{z + x}{z - x} + 3}$ equal to?",
     "q_hi": "$\\frac{\\frac{x}{x - y} + \\frac{y}{y - z} + \\frac{z}{z - x}}{\\frac{x + y}{x - y} + \\frac{y + z}{y - z} + \\frac{z + x}{z - x} + 3}$ किसके बराबर है?",
-    "options": ["$1$", "$1/2$", "$1/3$", "$1/4$"],
+    "options": [
+      "$1$",
+      "$1/2$",
+      "$1/3$",
+      "$1/4$"
+    ],
     "answer": 1,
     "solution": "Denominator ke $+3$ ko teeno terms mein $+1$ karke baant dein: $\\left(\\frac{x + y}{x - y} + 1\\right) + \\left(\\frac{y + z}{y - z} + 1\\right) + \\left(\\frac{z + x}{z - x} + 1\\right) = \\frac{2x}{x - y} + \\frac{2y}{y - z} + \\frac{2z}{z - x} = 2 \\times \\text{Numerator}$. Isliye poore fraction ka maan $\\frac{1}{2}$ hoga.",
     "trick": "Denominator mein $+3$ ko $1 + 1 + 1$ karke har fraction mein jodne se har term double ho jata hai $\\Rightarrow \\frac{1}{2}$."
@@ -532,7 +703,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $p\\sin^2\\alpha + q\\cos^2\\alpha = m$, $q\\sin^2\\beta + p\\cos^2\\beta = n$; $p \\neq m, n$ and $q \\neq m, n$. If $\\alpha$ and $\\beta$ are complementary angles, then which one of the following is correct?",
     "q_hi": "मान लीजिए $p\\sin^2\\alpha + q\\cos^2\\alpha = m$, $q\\sin^2\\beta + p\\cos^2\\beta = n$; $p \\neq m, n$ तथा $q \\neq m, n$ है। यदि $\\alpha$ व $\\beta$ पूरक कोण हैं, तो निम्नलिखित में से कौन-सा एक सही है?",
-    "options": ["$mn - 1 = 0$", "$mn + 1 = 0$", "$m + n = 0$", "$m - n = 0$"],
+    "options": [
+      "$mn - 1 = 0$",
+      "$mn + 1 = 0$",
+      "$m + n = 0$",
+      "$m - n = 0$"
+    ],
     "answer": 3,
     "solution": "Complementary hone par $\\beta = 90^\\circ - \\alpha$, isliye $\\sin\\beta = \\cos\\alpha$ aur $\\cos\\beta = \\sin\\alpha$. Doosri equation mein rakhne par $n = q\\cos^2\\alpha + p\\sin^2\\alpha = m \\Rightarrow m - n = 0$.",
     "trick": "$\\alpha = \\beta = 45^\\circ$ rakhte hi $m = n = \\frac{p + q}{2} \\Rightarrow m - n = 0$."
@@ -544,7 +720,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $\\csc\\theta - \\sin\\theta = p$ and $\\sec\\theta - \\cos\\theta = q$. What is $(p\\sin\\theta + q\\cos\\theta)$ equal to?",
     "q_hi": "मान लीजिए $\\csc\\theta - \\sin\\theta = p$ व $\\sec\\theta - \\cos\\theta = q$ है। $(p\\sin\\theta + q\\cos\\theta)$ किसके बराबर है?",
-    "options": ["$-1$", "$0$", "$1$", "$2$"],
+    "options": [
+      "$-1$",
+      "$0$",
+      "$1$",
+      "$2$"
+    ],
     "answer": 2,
     "solution": "Yahan $p = \\frac{1 - \\sin^2\\theta}{\\sin\\theta} = \\frac{\\cos^2\\theta}{\\sin\\theta} \\Rightarrow p\\sin\\theta = \\cos^2\\theta$, aur $q = \\frac{1 - \\cos^2\\theta}{\\cos\\theta} = \\frac{\\sin^2\\theta}{\\cos\\theta} \\Rightarrow q\\cos\\theta = \\sin^2\\theta$. Dono ko jodne par $p\\sin\\theta + q\\cos\\theta = \\cos^2\\theta + \\sin^2\\theta = 1$.",
     "trick": "$\\theta = 45^\\circ$ rakhein: $p = q = \\frac{1}{\\sqrt{2}} \\Rightarrow \\frac{1}{2} + \\frac{1}{2} = 1$."
@@ -556,7 +737,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $\\csc\\theta - \\sin\\theta = p$ and $\\sec\\theta - \\cos\\theta = q$. What is $p^2q^2(p^2 + q^2 + 3)$ equal to?",
     "q_hi": "मान लीजिए $\\csc\\theta - \\sin\\theta = p$ व $\\sec\\theta - \\cos\\theta = q$ है। $p^2q^2(p^2 + q^2 + 3)$ किसके बराबर है?",
-    "options": ["$0$", "$1$", "$2$", "$4$"],
+    "options": [
+      "$0$",
+      "$1$",
+      "$2$",
+      "$4$"
+    ],
     "answer": 1,
     "solution": "$p = \\frac{\\cos^2\\theta}{\\sin\\theta}$ aur $q = \\frac{\\sin^2\\theta}{\\cos\\theta} \\Rightarrow pq = \\sin\\theta\\cos\\theta$. Ab $p^2q^2(p^2 + q^2 + 3) = \\sin^2\\theta\\cos^2\\theta\\left(\\frac{\\cos^4\\theta}{\\sin^2\\theta} + \\frac{\\sin^4\\theta}{\\cos^2\\theta} + 3\\right) = \\cos^6\\theta + \\sin^6\\theta + 3\\sin^2\\theta\\cos^2\\theta = (\\sin^2\\theta + \\cos^2\\theta)^3 = 1$.",
     "trick": "$\\theta = 45^\\circ$ par $p^2 = q^2 = \\frac{1}{2} \\Rightarrow \\frac{1}{4}\\left(\\frac{1}{2} + \\frac{1}{2} + 3\\right) = \\frac{4}{4} = 1$."
@@ -568,7 +754,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ and $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$. What is $\\tan^2\\alpha$ equal to?",
     "q_hi": "मान लीजिए $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ व $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$ है। $\\tan^2\\alpha$ किसके बराबर है?",
-    "options": ["$8$", "$6$", "$4$", "$3$"],
+    "options": [
+      "$8$",
+      "$6$",
+      "$4$",
+      "$3$"
+    ],
     "answer": 0,
     "solution": "Square karne par $\\sin^2\\alpha = \\frac{32}{9}\\sin^2\\beta$ aur $\\cos^2\\alpha = \\frac{4}{27}\\cos^2\\beta$. Dono ko jod kar $\\sin^2\\alpha + \\cos^2\\alpha = 1$ lagayein: $\\frac{32}{9}\\sin^2\\beta + \\frac{4}{27}(1 - \\sin^2\\beta) = 1 \\Rightarrow 92\\sin^2\\beta = 23 \\Rightarrow \\sin^2\\beta = \\frac{1}{4}$ aur $\\cos^2\\beta = \\frac{3}{4}$. Isse $\\sin^2\\alpha = \\frac{8}{9}$ aur $\\cos^2\\alpha = \\frac{1}{9} \\Rightarrow \\tan^2\\alpha = 8$.",
     "trick": "Direct ratio: $\\frac{\\tan^2\\alpha}{\\tan^2\\beta} = \\frac{32/9}{4/27} = 24$. Options (Q45 & Q46) mein sirf $\\tan^2\\alpha = 8$ aur $\\tan^2\\beta = \\frac{1}{3}$ ka ratio $24$ banta hai!"
@@ -580,7 +771,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ and $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$. What is $\\tan^2\\beta$ equal to?",
     "q_hi": "मान लीजिए $\\frac{\\sin\\alpha}{\\sin\\beta} = \\frac{4\\sqrt{2}}{3}$ व $\\frac{\\cos\\alpha}{\\cos\\beta} = \\frac{2\\sqrt{3}}{9}$ है। $\\tan^2\\beta$ किसके बराबर है?",
-    "options": ["$1/\\sqrt{2}$", "$3/\\sqrt{2}$", "$1/3$", "$2/3$"],
+    "options": [
+      "$1/\\sqrt{2}$",
+      "$3/\\sqrt{2}$",
+      "$1/3$",
+      "$2/3$"
+    ],
     "answer": 2,
     "solution": "Pichle calculation se $\\sin^2\\beta = \\frac{1}{4}$ aur $\\cos^2\\beta = \\frac{3}{4}$, isliye $\\tan^2\\beta = \\frac{1/4}{3/4} = \\frac{1}{3}$.",
     "trick": "$\\sin^2\\beta = \\frac{1 - k_2^2}{k_1^2 - k_2^2} = \\frac{23/27}{92/27} = \\frac{1}{4} \\Rightarrow \\tan^2\\beta = \\frac{1}{3}$."
@@ -601,9 +797,211 @@
     "answer": 1,
     "solution": "Diya hai $\\sec\\theta + \\tan\\theta = \\sqrt{p^2 + 1} + p$. Reciprocal lene par $\\sec\\theta - \\tan\\theta = \\frac{1}{\\sqrt{p^2 + 1} + p} = \\sqrt{p^2 + 1} - p$. Dono equations ko jodne par $2\\sec\\theta = 2\\sqrt{p^2 + 1} \\Rightarrow \\sec\\theta = \\sqrt{p^2 + 1}$.",
     "trick": "$\\sec^2\\theta - \\tan^2\\theta = 1$ aur $(\\sqrt{p^2 + 1})^2 - p^2 = 1$ ko direct compare karte hi $\\sec\\theta = \\sqrt{p^2 + 1}$ aur $\\tan\\theta = p$ mil jata hai!"
-  }
-]
-[
+  },
+  {
+    "id": "cds-2025-2-q48",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$. What is $\\tan\\theta$ equal to?",
+    "q_hi": "मान लीजिए $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$ है। $\\tan\\theta$ किसके बराबर है?",
+    "options": [
+      "$p$",
+      "$\\sqrt{p^2 + 1}$",
+      "$\\frac{1}{\\sqrt{p^2 + 1}}$",
+      "$\\frac{p}{\\sqrt{p^2 + 1}}$"
+    ],
+    "answer": 0,
+    "solution": "Diya hai $\\sec\\theta + \\tan\\theta = \\sqrt{p^2 + 1} + p$. Reciprocal lene par $\\sec\\theta - \\tan\\theta = \\frac{1}{\\sqrt{p^2 + 1} + p} = \\sqrt{p^2 + 1} - p$. Pehli equation mein se doosri ghatane par $2\\tan\\theta = 2p \\Rightarrow \\tan\\theta = p$.",
+    "trick": "$\\sec^2\\theta - \\tan^2\\theta = 1$ aur $(\\sqrt{p^2 + 1})^2 - p^2 = 1$ ko seedha compare karein $\\Rightarrow \\tan\\theta = p$."
+  },
+  {
+    "id": "cds-2025-2-q49",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\sin\\theta + \\cos\\theta = p$ and $\\sec\\theta + \\csc\\theta = q$, where $p \\neq 1$. What is the relation between $p$ and $q$?",
+    "q_hi": "मान लीजिए $\\sin\\theta + \\cos\\theta = p$ तथा $\\sec\\theta + \\csc\\theta = q$, जहाँ $p \\neq 1$ है। $p$ व $q$ में क्या संबंध है?",
+    "options": [
+      "$p = q(p^2 - 1)$",
+      "$2p = q(p^2 - 1)$",
+      "$q = p^2 - 1$",
+      "$2q = p(p^2 - 1)$"
+    ],
+    "answer": 1,
+    "solution": "$p^2 = (\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta \\Rightarrow \\sin\\theta\\cos\\theta = \\frac{p^2 - 1}{2}$. Ab $q = \\frac{1}{\\cos\\theta} + \\frac{1}{\\sin\\theta} = \\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta\\cos\\theta} = \\frac{p}{(p^2 - 1)/2} = \\frac{2p}{p^2 - 1} \\Rightarrow 2p = q(p^2 - 1)$.",
+    "trick": "$\\theta = 45^\\circ$ put karein: $p = \\sqrt{2}$ aur $q = 2\\sqrt{2}$. Option (b): $2\\sqrt{2} = 2\\sqrt{2}(2 - 1)$ turant match hota hai."
+  },
+  {
+    "id": "cds-2025-2-q50",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\sin\\theta + \\cos\\theta = p$ and $\\sec\\theta + \\csc\\theta = q$, where $p \\neq 1$. What is $\\tan\\theta + \\cot\\theta$ equal to?",
+    "q_hi": "मान लीजिए $\\sin\\theta + \\cos\\theta = p$ तथा $\\sec\\theta + \\csc\\theta = q$, जहाँ $p \\neq 1$ है। $\\tan\\theta + \\cot\\theta$ किसके बराबर है?",
+    "options": [
+      "$\\frac{p}{q}$",
+      "$\\frac{q}{p}$",
+      "$\\frac{2p}{q}$",
+      "$\\frac{2q}{p}$"
+    ],
+    "answer": 1,
+    "solution": "Hum jaante hain $q = \\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta\\cos\\theta} = \\frac{p}{\\sin\\theta\\cos\\theta} \\Rightarrow \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{q}{p}$. Aur $\\tan\\theta + \\cot\\theta = \\frac{\\sin\\theta}{\\cos\\theta} + \\frac{\\cos\\theta}{\\sin\\theta} = \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{q}{p}$.",
+    "trick": "$\\theta = 45^\\circ$ par $p = \\sqrt{2}, q = 2\\sqrt{2}$ aur $\\tan 45^\\circ + \\cot 45^\\circ = 2 = \\frac{q}{p}$."
+  },
+  {
+    "id": "cds-2025-2-q51",
+    "chapter": "Time, Speed & Distance",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two trains $X$ and $Y$ are travelling in the same direction at $100\\text{ km/hr}$ and $60\\text{ km/hr}$ respectively. Train $X$ crosses a man in train $Y$ in $9\\text{ seconds}$. What is the length of train $X$?",
+    "q_hi": "दो रेलगाड़ियाँ $X$ तथा $Y$ क्रमशः $100\\text{ km/hr}$ व $60\\text{ km/hr}$ की गति से एक ही दिशा में गतिमान हैं। रेलगाड़ी $Y$ में बैठे हुए एक व्यक्ति को रेलगाड़ी $X$, $9\\text{ सेकंड}$ में पार करती है। रेलगाड़ी $X$ की लंबाई क्या है?",
+    "options": [
+      "$80\\text{ m}$",
+      "$100\\text{ m}$",
+      "$120\\text{ m}$",
+      "$150\\text{ m}$"
+    ],
+    "answer": 1,
+    "solution": "Same direction mein relative speed $= 100 - 60 = 40\\text{ km/hr} = 40 \\times \\frac{5}{18} = \\frac{100}{9}\\text{ m/s}$. Vyakti ko paar karne mein tay doori train $X$ ki lambai hogi: $L = \\frac{100}{9} \\times 9 = 100\\text{ m}$.",
+    "trick": "Direct mental math: $40 \\times \\frac{5}{18} \\times 9 = 40 \\times \\frac{5}{2} = 100\\text{ m}$."
+  },
+  {
+    "id": "cds-2025-2-q52",
+    "chapter": "Time, Speed & Distance",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two persons $X$ and $Y$ leave place $P$ for place $Q$ at $7:00\\text{ a.m.}$ and $7:10\\text{ a.m.}$ respectively along the same path. $X$ walks at a speed of $4.8\\text{ km/hr}$ and $Y$ walks at a speed of $6\\text{ km/hr}$. How many kilometres from place $P$ will $X$ meet $Y$?",
+    "q_hi": "दो व्यक्ति $X$ तथा $Y$ एक ही मार्ग पर किसी स्थान $P$ से स्थान $Q$ के लिए क्रमशः पूर्वाह्न $7:00$ बजे तथा पूर्वाह्न $7:10$ बजे निकलते हैं। $X$, $4.8\\text{ km/hr}$ तथा $Y$, $6\\text{ km/hr}$ की गति से चलता है। स्थान $P$ से कितने किलोमीटर की दूरी पर $X$, $Y$ से मिलेगा?",
+    "options": [
+      "$3\\text{ km}$",
+      "$3.5\\text{ km}$",
+      "$4\\text{ km}$",
+      "$4.5\\text{ km}$"
+    ],
+    "answer": 2,
+    "solution": "$10\\text{ min}$ ($\\frac{1}{6}\\text{ hr}$) mein $X$ ki aage ki doori $= 4.8 \\times \\frac{1}{6} = 0.8\\text{ km}$. Relative speed $= 6 - 4.8 = 1.2\\text{ km/hr}$. Milane ka samay $= \\frac{0.8}{1.2} = \\frac{2}{3}\\text{ hr}$. $P$ se doori $= 6 \\times \\frac{2}{3} = 4\\text{ km}$.",
+    "trick": "Direct formula: $D = \\frac{S_1 \\cdot S_2}{S_2 - S_1} \\times \\Delta t = \\frac{4.8 \\times 6}{1.2} \\times \\frac{1}{6} = 4\\text{ km}$."
+  },
+  {
+    "id": "cds-2025-2-q53",
+    "chapter": "Percentage",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "There are two employees $X$ and $Y$. $X$'s salary is first increased by $12\\%$ and then decreased by $10\\%$, and $Y$'s salary is first increased by $10\\%$ and then decreased by $12\\%$. If their salaries at present are equal, then what was the ratio of initial salary of $X$ to initial salary of $Y$?",
+    "q_hi": "$X$ तथा $Y$ दो कर्मचारी हैं। $X$ का वेतन पहले $12\\%$ बढ़ाया जाता है, तत्पश्चात् $10\\%$ घटाया जाता है तथा $Y$ का वेतन पहले $10\\%$ बढ़ाया जाता है, तत्पश्चात् $12\\%$ घटाया जाता है। यदि दोनों के वर्तमान वेतन समान हैं, तो $X$ व $Y$ के प्रारंभिक वेतनों का अनुपात क्या था?",
+    "options": [
+      "$50 : 53$",
+      "$51 : 53$",
+      "$121 : 126$",
+      "$121 : 125$"
+    ],
+    "answer": 2,
+    "solution": "$X$ ka vartaman vetan $= X \\times 1.12 \\times 0.90 = 1.008X$. $Y$ ka vartaman vetan $= Y \\times 1.10 \\times 0.88 = 0.968Y$. Barabar karne par $1.008X = 0.968Y \\Rightarrow \\frac{X}{Y} = \\frac{968}{1008} = \\frac{121}{126}$ ($8$ se kaatne par).",
+    "trick": "$1.10 \\times 0.88$ mein $11 \\times 11 = 121$ factor hai aur $1.12 \\times 0.90$ mein $9$ ka factor ($126$) hai $\\Rightarrow 121 : 126$."
+  },
+  {
+    "id": "cds-2025-2-q54",
+    "chapter": "Mixture & Alligation",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "In a village consisting of $p$ persons, $x\\%$ can read and write. Of the males, only $y\\%$ can read and write. Of the females, only $z\\%$ can read and write. If $x, y > z$, then what is the number of males in the village?",
+    "q_hi": "किसी गाँव में $p$ व्यक्ति हैं, जिनमें से $x\\%$ पढ़ व लिख सकते हैं। पुरुषों में केवल $y\\%$ पढ़ व लिख सकते हैं। महिलाओं में केवल $z\\%$ पढ़ व लिख सकती हैं। यदि $x, y > z$ है, तो गाँव में पुरुषों की संख्या क्या है?",
+    "options": [
+      "$\\frac{p(x - z)}{y - z}$",
+      "$\\frac{p(y - z)}{x - z}$",
+      "$\\frac{px}{y}$",
+      "$\\frac{py}{x}$"
+    ],
+    "answer": 0,
+    "solution": "Maan lo purushon ki sankhya $M$ aur mahilaon ki $(p - M)$ hai. Kul sakshar log: $M \\cdot y\\% + (p - M) \\cdot z\\% = p \\cdot x\\% \\Rightarrow My + pz - Mz = px \\Rightarrow M(y - z) = p(x - z) \\Rightarrow M = \\frac{p(x - z)}{y - z}$.",
+    "trick": "Alligation rule: Males : Females $= (x - z) : (y - x)$. Total parts $= (x - z) + (y - x) = y - z \\Rightarrow \\text{Males} = \\frac{p(x - z)}{y - z}$."
+  },
+  {
+    "id": "cds-2025-2-q55",
+    "chapter": "Mixture & Alligation",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "$X$ and $Y$ are two alloys of copper ($\\text{Cu}$) and zinc ($\\text{Zn}$). Alloy $X$ is prepared by mixing $\\text{Cu}$ and $\\text{Zn}$ in the ratio $5 : 4$, and alloy $Y$ is prepared by mixing $\\text{Cu}$ and $\\text{Zn}$ in the ratio $5 : 13$ respectively. If equal quantities of alloys $X$ and $Y$ are melted to form a third alloy $Z$, then what is the ratio of $\\text{Cu}$ to $\\text{Zn}$ in $Z$?",
+    "q_hi": "$X$ व $Y$ ताँबे ($\\text{Cu}$) व जस्ते ($\\text{Zn}$) की दो मिश्रधातुएँ हैं। मिश्रधातु $X$ को $\\text{Cu}$ व $\\text{Zn}$ को क्रमशः $5 : 4$ के अनुपात में मिलाकर तैयार किया जाता है तथा मिश्रधातु $Y$ को $\\text{Cu}$ व $\\text{Zn}$ को क्रमशः $5 : 13$ के अनुपात में मिलाकर तैयार किया जाता है। यदि मिश्रधातुओं $X$ व $Y$ को समान मात्रा में पिघलाकर एक तीसरी मिश्रधातु $Z$ तैयार की जाती है, तो $Z$ में $\\text{Cu}$ का $\\text{Zn}$ से अनुपात क्या है?",
+    "options": [
+      "$5 : 8$",
+      "$5 : 7$",
+      "$6 : 7$",
+      "$7 : 8$"
+    ],
+    "answer": 1,
+    "solution": "Alloy $X$ ka kul bhaag $= 5 + 4 = 9$ aur Alloy $Y$ ka kul bhaag $= 5 + 13 = 18$. Saman matra ($18$ units) banane ke liye $X$ ko $2$ se guna karein: $X = 10 : 8$ aur $Y = 5 : 13$. Milane par $Z$ mein $\\text{Cu} : \\text{Zn} = (10 + 5) : (8 + 13) = 15 : 21 = 5 : 7$.",
+    "trick": "Total equal karo ($9 \\to 18$): $(10, 8) + (5, 13) = 15 : 21 = 5 : 7$."
+  },
+  {
+    "id": "cds-2025-2-q56",
+    "chapter": "Ratio & Proportion",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two students $X$ and $Y$ appeared in a test. The score of $X$ is $20$ more than that of $Y$. If the score of $X$ is $75\\%$ of the sum of the scores of $X$ and $Y$, then what is the ratio of score of $X$ to score of $Y$?",
+    "q_hi": "दो विद्यार्थी $X$ व $Y$ किसी परीक्षा में बैठते हैं। $X$ के अंक $Y$ के अंकों से $20$ अधिक हैं। यदि $X$ के अंक, $X$ व $Y$ के अंकों के योग के $75\\%$ हैं, तो $X$ व $Y$ के अंकों का अनुपात क्या है?",
+    "options": [
+      "$5 : 1$",
+      "$4 : 1$",
+      "$3 : 1$",
+      "$3 : 2$"
+    ],
+    "answer": 2,
+    "solution": "Diya hai $X = 75\\% \\text{ of } (X + Y) = \\frac{3}{4}(X + Y) \\Rightarrow 4X = 3X + 3Y \\Rightarrow X = 3Y$. Isliye $X : Y = 3 : 1$.",
+    "trick": "'$20$ more' data extra hai! Agar $X$ total ka $75\\%$ hai, toh $Y$ bacha hua $25\\%$ hoga $\\Rightarrow 75 : 25 = 3 : 1$."
+  },
+  {
+    "id": "cds-2025-2-q57",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If one root of the equation $2x^2 - 5px + 2p^2 = 0$ exceeds the other by $4$, then what is the value of $p$?",
+    "q_hi": "यदि समीकरण $2x^2 - 5px + 2p^2 = 0$ का एक मूल, दूसरे मूल से $4$ अधिक है, तो $p$ का मान क्या है?",
+    "options": [
+      "$\\frac{8}{3}$",
+      "$\\frac{4}{3}$",
+      "$\\frac{2}{3}$",
+      "$\\frac{1}{3}$"
+    ],
+    "answer": 0,
+    "solution": "Factorize karne par $2x^2 - 4px - px + 2p^2 = 0 \\Rightarrow (2x - p)(x - 2p) = 0$. Iske roots $2p$ aur $\\frac{p}{2}$ hain. Inka antar $= 2p - \\frac{p}{2} = \\frac{3p}{2} = 4 \\Rightarrow p = \\frac{8}{3}$.",
+    "trick": "Direct roots difference formula: $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{a} = \\frac{\\sqrt{25p^2 - 16p^2}}{2} = \\frac{3p}{2} = 4 \\Rightarrow p = \\frac{8}{3}$."
+  },
+  {
+    "id": "cds-2025-2-q58",
+    "chapter": "SI & CI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "An amount of ₹$10,000$ is borrowed at $10\\%$ per annum on compound interest for $3$ years, compounded annually, and paid back in $3$ equal annual installments during these years. What is the amount of each installment (approximately)?",
+    "q_hi": "₹$10,000$ की राशि $10\\%$ चक्रवृद्धि ब्याज की वार्षिक दर से $3$ वर्ष के लिए ली जाती है और इन वर्षों में $3$ समान वार्षिक किश्तों में इसका वापस भुगतान किया जाता है। प्रत्येक किश्त की धनराशि (लगभग) कितनी है?",
+    "options": [
+      "₹$4,437$",
+      "₹$4,237$",
+      "₹$4,021$",
+      "₹$3,811$"
+    ],
+    "answer": 2,
+    "solution": "$10\\% = \\frac{1}{10}$ ke liye $3$ equal installments ($I$) ka present value formula: $P = I\\left(\\frac{10}{11} + \\frac{100}{121} + \\frac{1000}{1331}\\right) = I \\times \\frac{3310}{1331}$. Isliye $I = \\frac{10000 \\times 1331}{3310} = \\frac{1331000}{331} \\approx ₹4,021$.",
+    "trick": "$10\\%$ par $3$-saal ki CI installment ka standard ratio yaad rakhein: $\\text{Principal} : \\text{Installment} = 3310 : 1331$. Seedhe $\\frac{1331000}{331} \\approx 4021$."
+  },
+  {
+    "id": "cds-2025-2-q59",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "What is the solution of the inequalities $5x + 3 < 8x - 9$ and $2x + 20 > 5x + 2$?",
+    "q_hi": "निम्नलिखित असमताओं का हल क्या है? $5x + 3 < 8x - 9$ व $2x + 20 > 5x + 2$",
+    "options": [
+      "$4 < x < 6$",
+      "$3 < x < 5$",
+      "$x < 3$ or $x > 5$",
+      "$x < 4$ or $x > 6$"
+    ],
+    "answer": 0,
+    "solution": "Pehli inequality: $5x + 3 < 8x - 9 \\Rightarrow 12 < 3x \\Rightarrow x > 4$. Doosri inequality: $2x + 20 > 5x + 2 \\Rightarrow 18 > 3x \\Rightarrow x < 6$. Dono ko milane par $4 < x < 6$.",
+    "trick": "Direct mental solve: $3x > 12 \\Rightarrow x > 4$, aur $3x < 18 \\Rightarrow x < 6 \\Rightarrow 4 < x < 6$."
+  },
   {
     "id": "cds-2025-2-q60",
     "chapter": "Profit, Loss & Discount",
@@ -611,7 +1009,12 @@
     "exam": "CDS 2 2025",
     "q_en": "A shopkeeper sells an article at a profit of $8\\%$ on the cost price after giving three successive discounts of $10\\%$, $20\\%$ and $25\\%$. If he had sold the article after the first discount only, what would have been his profit percentage?",
     "q_hi": "एक दुकानदार किसी वस्तु पर $10\\%$, $20\\%$ व $25\\%$ की तीन क्रमागत छूट देने के बाद उस वस्तु को क्रय मूल्य पर $8\\%$ लाभ से बेचता है। यदि उसने पहली छूट के बाद वस्तु बेची होती, तो उसे कितना लाभ होता?",
-    "options": ["$20\\%$", "$40\\%$", "$50\\%$", "None of the above"],
+    "options": [
+      "$20\\%$",
+      "$40\\%$",
+      "$50\\%$",
+      "None of the above"
+    ],
     "answer": 3,
     "solution": "Maan lo $CP = 100$ aur Marked Price $= M$. Teeno discounts ke baad $SP = M \\times 0.9 \\times 0.8 \\times 0.75 = 0.54M$. Diya hai $8\\%$ laabh $\\Rightarrow 0.54M = 108 \\Rightarrow M = 200$. Agar sirf pehli discount ($10\\%$) ke baad becha jaye, toh naya $SP = 200 \\times 0.9 = 180$. Profit $\\% = \\frac{180 - 100}{100} \\times 100 = 80\\%$, jo options mein nahi hai (None of the above).",
     "trick": "Baad ke do discounts ($20\\%, 25\\%$) ka factor $0.8 \\times 0.75 = 0.6$ hai. Pehli discount ke baad $SP = \\frac{108}{0.6} = 180 \\Rightarrow 80\\%$ profit $\\Rightarrow$ Option (d)."
@@ -623,7 +1026,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $AD$ be the altitude of a triangle $ABC$. If $(AB + AC) = p$, $(AB - AC) = q$ and $(BD - CD) = r$, then what is $BC$ equal to?",
     "q_hi": "मान लीजिए $AD$ किसी त्रिभुज $ABC$ का शीर्षलंब है। यदि $(AB + AC) = p$, $(AB - AC) = q$ तथा $(BD - CD) = r$ है, तो $BC$ किसके बराबर है?",
-    "options": ["$\\frac{qr}{p}$", "$\\frac{pr}{q}$", "$\\frac{pq}{r}$", "$p + q - r$"],
+    "options": [
+      "$\\frac{qr}{p}$",
+      "$\\frac{pr}{q}$",
+      "$\\frac{pq}{r}$",
+      "$p + q - r$"
+    ],
     "answer": 2,
     "solution": "Right triangles $\\triangle ABD$ aur $\\triangle ACD$ mein Pythagoras lagayein: $AB^2 - BD^2 = AD^2 = AC^2 - CD^2 \\Rightarrow AB^2 - AC^2 = BD^2 - CD^2$. Factorize karne par $(AB + AC)(AB - AC) = (BD + CD)(BD - CD) \\Rightarrow p \\cdot q = BC \\cdot r \\Rightarrow BC = \\frac{pq}{r}$.",
     "trick": "Direct altitude property: $AB^2 - AC^2 = BD^2 - CD^2 \\Rightarrow pq = BC \\cdot r \\Rightarrow BC = \\frac{pq}{r}$."
@@ -635,7 +1043,12 @@
     "exam": "CDS 2 2025",
     "q_en": "The sum of the height and radius of a right circular cylinder is $21\\text{ cm}$. The radius is less than the height. If the curved surface area of the cylinder is $616\\text{ cm}^2$, then what is the volume of the cylinder? (Take $\\pi = \\frac{22}{7}$)",
     "q_hi": "किसी लंब वृत्ताकार बेलन की ऊँचाई तथा उसकी त्रिज्या का योग $21\\text{ cm}$ है। त्रिज्या, ऊँचाई से कम है। यदि बेलन के वक्रपृष्ठ का क्षेत्रफल $616\\text{ cm}^2$ है, तो बेलन का आयतन क्या है? ($\\pi = \\frac{22}{7}$ लीजिए)",
-    "options": ["$1078\\text{ cm}^3$", "$1617\\text{ cm}^3$", "$1927\\text{ cm}^3$", "$2156\\text{ cm}^3$"],
+    "options": [
+      "$1078\\text{ cm}^3$",
+      "$1617\\text{ cm}^3$",
+      "$1927\\text{ cm}^3$",
+      "$2156\\text{ cm}^3$"
+    ],
     "answer": 3,
     "solution": "Diya hai $r + h = 21$ ($r < h$) aur $CSA = 2\\pi rh = 616 \\Rightarrow 2 \\times \\frac{22}{7} \\times rh = 616 \\Rightarrow rh = 98$. Aise do numbers jinka sum $21$ aur product $98$ ho, woh $7$ aur $14$ hain. Kyunki $r < h$, isliye $r = 7\\text{ cm}$ aur $h = 14\\text{ cm}$. Volume $= \\pi r^2 h = \\frac{22}{7} \\times 7 \\times 7 \\times 14 = 2156\\text{ cm}^3$.",
     "trick": "Cylinder formula: $\\text{Volume} = \\frac{CSA \\times r}{2}$. $r = 7$ milte hi $\\frac{616 \\times 7}{2} = 308 \\times 7 = 2156\\text{ cm}^3$."
@@ -647,7 +1060,12 @@
     "exam": "CDS 2 2025",
     "q_en": "$ABC$ is a triangle right-angled at $B$. $P$ is the midpoint of $AB$ and $Q$ is the midpoint of $BC$. Consider the following:\nI. $AQ = \\sqrt{73}$ units\nII. $CP = \\sqrt{52}$ units\nWhich of the above is/are necessary to determine the area of the triangle?",
     "q_hi": "$ABC$ एक त्रिभुज है, जिसका समकोण $B$ है। $AB$ का मध्यबिन्दु $P$ है तथा $BC$ का मध्यबिन्दु $Q$ है। निम्नलिखित पर विचार कीजिए :\nI. $AQ = \\sqrt{73}$ इकाई\nII. $CP = \\sqrt{52}$ इकाई\nत्रिभुज के क्षेत्रफल के निर्धारण के लिए उपर्युक्त में से कौन-सा/से आवश्यक है/हैं?",
-    "options": ["I only", "II only", "Both I and II", "More information is required"],
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "More information is required"
+    ],
     "answer": 2,
     "solution": "Maan lo $AB = 2a$ aur $BC = 2b$, toh Area $= 2ab$. Statement I se $4a^2 + b^2 = 73$ aur Statement II se $a^2 + 4b^2 = 52$. Kisi ek se unique $(a, b)$ nahi milta, par dono ko solve karne par $a^2 = 16$ ($a = 4$) aur $b^2 = 9$ ($b = 3$) milta hai, jisse Area $= 24$ sq units nikal aata hai. Dono statements zaroori hain.",
     "trick": "Do unknown sides ($a, b$) hain, isliye $4a^2 + b^2$ aur $a^2 + 4b^2$ dono equations milakar hi unique Area nikalta hai $\\Rightarrow$ Both I and II."
@@ -676,7 +1094,12 @@
     "exam": "CDS 2 2025",
     "q_en": "In a circle of radius $14\\text{ cm}$, $APB$ is a minor arc and $P$ is the midpoint of that arc. Let $C$ be the midpoint of chord $AB$ and $PC = 7\\text{ cm}$. What is the length of chord $AP$?",
     "q_hi": "$14\\text{ cm}$ त्रिज्या वाले किसी वृत्त में $APB$ छोटा चाप है तथा $P$ उस चाप का मध्यबिन्दु है। मान लीजिए $C$, जीवा $AB$ का मध्यबिन्दु है तथा $PC = 7\\text{ cm}$ है। जीवा $AP$ की लंबाई क्या है?",
-    "options": ["$3.5\\text{ cm}$", "$7\\text{ cm}$", "$10.5\\text{ cm}$", "$14\\text{ cm}$"],
+    "options": [
+      "$3.5\\text{ cm}$",
+      "$7\\text{ cm}$",
+      "$10.5\\text{ cm}$",
+      "$14\\text{ cm}$"
+    ],
     "answer": 3,
     "solution": "Kendra $O$ se $OP = 14\\text{ cm}$ aur $OP \\perp AB$ ($C$ par). Diya hai $PC = 7\\text{ cm}$, isliye $OC = 14 - 7 = 7\\text{ cm}$. Right $\\triangle OCA$ mein $AC^2 = 14^2 - 7^2 = 147$. Right $\\triangle PCA$ mein $AP = \\sqrt{AC^2 + PC^2} = \\sqrt{147 + 49} = \\sqrt{196} = 14\\text{ cm}$.",
     "trick": "Direct circle property: $AP^2 = \\text{Diameter} \\times PC = 28 \\times 7 = 196 \\Rightarrow AP = 14\\text{ cm}$."
@@ -688,7 +1111,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Two poles of heights $10\\text{ m}$ and $15\\text{ m}$ are $25\\text{ m}$ apart. What is the height of the point of intersection of the lines joining the tip of each pole to the foot of the other pole?",
     "q_hi": "$10\\text{ m}$ और $15\\text{ m}$ ऊँचाई के दो खंभे एक-दूसरे से $25\\text{ m}$ की दूरी पर हैं। प्रत्येक खंभे के शीर्ष को दूसरे खंभे के पाद से मिलाने वाली रेखाओं के प्रतिच्छेदन बिंदु की ऊँचाई क्या है?",
-    "options": ["$4.8\\text{ m}$", "$5\\text{ m}$", "$6\\text{ m}$", "$6.4\\text{ m}$"],
+    "options": [
+      "$4.8\\text{ m}$",
+      "$5\\text{ m}$",
+      "$6\\text{ m}$",
+      "$6.4\\text{ m}$"
+    ],
     "answer": 2,
     "solution": "Similar triangles property se intersection point ki unchai $h = \\frac{h_1 h_2}{h_1 + h_2}$ hoti hai (yeh khambhon ke beech ki doori par nirbhar nahi karti). Isliye $h = \\frac{10 \\times 15}{10 + 15} = \\frac{150}{25} = 6\\text{ m}$.",
     "trick": "Direct formula: $h = \\frac{ab}{a + b} = \\frac{10 \\times 15}{25} = 6\\text{ m}$ ($25\\text{ m}$ sirf distract karne ke liye diya hai)."
@@ -734,7 +1162,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Let $X$, $Y$ and $Z$ be the midpoints of the sides $BC$, $CA$ and $AB$ of a triangle $ABC$ respectively. Consider the following statements:\nI. The quadrilateral $AZXY$ is a parallelogram.\nII. The area of the quadrilateral $AZXY$ is half of the area of the triangle $ABC$.\nWhich of the statements given above is/are correct?",
     "q_hi": "मान लीजिए $X$, $Y$ और $Z$ क्रमशः त्रिभुज $ABC$ की भुजाओं $BC$, $CA$ और $AB$ के मध्यबिंदु हैं। निम्नलिखित कथनों पर विचार कीजिए :\nI. चतुर्भुज $AZXY$ एक समांतर चतुर्भुज है।\nII. चतुर्भुज $AZXY$ का क्षेत्रफल त्रिभुज $ABC$ के क्षेत्रफल का आधा है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
-    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "options": [
+      "I only",
+      "II only",
+      "Both I and II",
+      "Neither I nor II"
+    ],
     "answer": 2,
     "solution": "Midpoint Theorem se $ZX \\parallel AY$ ($ZX = AY$) aur $XY \\parallel AZ$ ($XY = AZ$), isliye $AZXY$ ek parallelogram hai (Statement I Sahi). Midpoints jodne se $\\triangle ABC$ chaar barabar area wale triangles mein bant-ta hai, aur $AZXY$ mein unmein se $2$ triangles ($\\triangle AYZ + \\triangle XYZ$) aate hain, isliye $\\text{Area}(AZXY) = \\frac{1}{2}\\text{Area}(\\triangle ABC)$ (Statement II Sahi).",
     "trick": "Medial triangle rule: $4$ equal parts mein se $2$ parts milkar parallelogram $AZXY$ banate hain $\\Rightarrow$ Both I and II."
@@ -746,7 +1179,12 @@
     "exam": "CDS 2 2025",
     "q_en": "Consider the following angles:\nI. $4^\\circ$\nII. $5^\\circ$\nIII. $6^\\circ$\nIV. $8^\\circ$\nHow many of the above can be the exterior angle of a regular polygon?",
     "q_hi": "निम्नलिखित कोणों पर विचार कीजिए :\nI. $4^\\circ$\nII. $5^\\circ$\nIII. $6^\\circ$\nIV. $8^\\circ$\nउपर्युक्त में से कितने किसी सम बहुभुज के बाह्य कोण हो सकते हैं?",
-    "options": ["One", "Two", "Three", "All four"],
+    "options": [
+      "One",
+      "Two",
+      "Three",
+      "All four"
+    ],
     "answer": 3,
     "solution": "Regular polygon ka har exterior angle $\\frac{360^\\circ}{n}$ hota hai, matlab angle ko $360^\\circ$ ko poora divide karna chahiye. Check karein: $360/4 = 90$, $360/5 = 72$, $360/6 = 60$, aur $360/8 = 45$ — chaaron integer hain. Isliye sabhi chaar sambhav hain.",
     "trick": "Bas check karein ki $360$ kis-kis se poora kat-ta hai: $4, 5, 6, 8$ chaaron $360$ ke factors hain $\\Rightarrow$ All four."
@@ -820,323 +1258,6 @@
     "trick": "$\\angle A + \\angle C = \\angle B$ ka matlab seedhe $\\angle B = 90^\\circ$, isliye $\\angle A$ pakka acute hai $\\Rightarrow$ Option (d)."
   },
   {
-    "id": "cds-2025-2-q87",
-    "chapter": "Geometry",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: $AB$ and $CD$ are chords of a circle intersecting at $P$. If $AP \\times PB = 48$ square units, then what is $CP \\times PD$ equal to?\nStatement-I: $AP = 8$ units\nStatement-II: $CP = 10$ units",
-    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: $AB$ और $CD$ एक वृत्त की जीवा हैं, जो $P$ पर प्रतिच्छेदी हैं। यदि $AP \\times PB = 48$ वर्ग इकाई है, तो $CP \\times PD$ किसके बराबर है?\nकथन-I: $AP = 8$ इकाई\nकथन-II: $CP = 10$ इकाई",
-    "options": [
-      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
-      "The Question can be answered by using either Statement alone",
-      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
-      "The Question can be answered even without using any of the Statements"
-    ],
-    "answer": 3,
-    "solution": "Intersecting Chords Theorem ke anusaar $AP \\times PB = CP \\times PD$ hamesha barabar hota hai. Isliye $CP \\times PD = 48$ square units bina kisi statement ke seedha mil jata hai.",
-    "trick": "Direct theorem $AP \\cdot PB = CP \\cdot PD = 48 \\Rightarrow$ Option (d) without using any statement."
-  },
-  {
-    "id": "cds-2025-2-q88",
-    "chapter": "Geometry",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: In a quadrilateral $ABCD$, $AB = 6$ units, $BC = 18$ units, $CD = 6$ units, $DA = 9$ units. What is the length of diagonal $BD$?\nStatement-I: The length of $BD$ is an integer greater than $13$.\nStatement-II: The length of $BD$ is an even integer.",
-    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: एक चतुर्भुज $ABCD$ में $AB = 6$ इकाई, $BC = 18$ इकाई, $CD = 6$ इकाई, $DA = 9$ इकाई है। विकर्ण $BD$ की लंबाई क्या है?\nकथन-I: $BD$ की लंबाई $13$ से बड़ा एक पूर्णांक है।\nकथन-II: $BD$ की लंबाई एक सम पूर्णांक है।",
-    "options": [
-      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
-      "The Question can be answered by using either Statement alone",
-      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
-      "The Question can be answered even without using any of the Statements"
-    ],
-    "answer": 1,
-    "solution": "Triangle Inequality se: $\\triangle ABD$ mein $9 - 6 < BD < 9 + 6 \\Rightarrow 3 < BD < 15$, aur $\\triangle BCD$ mein $18 - 6 < BD < 18 + 6 \\Rightarrow 12 < BD < 24$. Dono ko milane par $12 < BD < 15$ (yani sambhav integers sirf $13$ aur $14$ hain). Statement I ($> 13$) akela $BD = 14$ fix karta hai, aur Statement II (even integer) bhi akela $BD = 14$ fix karta hai. Isliye dono mein se koi bhi ek statement akela kaafi hai.",
-    "trick": "Range $12 < BD < 15$ mein sirf $13, 14$ integers hain — dono statements akele-akele $14$ lock kar dete hain $\\Rightarrow$ Option (b)."
-  }
-]
-[
-  {
-    "id": "cds-2025-2-q91",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Which measure of central tendency is least affected by the presence of extreme observations in the data?",
-    "q_hi": "आँकड़ों में चरम प्रेक्षणों (extreme observations) की उपस्थिति से केंद्रीय प्रवृत्ति का कौन-सा माप सबसे कम प्रभावित होता है?",
-    "options": ["Arithmetic mean", "Harmonic mean", "Geometric mean", "Median"],
-    "answer": 3,
-    "solution": "Arithmetic Mean, Geometric Mean aur Harmonic Mean teeno data ki har ek value par depend karte hain, isliye extreme values (outliers) inhe turant badal deti hain. Median sirf beech ki position (middle value) par depend karta hai, isliye extreme observations se sabse kam prabhavit hota hai.",
-    "trick": "Yaad rakhein: Extreme values/outliers ka sabse kam asar hamesha Median (aur Mode) par padta hai."
-  },
-  {
-    "id": "cds-2025-2-q92",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "To find the average ratio like price/unit, work done/hour, kilometre/hour under certain conditions, the suitable measure of central tendency applicable is:",
-    "q_hi": "कुछ विशेष परिस्थितियों में औसत अनुपात जैसे मूल्य/इकाई, किया गया कार्य/घंटा, किलोमीटर/घंटा ज्ञात करने के लिए केंद्रीय प्रवृत्ति का कौन-सा उपयुक्त माप लागू होता है?",
-    "options": ["arithmetic mean", "geometric mean", "harmonic mean", "mode"],
-    "answer": 2,
-    "solution": "Jab rate ya ratio (jaise speed $\\text{km/hr}$, $\\text{work/hr}$, ya $\\text{price/unit}$) ka average nikalna ho aur numerator constant ho (jaise equal distance par average speed $= \\frac{2xy}{x+y}$), tab Harmonic Mean sabse upyukt maap hota hai.",
-    "trick": "Speed/rate averages ($\\text{km/hr}$, $\\text{work/hr}$) = Harmonic Mean; Growth/percentage rates = Geometric Mean."
-  },
-  {
-    "id": "cds-2025-2-q93",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "The frequency distribution of marks of $100$ candidates in a particular examination is as follows: More than $10$ ($100$), More than $20$ ($75$), More than $30$ ($60$), More than $40$ ($40$). What are the average marks of the candidates?",
-    "q_hi": "एक विशेष परीक्षा में $100$ अभ्यर्थियों के अंकों का बारंबारता बंटन इस प्रकार है: $10$ से अधिक ($100$), $20$ से अधिक ($75$), $30$ से अधिक ($60$), $40$ से अधिक ($40$)। अभ्यर्थियों के औसत अंक क्या हैं?",
-    "options": ["$20.5$", "$22.5$", "$30.5$", "$32.5$"],
-    "answer": 3,
-    "solution": "'More than' cumulative frequency ko class intervals mein badlein: $10\\text{--}20$ ($f = 100 - 75 = 25$, midpoint $x = 15$), $20\\text{--}30$ ($f = 75 - 60 = 15$, $x = 25$), $30\\text{--}40$ ($f = 60 - 40 = 20$, $x = 35$), $40\\text{--}50$ ($f = 40$, $x = 45$). Ab $\\sum fx = 25(15) + 15(25) + 20(35) + 40(45) = 375 + 375 + 700 + 1800 = 3250$. Average $= \\frac{3250}{100} = 32.5$.",
-    "trick": "Frequencies $(25, 15, 20, 40)$ ko $5$ se divide karke chhota ratio $(5, 3, 4, 8)$ (sum $= 20$) banayein: $\\frac{5(15)+3(25)+4(35)+8(45)}{20} = \\frac{650}{20} = 32.5$."
-  },
-  {
-    "id": "cds-2025-2-q94",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "The arithmetic mean of $200$ observations is $60$. If $5$ is multiplied to each observation, then what will be the new arithmetic mean?",
-    "q_hi": "$200$ प्रेक्षणों का समांतर माध्य $60$ है। यदि प्रत्येक प्रेक्षण को $5$ से गुणा किया जाए, तो नया समांतर माध्य क्या होगा?",
-    "options": ["$500$", "$300$", "$60$", "$40$"],
-    "answer": 1,
-    "solution": "Arithmetic Mean ki scale property ke anusaar agar har observation ko kisi constant $k$ se multiply kiya jaye, toh mean bhi $k$ se multiply ho jata hai. Isliye naya mean $= 60 \\times 5 = 300$.",
-    "trick": "Direct mental math: $60 \\times 5 = 300$ (observations ki sankhya $200$ ka koi use nahi)."
-  },
-  {
-    "id": "cds-2025-2-q95",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "A distribution consists of $3$ components with frequencies $45$, $40$ and $55$ having their means $2$, $2.5$ and $2$ respectively. What is the mean of the combined distribution?",
-    "q_hi": "एक बंटन में $3$ घटक हैं जिनकी बारंबारताएँ $45$, $40$ और $55$ हैं तथा उनके माध्य क्रमशः $2$, $2.5$ और $2$ हैं। संयुक्त बंटन का माध्य क्या है?",
-    "options": ["$2.14$", "$2.25$", "$2.37$", "$2.50$"],
-    "answer": 0,
-    "solution": "Combined Mean $= \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + n_3\\bar{x}_3}{n_1 + n_2 + n_3} = \\frac{45(2) + 40(2.5) + 55(2)}{45 + 40 + 55} = \\frac{90 + 100 + 110}{140} = \\frac{300}{140} = \\frac{15}{7} \\approx 2.14$.",
-    "trick": "Assumed mean $2$ lein: sirf $40$ observations par $+0.5$ extra hai $= +20$. Total $N = 140 \\Rightarrow 2 + \\frac{20}{140} = 2 + \\frac{1}{7} \\approx 2.14$."
-  },
-  {
-    "id": "cds-2025-2-q96",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Which one of the following is a positional average?",
-    "q_hi": "निम्नलिखित में से कौन-सा एक स्थिति संबंधी माध्य (positional average) है?",
-    "options": ["Arithmetic mean", "Median", "Mode", "Geometric mean"],
-    "answer": 1,
-    "solution": "Median (maadhyika) ko positional average kaha jata hai kyunki yeh ordered data mein middle position (50th percentile) ke aadhar par nikalta hai, jabki Arithmetic Mean aur Geometric Mean mathematical averages hain.",
-    "trick": "UPSC/NCERT standard classification: Mathematical average = AM, GM, HM; Positional average = Median."
-  },
-  {
-    "id": "cds-2025-2-q97",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "The following data represent the distance covered (in metres) by two groups of athletic children: $0\\text{--}5$ (Group 1: $u$, Group 2: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$). It is known that the median distance in the first group is $20.8\\text{ m}$ while the mean distance in the second group is $17.3\\text{ m}$. What is the value of $u$?",
-    "q_hi": "निम्नलिखित आँकड़े खिलाड़ी बच्चों के दो समूहों द्वारा तय की गई दूरी (मीटर में) को निरूपित करते हैं: $0\\text{--}5$ (पहला समूह: $u$, दूसरा समूह: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$)। पहले समूह में माध्यिका दूरी $20.8\\text{ m}$ है जबकि दूसरे समूह में माध्य दूरी $17.3\\text{ m}$ है। $u$ का मान क्या है?",
-    "options": ["$1$", "$2$", "$3$", "$4$"],
-    "answer": 2,
-    "solution": "First Group mein median $20.8$ class $20\\text{--}25$ ($L = 20, h = 5, f = 75$) mein hai. Kul $N_1 = 160 + u + v$ aur $cf = 63 + u + v$. Formula se: $20.8 = 20 + \\frac{\\frac{160+u+v}{2} - (63+u+v)}{75} \\times 5 \\Rightarrow 0.8 = \\frac{17 - (u+v)/2}{15} \\Rightarrow 12 = 17 - \\frac{u+v}{2} \\Rightarrow u + v = 10$. Second Group mein $N_2 = 148 + 3u + 2v$ aur $\\sum fx = 2820 + 7.5u + 15v$. Mean $= 17.3$ rakhne par: $2820 + 7.5u + 15v = 17.3(148 + 3u + 2v) \\Rightarrow 44.4u + 19.6v = 259.6$. Isme $v = 10 - u$ rakhne par $24.8u = 63.6 \\Rightarrow u \\approx 2.56$, jiska nearest integer $3$ hai.",
-    "trick": "Median se turant $u + v = 10$ lock karein, fir mean equation mein $v = 10 - u$ daalte hi $u \\approx 2.56 \\to 3$ mil jata hai."
-  },
-  {
-    "id": "cds-2025-2-q98",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "The following data represent the distance covered (in metres) by two groups of athletic children: $0\\text{--}5$ (Group 1: $u$, Group 2: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$). It is known that the median distance in the first group is $20.8\\text{ m}$ while the mean distance in the second group is $17.3\\text{ m}$. What is the value of $v$?",
-    "q_hi": "निम्नलिखित आँकड़े खिलाड़ी बच्चों के दो समूहों द्वारा तय की गई दूरी (मीटर में) को निरूपित करते हैं: $0\\text{--}5$ (पहला समूह: $u$, दूसरा समूह: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$)। पहले समूह में माध्यिका दूरी $20.8\\text{ m}$ है जबकि दूसरे समूह में माध्य दूरी $17.3\\text{ m}$ है। $v$ का मान क्या है?",
-    "options": ["$5$", "$6$", "$7$", "$8$"],
-    "answer": 2,
-    "solution": "Pichle calculation se $u + v = 10$ aur $u = 3$ mila. Isliye $v = 10 - 3 = 7$.",
-    "trick": "$u + v = 10$ aur $u = 3$ se seedha $v = 7$."
-  },
-  {
-    "id": "cds-2025-2-q99",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Consider the following distribution having median value $24$: Marks Less than $10$ ($5$), Less than $20$ ($30$), Less than $30$ ($30 + k$), Less than $40$ ($48 + k$), Less than $50$ ($55 + k$). What is the value of $k$?",
-    "q_hi": "निम्नलिखित बंटन, जिसका माध्यिका मान $24$ है, पर विचार कीजिए: $10$ से कम ($5$), $20$ से कम ($30$), $30$ से कम ($30 + k$), $40$ से कम ($48 + k$), $50$ से कम ($55 + k$)। $k$ का मान क्या है?",
-    "options": ["$20$", "$22$", "$25$", "$30$"],
-    "answer": 2,
-    "solution": "Class frequencies: $0\\text{--}10$ ($5$), $10\\text{--}20$ ($25$), $20\\text{--}30$ ($k$), $30\\text{--}40$ ($18$), $40\\text{--}50$ ($7$). Median $= 24$ class $20\\text{--}30$ ($L = 20, h = 10, f = k, cf = 30$) mein hai, aur kul $N = 55 + k$. Formula se: $24 = 20 + \\frac{\\frac{55+k}{2} - 30}{k} \\times 10 \\Rightarrow \\frac{4}{10} = \\frac{k - 5}{2k} \\Rightarrow 0.8k = k - 5 \\Rightarrow 0.2k = 5 \\Rightarrow k = 25$.",
-    "trick": "Median $24$ class $20\\text{--}30$ ka $40\\%$ ($\\frac{4}{10}$) hissa hai $\\Rightarrow \\frac{k - 5}{2k} = \\frac{2}{5} \\Rightarrow 5k - 25 = 4k \\Rightarrow k = 25$."
-  },
-  {
-    "id": "cds-2025-2-q100",
-    "chapter": "Statistics & DI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Consider the following distribution having median value $24$: Marks Less than $10$ ($5$), Less than $20$ ($30$), Less than $30$ ($30 + k$), Less than $40$ ($48 + k$), Less than $50$ ($55 + k$). What is the mean of the distribution?",
-    "q_hi": "निम्नलिखित बंटन, जिसका माध्यिका मान $24$ है, पर विचार कीजिए: $10$ से कम ($5$), $20$ से कम ($30$), $30$ से कम ($30 + k$), $40$ से कम ($48 + k$), $50$ से कम ($55 + k$)। बंटन का माध्य क्या है?",
-    "options": ["$21.625$", "$22.225$", "$23.225$", "$24.625$"],
-    "answer": 3,
-    "solution": "$k = 25$ rakhne par total $N = 55 + 25 = 80$, aur class frequencies $(5, 25, 25, 18, 7)$ ke saath midpoints $(5, 15, 25, 35, 45)$ hain. $\\sum fx = 5(5) + 25(15) + 25(25) + 18(35) + 7(45) = 25 + 375 + 625 + 630 + 315 = 1970$. Mean $= \\frac{1970}{80} = 24.625$.",
-    "trick": "Assumed mean $25$ lein: deviations $(-20, -10, 0, +10, +20)$ se $\\sum fd = -100 - 250 + 0 + 180 + 140 = -30 \\Rightarrow 25 - \\frac{30}{80} = 25 - 0.375 = 24.625$."
-  }
-]
-[
-  {
-    "id": "cds-2025-2-q48",
-    "chapter": "Trigonometry",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Let $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$. What is $\\tan\\theta$ equal to?",
-    "q_hi": "मान लीजिए $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$ है। $\\tan\\theta$ किसके बराबर है?",
-    "options": [
-      "$p$",
-      "$\\sqrt{p^2 + 1}$",
-      "$\\frac{1}{\\sqrt{p^2 + 1}}$",
-      "$\\frac{p}{\\sqrt{p^2 + 1}}$"
-    ],
-    "answer": 0,
-    "solution": "Diya hai $\\sec\\theta + \\tan\\theta = \\sqrt{p^2 + 1} + p$. Reciprocal lene par $\\sec\\theta - \\tan\\theta = \\frac{1}{\\sqrt{p^2 + 1} + p} = \\sqrt{p^2 + 1} - p$. Pehli equation mein se doosri ghatane par $2\\tan\\theta = 2p \\Rightarrow \\tan\\theta = p$.",
-    "trick": "$\\sec^2\\theta - \\tan^2\\theta = 1$ aur $(\\sqrt{p^2 + 1})^2 - p^2 = 1$ ko seedha compare karein $\\Rightarrow \\tan\\theta = p$."
-  },
-  {
-    "id": "cds-2025-2-q49",
-    "chapter": "Trigonometry",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Let $\\sin\\theta + \\cos\\theta = p$ and $\\sec\\theta + \\csc\\theta = q$, where $p \\neq 1$. What is the relation between $p$ and $q$?",
-    "q_hi": "मान लीजिए $\\sin\\theta + \\cos\\theta = p$ तथा $\\sec\\theta + \\csc\\theta = q$, जहाँ $p \\neq 1$ है। $p$ व $q$ में क्या संबंध है?",
-    "options": [
-      "$p = q(p^2 - 1)$",
-      "$2p = q(p^2 - 1)$",
-      "$q = p^2 - 1$",
-      "$2q = p(p^2 - 1)$"
-    ],
-    "answer": 1,
-    "solution": "$p^2 = (\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta \\Rightarrow \\sin\\theta\\cos\\theta = \\frac{p^2 - 1}{2}$. Ab $q = \\frac{1}{\\cos\\theta} + \\frac{1}{\\sin\\theta} = \\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta\\cos\\theta} = \\frac{p}{(p^2 - 1)/2} = \\frac{2p}{p^2 - 1} \\Rightarrow 2p = q(p^2 - 1)$.",
-    "trick": "$\\theta = 45^\\circ$ put karein: $p = \\sqrt{2}$ aur $q = 2\\sqrt{2}$. Option (b): $2\\sqrt{2} = 2\\sqrt{2}(2 - 1)$ turant match hota hai."
-  },
-  {
-    "id": "cds-2025-2-q50",
-    "chapter": "Trigonometry",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Let $\\sin\\theta + \\cos\\theta = p$ and $\\sec\\theta + \\csc\\theta = q$, where $p \\neq 1$. What is $\\tan\\theta + \\cot\\theta$ equal to?",
-    "q_hi": "मान लीजिए $\\sin\\theta + \\cos\\theta = p$ तथा $\\sec\\theta + \\csc\\theta = q$, जहाँ $p \\neq 1$ है। $\\tan\\theta + \\cot\\theta$ किसके बराबर है?",
-    "options": ["$\\frac{p}{q}$", "$\\frac{q}{p}$", "$\\frac{2p}{q}$", "$\\frac{2q}{p}$"],
-    "answer": 1,
-    "solution": "Hum jaante hain $q = \\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta\\cos\\theta} = \\frac{p}{\\sin\\theta\\cos\\theta} \\Rightarrow \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{q}{p}$. Aur $\\tan\\theta + \\cot\\theta = \\frac{\\sin\\theta}{\\cos\\theta} + \\frac{\\cos\\theta}{\\sin\\theta} = \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{q}{p}$.",
-    "trick": "$\\theta = 45^\\circ$ par $p = \\sqrt{2}, q = 2\\sqrt{2}$ aur $\\tan 45^\\circ + \\cot 45^\\circ = 2 = \\frac{q}{p}$."
-  },
-  {
-    "id": "cds-2025-2-q51",
-    "chapter": "Time, Speed & Distance",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Two trains $X$ and $Y$ are travelling in the same direction at $100\\text{ km/hr}$ and $60\\text{ km/hr}$ respectively. Train $X$ crosses a man in train $Y$ in $9\\text{ seconds}$. What is the length of train $X$?",
-    "q_hi": "दो रेलगाड़ियाँ $X$ तथा $Y$ क्रमशः $100\\text{ km/hr}$ व $60\\text{ km/hr}$ की गति से एक ही दिशा में गतिमान हैं। रेलगाड़ी $Y$ में बैठे हुए एक व्यक्ति को रेलगाड़ी $X$, $9\\text{ सेकंड}$ में पार करती है। रेलगाड़ी $X$ की लंबाई क्या है?",
-    "options": ["$80\\text{ m}$", "$100\\text{ m}$", "$120\\text{ m}$", "$150\\text{ m}$"],
-    "answer": 1,
-    "solution": "Same direction mein relative speed $= 100 - 60 = 40\\text{ km/hr} = 40 \\times \\frac{5}{18} = \\frac{100}{9}\\text{ m/s}$. Vyakti ko paar karne mein tay doori train $X$ ki lambai hogi: $L = \\frac{100}{9} \\times 9 = 100\\text{ m}$.",
-    "trick": "Direct mental math: $40 \\times \\frac{5}{18} \\times 9 = 40 \\times \\frac{5}{2} = 100\\text{ m}$."
-  },
-  {
-    "id": "cds-2025-2-q52",
-    "chapter": "Time, Speed & Distance",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Two persons $X$ and $Y$ leave place $P$ for place $Q$ at $7:00\\text{ a.m.}$ and $7:10\\text{ a.m.}$ respectively along the same path. $X$ walks at a speed of $4.8\\text{ km/hr}$ and $Y$ walks at a speed of $6\\text{ km/hr}$. How many kilometres from place $P$ will $X$ meet $Y$?",
-    "q_hi": "दो व्यक्ति $X$ तथा $Y$ एक ही मार्ग पर किसी स्थान $P$ से स्थान $Q$ के लिए क्रमशः पूर्वाह्न $7:00$ बजे तथा पूर्वाह्न $7:10$ बजे निकलते हैं। $X$, $4.8\\text{ km/hr}$ तथा $Y$, $6\\text{ km/hr}$ की गति से चलता है। स्थान $P$ से कितने किलोमीटर की दूरी पर $X$, $Y$ से मिलेगा?",
-    "options": ["$3\\text{ km}$", "$3.5\\text{ km}$", "$4\\text{ km}$", "$4.5\\text{ km}$"],
-    "answer": 2,
-    "solution": "$10\\text{ min}$ ($\\frac{1}{6}\\text{ hr}$) mein $X$ ki aage ki doori $= 4.8 \\times \\frac{1}{6} = 0.8\\text{ km}$. Relative speed $= 6 - 4.8 = 1.2\\text{ km/hr}$. Milane ka samay $= \\frac{0.8}{1.2} = \\frac{2}{3}\\text{ hr}$. $P$ se doori $= 6 \\times \\frac{2}{3} = 4\\text{ km}$.",
-    "trick": "Direct formula: $D = \\frac{S_1 \\cdot S_2}{S_2 - S_1} \\times \\Delta t = \\frac{4.8 \\times 6}{1.2} \\times \\frac{1}{6} = 4\\text{ km}$."
-  },
-  {
-    "id": "cds-2025-2-q53",
-    "chapter": "Percentage",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "There are two employees $X$ and $Y$. $X$'s salary is first increased by $12\\%$ and then decreased by $10\\%$, and $Y$'s salary is first increased by $10\\%$ and then decreased by $12\\%$. If their salaries at present are equal, then what was the ratio of initial salary of $X$ to initial salary of $Y$?",
-    "q_hi": "$X$ तथा $Y$ दो कर्मचारी हैं। $X$ का वेतन पहले $12\\%$ बढ़ाया जाता है, तत्पश्चात् $10\\%$ घटाया जाता है तथा $Y$ का वेतन पहले $10\\%$ बढ़ाया जाता है, तत्पश्चात् $12\\%$ घटाया जाता है। यदि दोनों के वर्तमान वेतन समान हैं, तो $X$ व $Y$ के प्रारंभिक वेतनों का अनुपात क्या था?",
-    "options": ["$50 : 53$", "$51 : 53$", "$121 : 126$", "$121 : 125$"],
-    "answer": 2,
-    "solution": "$X$ ka vartaman vetan $= X \\times 1.12 \\times 0.90 = 1.008X$. $Y$ ka vartaman vetan $= Y \\times 1.10 \\times 0.88 = 0.968Y$. Barabar karne par $1.008X = 0.968Y \\Rightarrow \\frac{X}{Y} = \\frac{968}{1008} = \\frac{121}{126}$ ($8$ se kaatne par).",
-    "trick": "$1.10 \\times 0.88$ mein $11 \\times 11 = 121$ factor hai aur $1.12 \\times 0.90$ mein $9$ ka factor ($126$) hai $\\Rightarrow 121 : 126$."
-  },
-  {
-    "id": "cds-2025-2-q54",
-    "chapter": "Mixture & Alligation",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "In a village consisting of $p$ persons, $x\\%$ can read and write. Of the males, only $y\\%$ can read and write. Of the females, only $z\\%$ can read and write. If $x, y > z$, then what is the number of males in the village?",
-    "q_hi": "किसी गाँव में $p$ व्यक्ति हैं, जिनमें से $x\\%$ पढ़ व लिख सकते हैं। पुरुषों में केवल $y\\%$ पढ़ व लिख सकते हैं। महिलाओं में केवल $z\\%$ पढ़ व लिख सकती हैं। यदि $x, y > z$ है, तो गाँव में पुरुषों की संख्या क्या है?",
-    "options": [
-      "$\\frac{p(x - z)}{y - z}$",
-      "$\\frac{p(y - z)}{x - z}$",
-      "$\\frac{px}{y}$",
-      "$\\frac{py}{x}$"
-    ],
-    "answer": 0,
-    "solution": "Maan lo purushon ki sankhya $M$ aur mahilaon ki $(p - M)$ hai. Kul sakshar log: $M \\cdot y\\% + (p - M) \\cdot z\\% = p \\cdot x\\% \\Rightarrow My + pz - Mz = px \\Rightarrow M(y - z) = p(x - z) \\Rightarrow M = \\frac{p(x - z)}{y - z}$.",
-    "trick": "Alligation rule: Males : Females $= (x - z) : (y - x)$. Total parts $= (x - z) + (y - x) = y - z \\Rightarrow \\text{Males} = \\frac{p(x - z)}{y - z}$."
-  },
-  {
-    "id": "cds-2025-2-q55",
-    "chapter": "Mixture & Alligation",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "$X$ and $Y$ are two alloys of copper ($\\text{Cu}$) and zinc ($\\text{Zn}$). Alloy $X$ is prepared by mixing $\\text{Cu}$ and $\\text{Zn}$ in the ratio $5 : 4$, and alloy $Y$ is prepared by mixing $\\text{Cu}$ and $\\text{Zn}$ in the ratio $5 : 13$ respectively. If equal quantities of alloys $X$ and $Y$ are melted to form a third alloy $Z$, then what is the ratio of $\\text{Cu}$ to $\\text{Zn}$ in $Z$?",
-    "q_hi": "$X$ व $Y$ ताँबे ($\\text{Cu}$) व जस्ते ($\\text{Zn}$) की दो मिश्रधातुएँ हैं। मिश्रधातु $X$ को $\\text{Cu}$ व $\\text{Zn}$ को क्रमशः $5 : 4$ के अनुपात में मिलाकर तैयार किया जाता है तथा मिश्रधातु $Y$ को $\\text{Cu}$ व $\\text{Zn}$ को क्रमशः $5 : 13$ के अनुपात में मिलाकर तैयार किया जाता है। यदि मिश्रधातुओं $X$ व $Y$ को समान मात्रा में पिघलाकर एक तीसरी मिश्रधातु $Z$ तैयार की जाती है, तो $Z$ में $\\text{Cu}$ का $\\text{Zn}$ से अनुपात क्या है?",
-    "options": ["$5 : 8$", "$5 : 7$", "$6 : 7$", "$7 : 8$"],
-    "answer": 1,
-    "solution": "Alloy $X$ ka kul bhaag $= 5 + 4 = 9$ aur Alloy $Y$ ka kul bhaag $= 5 + 13 = 18$. Saman matra ($18$ units) banane ke liye $X$ ko $2$ se guna karein: $X = 10 : 8$ aur $Y = 5 : 13$. Milane par $Z$ mein $\\text{Cu} : \\text{Zn} = (10 + 5) : (8 + 13) = 15 : 21 = 5 : 7$.",
-    "trick": "Total equal karo ($9 \\to 18$): $(10, 8) + (5, 13) = 15 : 21 = 5 : 7$."
-  },
-  {
-    "id": "cds-2025-2-q56",
-    "chapter": "Ratio & Proportion",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "Two students $X$ and $Y$ appeared in a test. The score of $X$ is $20$ more than that of $Y$. If the score of $X$ is $75\\%$ of the sum of the scores of $X$ and $Y$, then what is the ratio of score of $X$ to score of $Y$?",
-    "q_hi": "दो विद्यार्थी $X$ व $Y$ किसी परीक्षा में बैठते हैं। $X$ के अंक $Y$ के अंकों से $20$ अधिक हैं। यदि $X$ के अंक, $X$ व $Y$ के अंकों के योग के $75\\%$ हैं, तो $X$ व $Y$ के अंकों का अनुपात क्या है?",
-    "options": ["$5 : 1$", "$4 : 1$", "$3 : 1$", "$3 : 2$"],
-    "answer": 2,
-    "solution": "Diya hai $X = 75\\% \\text{ of } (X + Y) = \\frac{3}{4}(X + Y) \\Rightarrow 4X = 3X + 3Y \\Rightarrow X = 3Y$. Isliye $X : Y = 3 : 1$.",
-    "trick": "'$20$ more' data extra hai! Agar $X$ total ka $75\\%$ hai, toh $Y$ bacha hua $25\\%$ hoga $\\Rightarrow 75 : 25 = 3 : 1$."
-  },
-  {
-    "id": "cds-2025-2-q57",
-    "chapter": "Algebra",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "If one root of the equation $2x^2 - 5px + 2p^2 = 0$ exceeds the other by $4$, then what is the value of $p$?",
-    "q_hi": "यदि समीकरण $2x^2 - 5px + 2p^2 = 0$ का एक मूल, दूसरे मूल से $4$ अधिक है, तो $p$ का मान क्या है?",
-    "options": ["$\\frac{8}{3}$", "$\\frac{4}{3}$", "$\\frac{2}{3}$", "$\\frac{1}{3}$"],
-    "answer": 0,
-    "solution": "Factorize karne par $2x^2 - 4px - px + 2p^2 = 0 \\Rightarrow (2x - p)(x - 2p) = 0$. Iske roots $2p$ aur $\\frac{p}{2}$ hain. Inka antar $= 2p - \\frac{p}{2} = \\frac{3p}{2} = 4 \\Rightarrow p = \\frac{8}{3}$.",
-    "trick": "Direct roots difference formula: $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{a} = \\frac{\\sqrt{25p^2 - 16p^2}}{2} = \\frac{3p}{2} = 4 \\Rightarrow p = \\frac{8}{3}$."
-  },
-  {
-    "id": "cds-2025-2-q58",
-    "chapter": "SI & CI",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "An amount of ₹$10,000$ is borrowed at $10\\%$ per annum on compound interest for $3$ years, compounded annually, and paid back in $3$ equal annual installments during these years. What is the amount of each installment (approximately)?",
-    "q_hi": "₹$10,000$ की राशि $10\\%$ चक्रवृद्धि ब्याज की वार्षिक दर से $3$ वर्ष के लिए ली जाती है और इन वर्षों में $3$ समान वार्षिक किश्तों में इसका वापस भुगतान किया जाता है। प्रत्येक किश्त की धनराशि (लगभग) कितनी है?",
-    "options": ["₹$4,437$", "₹$4,237$", "₹$4,021$", "₹$3,811$"],
-    "answer": 2,
-    "solution": "$10\\% = \\frac{1}{10}$ ke liye $3$ equal installments ($I$) ka present value formula: $P = I\\left(\\frac{10}{11} + \\frac{100}{121} + \\frac{1000}{1331}\\right) = I \\times \\frac{3310}{1331}$. Isliye $I = \\frac{10000 \\times 1331}{3310} = \\frac{1331000}{331} \\approx ₹4,021$.",
-    "trick": "$10\\%$ par $3$-saal ki CI installment ka standard ratio yaad rakhein: $\\text{Principal} : \\text{Installment} = 3310 : 1331$. Seedhe $\\frac{1331000}{331} \\approx 4021$."
-  },
-  {
-    "id": "cds-2025-2-q59",
-    "chapter": "Algebra",
-    "set": "CDS 2 2025",
-    "exam": "CDS 2 2025",
-    "q_en": "What is the solution of the inequalities $5x + 3 < 8x - 9$ and $2x + 20 > 5x + 2$?",
-    "q_hi": "निम्नलिखित असमताओं का हल क्या है? $5x + 3 < 8x - 9$ व $2x + 20 > 5x + 2$",
-    "options": ["$4 < x < 6$", "$3 < x < 5$", "$x < 3$ or $x > 5$", "$x < 4$ or $x > 6$"],
-    "answer": 0,
-    "solution": "Pehli inequality: $5x + 3 < 8x - 9 \\Rightarrow 12 < 3x \\Rightarrow x > 4$. Doosri inequality: $2x + 20 > 5x + 2 \\Rightarrow 18 > 3x \\Rightarrow x < 6$. Dono ko milane par $4 < x < 6$.",
-    "trick": "Direct mental solve: $3x > 12 \\Rightarrow x > 4$, aur $3x < 18 \\Rightarrow x < 6 \\Rightarrow 4 < x < 6$."
-  },
-  {
     "id": "cds-2025-2-q85",
     "chapter": "Geometry",
     "set": "CDS 2 2025",
@@ -1171,6 +1292,40 @@
     "trick": "$AB \\cdot DA = 14$ ke sirf do integer pairs hain $(1, 14)$ aur $(2, 7)$. Dono statements akele-akele $(1, 14)$ ko eliminate karke $(2, 7)$ lock kar dete hain $\\Rightarrow$ Option (b)."
   },
   {
+    "id": "cds-2025-2-q87",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: $AB$ and $CD$ are chords of a circle intersecting at $P$. If $AP \\times PB = 48$ square units, then what is $CP \\times PD$ equal to?\nStatement-I: $AP = 8$ units\nStatement-II: $CP = 10$ units",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: $AB$ और $CD$ एक वृत्त की जीवा हैं, जो $P$ पर प्रतिच्छेदी हैं। यदि $AP \\times PB = 48$ वर्ग इकाई है, तो $CP \\times PD$ किसके बराबर है?\nकथन-I: $AP = 8$ इकाई\nकथन-II: $CP = 10$ इकाई",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 3,
+    "solution": "Intersecting Chords Theorem ke anusaar $AP \\times PB = CP \\times PD$ hamesha barabar hota hai. Isliye $CP \\times PD = 48$ square units bina kisi statement ke seedha mil jata hai.",
+    "trick": "Direct theorem $AP \\cdot PB = CP \\cdot PD = 48 \\Rightarrow$ Option (d) without using any statement."
+  },
+  {
+    "id": "cds-2025-2-q88",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: In a quadrilateral $ABCD$, $AB = 6$ units, $BC = 18$ units, $CD = 6$ units, $DA = 9$ units. What is the length of diagonal $BD$?\nStatement-I: The length of $BD$ is an integer greater than $13$.\nStatement-II: The length of $BD$ is an even integer.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: एक चतुर्भुज $ABCD$ में $AB = 6$ इकाई, $BC = 18$ इकाई, $CD = 6$ इकाई, $DA = 9$ इकाई है। विकर्ण $BD$ की लंबाई क्या है?\nकथन-I: $BD$ की लंबाई $13$ से बड़ा एक पूर्णांक है।\nकथन-II: $BD$ की लंबाई एक सम पूर्णांक है।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 1,
+    "solution": "Triangle Inequality se: $\\triangle ABD$ mein $9 - 6 < BD < 9 + 6 \\Rightarrow 3 < BD < 15$, aur $\\triangle BCD$ mein $18 - 6 < BD < 18 + 6 \\Rightarrow 12 < BD < 24$. Dono ko milane par $12 < BD < 15$ (yani sambhav integers sirf $13$ aur $14$ hain). Statement I ($> 13$) akela $BD = 14$ fix karta hai, aur Statement II (even integer) bhi akela $BD = 14$ fix karta hai. Isliye dono mein se koi bhi ek statement akela kaafi hai.",
+    "trick": "Range $12 < BD < 15$ mein sirf $13, 14$ integers hain — dono statements akele-akele $14$ lock kar dete hain $\\Rightarrow$ Option (b)."
+  },
+  {
     "id": "cds-2025-2-q89",
     "chapter": "Mensuration 2D",
     "set": "CDS 2 2025",
@@ -1203,5 +1358,173 @@
     "answer": 3,
     "solution": "Maan lo diagonals $d_1 = 5k$ aur $d_2 = 12k$ hain. Rhombus ki side $a = \\sqrt{(d_1/2)^2 + (d_2/2)^2} = \\frac{k}{2}\\sqrt{5^2 + 12^2} = 6.5k$. Kyunki $6.5k$ na $5k$ ke barabar hai na $12k$ ke, isliye pakka jawab 'Nahi (No)' bina kisi statement ke mil jata hai.",
     "trick": "Triplet $(5, 12, 13)$ se ratio $d_1 : d_2 : a = 5 : 12 : 6.5$ fix hai, isliye koi bhi diagonal side ke barabar nahi ho sakta $\\Rightarrow$ Option (d)."
-  }
-]
+  },
+  {
+    "id": "cds-2025-2-q91",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Which measure of central tendency is least affected by the presence of extreme observations in the data?",
+    "q_hi": "आँकड़ों में चरम प्रेक्षणों (extreme observations) की उपस्थिति से केंद्रीय प्रवृत्ति का कौन-सा माप सबसे कम प्रभावित होता है?",
+    "options": [
+      "Arithmetic mean",
+      "Harmonic mean",
+      "Geometric mean",
+      "Median"
+    ],
+    "answer": 3,
+    "solution": "Arithmetic Mean, Geometric Mean aur Harmonic Mean teeno data ki har ek value par depend karte hain, isliye extreme values (outliers) inhe turant badal deti hain. Median sirf beech ki position (middle value) par depend karta hai, isliye extreme observations se sabse kam prabhavit hota hai.",
+    "trick": "Yaad rakhein: Extreme values/outliers ka sabse kam asar hamesha Median (aur Mode) par padta hai."
+  },
+  {
+    "id": "cds-2025-2-q92",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "To find the average ratio like price/unit, work done/hour, kilometre/hour under certain conditions, the suitable measure of central tendency applicable is:",
+    "q_hi": "कुछ विशेष परिस्थितियों में औसत अनुपात जैसे मूल्य/इकाई, किया गया कार्य/घंटा, किलोमीटर/घंटा ज्ञात करने के लिए केंद्रीय प्रवृत्ति का कौन-सा उपयुक्त माप लागू होता है?",
+    "options": [
+      "arithmetic mean",
+      "geometric mean",
+      "harmonic mean",
+      "mode"
+    ],
+    "answer": 2,
+    "solution": "Jab rate ya ratio (jaise speed $\\text{km/hr}$, $\\text{work/hr}$, ya $\\text{price/unit}$) ka average nikalna ho aur numerator constant ho (jaise equal distance par average speed $= \\frac{2xy}{x+y}$), tab Harmonic Mean sabse upyukt maap hota hai.",
+    "trick": "Speed/rate averages ($\\text{km/hr}$, $\\text{work/hr}$) = Harmonic Mean; Growth/percentage rates = Geometric Mean."
+  },
+  {
+    "id": "cds-2025-2-q93",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The frequency distribution of marks of $100$ candidates in a particular examination is as follows: More than $10$ ($100$), More than $20$ ($75$), More than $30$ ($60$), More than $40$ ($40$). What are the average marks of the candidates?",
+    "q_hi": "एक विशेष परीक्षा में $100$ अभ्यर्थियों के अंकों का बारंबारता बंटन इस प्रकार है: $10$ से अधिक ($100$), $20$ से अधिक ($75$), $30$ से अधिक ($60$), $40$ से अधिक ($40$)। अभ्यर्थियों के औसत अंक क्या हैं?",
+    "options": [
+      "$20.5$",
+      "$22.5$",
+      "$30.5$",
+      "$32.5$"
+    ],
+    "answer": 3,
+    "solution": "'More than' cumulative frequency ko class intervals mein badlein: $10\\text{--}20$ ($f = 100 - 75 = 25$, midpoint $x = 15$), $20\\text{--}30$ ($f = 75 - 60 = 15$, $x = 25$), $30\\text{--}40$ ($f = 60 - 40 = 20$, $x = 35$), $40\\text{--}50$ ($f = 40$, $x = 45$). Ab $\\sum fx = 25(15) + 15(25) + 20(35) + 40(45) = 375 + 375 + 700 + 1800 = 3250$. Average $= \\frac{3250}{100} = 32.5$.",
+    "trick": "Frequencies $(25, 15, 20, 40)$ ko $5$ se divide karke chhota ratio $(5, 3, 4, 8)$ (sum $= 20$) banayein: $\\frac{5(15)+3(25)+4(35)+8(45)}{20} = \\frac{650}{20} = 32.5$."
+  },
+  {
+    "id": "cds-2025-2-q94",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The arithmetic mean of $200$ observations is $60$. If $5$ is multiplied to each observation, then what will be the new arithmetic mean?",
+    "q_hi": "$200$ प्रेक्षणों का समांतर माध्य $60$ है। यदि प्रत्येक प्रेक्षण को $5$ से गुणा किया जाए, तो नया समांतर माध्य क्या होगा?",
+    "options": [
+      "$500$",
+      "$300$",
+      "$60$",
+      "$40$"
+    ],
+    "answer": 1,
+    "solution": "Arithmetic Mean ki scale property ke anusaar agar har observation ko kisi constant $k$ se multiply kiya jaye, toh mean bhi $k$ se multiply ho jata hai. Isliye naya mean $= 60 \\times 5 = 300$.",
+    "trick": "Direct mental math: $60 \\times 5 = 300$ (observations ki sankhya $200$ ka koi use nahi)."
+  },
+  {
+    "id": "cds-2025-2-q95",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A distribution consists of $3$ components with frequencies $45$, $40$ and $55$ having their means $2$, $2.5$ and $2$ respectively. What is the mean of the combined distribution?",
+    "q_hi": "एक बंटन में $3$ घटक हैं जिनकी बारंबारताएँ $45$, $40$ और $55$ हैं तथा उनके माध्य क्रमशः $2$, $2.5$ और $2$ हैं। संयुक्त बंटन का माध्य क्या है?",
+    "options": [
+      "$2.14$",
+      "$2.25$",
+      "$2.37$",
+      "$2.50$"
+    ],
+    "answer": 0,
+    "solution": "Combined Mean $= \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + n_3\\bar{x}_3}{n_1 + n_2 + n_3} = \\frac{45(2) + 40(2.5) + 55(2)}{45 + 40 + 55} = \\frac{90 + 100 + 110}{140} = \\frac{300}{140} = \\frac{15}{7} \\approx 2.14$.",
+    "trick": "Assumed mean $2$ lein: sirf $40$ observations par $+0.5$ extra hai $= +20$. Total $N = 140 \\Rightarrow 2 + \\frac{20}{140} = 2 + \\frac{1}{7} \\approx 2.14$."
+  },
+  {
+    "id": "cds-2025-2-q96",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Which one of the following is a positional average?",
+    "q_hi": "निम्नलिखित में से कौन-सा एक स्थिति संबंधी माध्य (positional average) है?",
+    "options": [
+      "Arithmetic mean",
+      "Median",
+      "Mode",
+      "Geometric mean"
+    ],
+    "answer": 1,
+    "solution": "Median (maadhyika) ko positional average kaha jata hai kyunki yeh ordered data mein middle position (50th percentile) ke aadhar par nikalta hai, jabki Arithmetic Mean aur Geometric Mean mathematical averages hain.",
+    "trick": "UPSC/NCERT standard classification: Mathematical average = AM, GM, HM; Positional average = Median."
+  },
+  {
+    "id": "cds-2025-2-q97",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The following data represent the distance covered (in metres) by two groups of athletic children: $0\\text{--}5$ (Group 1: $u$, Group 2: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$). It is known that the median distance in the first group is $20.8\\text{ m}$ while the mean distance in the second group is $17.3\\text{ m}$. What is the value of $u$?",
+    "q_hi": "निम्नलिखित आँकड़े खिलाड़ी बच्चों के दो समूहों द्वारा तय की गई दूरी (मीटर में) को निरूपित करते हैं: $0\\text{--}5$ (पहला समूह: $u$, दूसरा समूह: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$)। पहले समूह में माध्यिका दूरी $20.8\\text{ m}$ है जबकि दूसरे समूह में माध्य दूरी $17.3\\text{ m}$ है। $u$ का मान क्या है?",
+    "options": [
+      "$1$",
+      "$2$",
+      "$3$",
+      "$4$"
+    ],
+    "answer": 2,
+    "solution": "First Group mein median $20.8$ class $20\\text{--}25$ ($L = 20, h = 5, f = 75$) mein hai. Kul $N_1 = 160 + u + v$ aur $cf = 63 + u + v$. Formula se: $20.8 = 20 + \\frac{\\frac{160+u+v}{2} - (63+u+v)}{75} \\times 5 \\Rightarrow 0.8 = \\frac{17 - (u+v)/2}{15} \\Rightarrow 12 = 17 - \\frac{u+v}{2} \\Rightarrow u + v = 10$. Second Group mein $N_2 = 148 + 3u + 2v$ aur $\\sum fx = 2820 + 7.5u + 15v$. Mean $= 17.3$ rakhne par: $2820 + 7.5u + 15v = 17.3(148 + 3u + 2v) \\Rightarrow 44.4u + 19.6v = 259.6$. Isme $v = 10 - u$ rakhne par $24.8u = 63.6 \\Rightarrow u \\approx 2.56$, jiska nearest integer $3$ hai.",
+    "trick": "Median se turant $u + v = 10$ lock karein, fir mean equation mein $v = 10 - u$ daalte hi $u \\approx 2.56 \\to 3$ mil jata hai."
+  },
+  {
+    "id": "cds-2025-2-q98",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The following data represent the distance covered (in metres) by two groups of athletic children: $0\\text{--}5$ (Group 1: $u$, Group 2: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$). It is known that the median distance in the first group is $20.8\\text{ m}$ while the mean distance in the second group is $17.3\\text{ m}$. What is the value of $v$?",
+    "q_hi": "निम्नलिखित आँकड़े खिलाड़ी बच्चों के दो समूहों द्वारा तय की गई दूरी (मीटर में) को निरूपित करते हैं: $0\\text{--}5$ (पहला समूह: $u$, दूसरा समूह: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$)। पहले समूह में माध्यिका दूरी $20.8\\text{ m}$ है जबकि दूसरे समूह में माध्य दूरी $17.3\\text{ m}$ है। $v$ का मान क्या है?",
+    "options": [
+      "$5$",
+      "$6$",
+      "$7$",
+      "$8$"
+    ],
+    "answer": 2,
+    "solution": "Pichle calculation se $u + v = 10$ aur $u = 3$ mila. Isliye $v = 10 - 3 = 7$.",
+    "trick": "$u + v = 10$ aur $u = 3$ se seedha $v = 7$."
+  },
+  {
+    "id": "cds-2025-2-q99",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Consider the following distribution having median value $24$: Marks Less than $10$ ($5$), Less than $20$ ($30$), Less than $30$ ($30 + k$), Less than $40$ ($48 + k$), Less than $50$ ($55 + k$). What is the value of $k$?",
+    "q_hi": "निम्नलिखित बंटन, जिसका माध्यिका मान $24$ है, पर विचार कीजिए: $10$ से कम ($5$), $20$ से कम ($30$), $30$ से कम ($30 + k$), $40$ से कम ($48 + k$), $50$ से कम ($55 + k$)। $k$ का मान क्या है?",
+    "options": [
+      "$20$",
+      "$22$",
+      "$25$",
+      "$30$"
+    ],
+    "answer": 2,
+    "solution": "Class frequencies: $0\\text{--}10$ ($5$), $10\\text{--}20$ ($25$), $20\\text{--}30$ ($k$), $30\\text{--}40$ ($18$), $40\\text{--}50$ ($7$). Median $= 24$ class $20\\text{--}30$ ($L = 20, h = 10, f = k, cf = 30$) mein hai, aur kul $N = 55 + k$. Formula se: $24 = 20 + \\frac{\\frac{55+k}{2} - 30}{k} \\times 10 \\Rightarrow \\frac{4}{10} = \\frac{k - 5}{2k} \\Rightarrow 0.8k = k - 5 \\Rightarrow 0.2k = 5 \\Rightarrow k = 25$.",
+    "trick": "Median $24$ class $20\\text{--}30$ ka $40\\%$ ($\\frac{4}{10}$) hissa hai $\\Rightarrow \\frac{k - 5}{2k} = \\frac{2}{5} \\Rightarrow 5k - 25 = 4k \\Rightarrow k = 25$."
+  },
+  {
+    "id": "cds-2025-2-q100",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Consider the following distribution having median value $24$: Marks Less than $10$ ($5$), Less than $20$ ($30$), Less than $30$ ($30 + k$), Less than $40$ ($48 + k$), Less than $50$ ($55 + k$). What is the mean of the distribution?",
+    "q_hi": "निम्नलिखित बंटन, जिसका माध्यिका मान $24$ है, पर विचार कीजिए: $10$ से कम ($5$), $20$ से कम ($30$), $30$ से कम ($30 + k$), $40$ से कम ($48 + k$), $50$ से कम ($55 + k$)। बंटन का माध्य क्या है?",
+    "options": [
+      "$21.625$",
+      "$22.225$",
+      "$23.225$",
+      "$24.625$"
+    ],
+    "answer": 3,
+    "solution": "$k = 25$ rakhne par total $N = 55 + 25 = 80$, aur class frequencies $(5, 25, 25, 18, 7)$ ke saath midpoints $(5, 15, 25, 35, 45)$ hain. $\\sum fx = 5(5) + 25(15) + 25(25) + 18(35) + 7(45) = 25 + 375 + 625 + 630 + 315 = 1970$. Mean $= \\frac{1970}{80} = 24.625$.",
+    "trick": "Assumed mean $25$ lein: deviations $(-20, -10, 0, +10, +20)$ se $\\sum fd = -100 - 250 + 0 + 180 + 14
