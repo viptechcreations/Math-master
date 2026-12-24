@@ -232,6 +232,7 @@
         <button type="button" onclick="switchTab('pyq')" data-nav="pyq" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">PYQ</button>
         <button type="button" onclick="switchTab('dpp')" data-nav="dpp" class="desktop-nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Courses</button>
         <a href="./marathons.html" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-indigo-600 hover:bg-white/80 transition-all">🔥 Marathons</a>
+        <a href="./cds.html" class="px-3.5 py-2 rounded-xl text-sm font-extrabold text-amber-700 bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 transition-all">🎖️ CDS</a>
         <button type="button" onclick="switchTab('saved')" data-nav="saved" class="desktop-nav-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
           <span>Saved</span>
           <span id="navSavedBadge" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-600">0</span>
@@ -294,6 +295,9 @@
               <button type="button" onclick="switchTab('pyq')" class="btn-shimmer px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 active:scale-95">
                 ⚡ Start PYQ Mocks
               </button>
+              <a href="./cds.html" class="px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300/90 font-extrabold text-sm transition-all hover:-translate-y-0.5 active:scale-95">
+                🎖️ UPSC CDS Maths
+              </a>
               <button type="button" onclick="switchTab('dpp')" class="px-4 py-3 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-extrabold text-sm transition-all hover:-translate-y-0.5 active:scale-95">
                 📚 Courses
               </button>
@@ -328,6 +332,21 @@
           </div>
         </div>
       </div>
+
+      <!-- UPSC CDS DEDICATED BANNER -->
+      <a href="./cds.html" class="stagger-2 group block relative overflow-hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 animated-gradient text-white shadow-md shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/25 transition-all hover:-translate-y-0.5">
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">
+              <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+              🎖️ IMA • INA • AFA • 2014–2026 PYQs
+            </div>
+            <h2 class="text-base sm:text-xl font-black tracking-tight">UPSC CDS Elementary Mathematics</h2>
+            <p class="text-xs text-amber-50/95">Auto Chapter-Wise 25-Q Mocks • Full Papers (100 Qs) • ⚡ Auto Ultra Calci Tricks • +1 / -0.33</p>
+          </div>
+          <span class="shrink-0 w-11 h-11 rounded-2xl bg-white/20 group-hover:bg-white group-hover:text-amber-700 flex items-center justify-center font-black text-lg transition-all duration-200 group-hover:translate-x-1">→</span>
+        </div>
+      </a>
 
       <!-- MARATHON BANNER -->
       <a href="./marathons.html" class="stagger-2 group block relative overflow-hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 animated-gradient text-white shadow-md shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/25 transition-all hover:-translate-y-0.5">
