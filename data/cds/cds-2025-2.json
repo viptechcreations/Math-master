@@ -243,3 +243,159 @@
     "trick": "3-digit number aur uske reverse ka difference hamesha $99|X - Z|$ hota hai $\\Rightarrow$ Remainder $= 0$."
   }
 ]
+[
+  {
+    "id": "cds-2025-2-q20",
+    "chapter": "Number System",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $p$ and $q$ be two natural numbers such that $(p + q)^{p + q}$ is divisible by $512$. What is the least value of $(p + q)$?",
+    "q_hi": "मान लीजिए $p$ व $q$ दो प्राकृतिक संख्याएँ इस प्रकार हैं कि $(p + q)^{p + q}$, $512$ से विभाजित होता है। $(p + q)$ का सबसे कम मान क्या है?",
+    "options": ["$4$", "$6$", "$8$", "$12$"],
+    "answer": 2,
+    "solution": "Maan lo $n = p + q$. Humein chahiye ki $n^n$, $512 = 2^9$ se divisible ho. Options check karein: $n = 4$ par $4^4 = 2^8$ (fail); $n = 6$ par $6^6 = 2^6 \\times 3^6$ (fail); $n = 8$ par $8^8 = (2^3)^8 = 2^{24}$, jo $2^9$ se poora divisible hai. Isliye $(p + q)$ ka sabse kam maan $8$ hai.",
+    "trick": "$512 = 2^9$ hai, matlab $n^n$ mein $2$ ki power $\\ge 9$ honi chahiye: $4^4 = 2^8$ (kam), $6^6$ mein $2^6$ (kam), $8^8 = 2^{24}$ (pass)."
+  },
+  {
+    "id": "cds-2025-2-q21",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "What is $\\frac{(a + b)^2}{(c - a)(c + a + b)} + \\frac{(a + b)c}{c^2 + bc - a^2 - ab} - \\frac{(a + 2b + c)}{2(c - a)}$, $a \\neq b$, $b \\neq c$, $c \\neq a$ equal to?",
+    "q_hi": "$\\frac{(a + b)^2}{(c - a)(c + a + b)} + \\frac{(a + b)c}{c^2 + bc - a^2 - ab} - \\frac{(a + 2b + c)}{2(c - a)}$, $a \\neq b$, $b \\neq c$, $c \\neq a$ किसके बराबर है?",
+    "options": ["$-1/2$", "$0$", "$1/2$", "$1$"],
+    "answer": 0,
+    "solution": "Doosre term ka denominator factorize karein: $c^2 + bc - a^2 - ab = (c^2 - a^2) + b(c - a) = (c - a)(c + a + b)$. Pehle do terms jod dein: $\\frac{(a + b)(a + b + c)}{(c - a)(c + a + b)} = \\frac{a + b}{c - a}$. Ab teesra term ghatayein: $\\frac{a + b}{c - a} - \\frac{a + 2b + c}{2(c - a)} = \\frac{2a + 2b - a - 2b - c}{2(c - a)} = \\frac{a - c}{2(c - a)} = -\\frac{1}{2}$.",
+    "trick": "Value putting: $a = 1, b = 2, c = 3$ rakhein $\\Rightarrow \\frac{9}{12} + \\frac{9}{12} - \\frac{8}{4} = \\frac{3}{2} - 2 = -\\frac{1}{2}$."
+  },
+  {
+    "id": "cds-2025-2-q22",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $a^b = b^a$, then what is $\\frac{a \\times \\left(\\frac{a}{b}\\right)^{\\frac{a}{b}}}{a^{\\left(\\frac{a}{b}\\right)}}$ equal to?",
+    "q_hi": "यदि $a^b = b^a$ है, तो $\\frac{a \\times \\left(\\frac{a}{b}\\right)^{\\frac{a}{b}}}{a^{\\left(\\frac{a}{b}\\right)}}$ किसके बराबर है?",
+    "options": ["$1$", "$ab$", "$b$", "$a^b$"],
+    "answer": 0,
+    "solution": "Expression simplify karein: $\\frac{a \\times a^{a/b} / b^{a/b}}{a^{a/b}} = \\frac{a}{b^{a/b}}$. Diya hai $a^b = b^a \\Rightarrow a = b^{a/b}$ (dono taraf $\\frac{1}{b}$ power lene par). Isliye $\\frac{a}{b^{a/b}} = \\frac{a}{a} = 1$.",
+    "trick": "$a = 2, b = 4$ rakhein ($2^4 = 4^2 = 16$). Seedha $\\frac{2 \\times (1/2)^{1/2}}{2^{1/2}} = \\frac{\\sqrt{2}}{\\sqrt{2}} = 1$."
+  },
+  {
+    "id": "cds-2025-2-q23",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $x = 2 + 2^{1/2} + 2^{3/2}$, then what is $x^2 - 4x - 10$ equal to?",
+    "q_hi": "यदि $x = 2 + 2^{1/2} + 2^{3/2}$ है, तो $x^2 - 4x - 10$ किसके बराबर है?",
+    "options": ["$0$", "$1$", "$4$", "$6$"],
+    "answer": 2,
+    "solution": "$2^{3/2} = 2\\sqrt{2}$ hota hai, isliye $x = 2 + \\sqrt{2} + 2\\sqrt{2} = 2 + 3\\sqrt{2} \\Rightarrow x - 2 = 3\\sqrt{2}$. Dono taraf square karne par: $(x - 2)^2 = 18 \\Rightarrow x^2 - 4x + 4 = 18 \\Rightarrow x^2 - 4x = 14$. Isliye $x^2 - 4x - 10 = 14 - 10 = 4$.",
+    "trick": "$x - 2 = 3\\sqrt{2}$ likhte hi $(x - 2)^2 = 18$, aur $x^2 - 4x - 10 = (x - 2)^2 - 14 = 18 - 14 = 4$."
+  },
+  {
+    "id": "cds-2025-2-q24",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $\\frac{\\sqrt{p + x} + \\sqrt{p - x}}{\\sqrt{p + x} - \\sqrt{p - x}} = p$, then what is $x$ equal to?",
+    "q_hi": "यदि $\\frac{\\sqrt{p + x} + \\sqrt{p - x}}{\\sqrt{p + x} - \\sqrt{p - x}} = p$ है, तो $x$ किसके बराबर है?",
+    "options": [
+      "$\\frac{p}{p^2 + 1}$",
+      "$\\frac{2p}{p^2 + 1}$",
+      "$\\frac{p^2}{p^2 + 1}$",
+      "$\\frac{2p^2}{p^2 + 1}$"
+    ],
+    "answer": 3,
+    "solution": "Componendo & Dividendo lagane par: $\\frac{\\sqrt{p + x}}{\\sqrt{p - x}} = \\frac{p + 1}{p - 1}$. Dono taraf square karein: $\\frac{p + x}{p - x} = \\frac{p^2 + 2p + 1}{p^2 - 2p + 1}$. Dobara C&D lagane par: $\\frac{p}{x} = \\frac{p^2 + 1}{2p} \\Rightarrow x = \\frac{2p^2}{p^2 + 1}$.",
+    "trick": "Direct C&D shortcut: $\\frac{\\sqrt{a + x} + \\sqrt{a - x}}{\\sqrt{a + x} - \\sqrt{a - x}} = k \\Rightarrow x = \\frac{2ak}{k^2 + 1}$. Yahan $a = k = p \\Rightarrow \\frac{2p^2}{p^2 + 1}$."
+  },
+  {
+    "id": "cds-2025-2-q25",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $\\left(\\frac{a - b}{2}\\right)x^2 - \\left(\\frac{a + b}{2}\\right)x + b = 0$, then what are the roots of this equation?",
+    "q_hi": "यदि $\\left(\\frac{a - b}{2}\\right)x^2 - \\left(\\frac{a + b}{2}\\right)x + b = 0$ है, तो इस समीकरण के मूल क्या हैं?",
+    "options": [
+      "$1, \\frac{b}{a - b}$",
+      "$1, \\frac{2b}{a - b}$",
+      "$\\frac{1}{2}, \\frac{b}{a + b}$",
+      "$\\frac{1}{2}, \\frac{2b}{a + b}$"
+    ],
+    "answer": 1,
+    "solution": "Coefficients ka sum $= \\frac{a - b}{2} - \\frac{a + b}{2} + b = 0$. Jab $A + B + C = 0$ ho, toh ek root hamesha $1$ aur doosra root $\\frac{C}{A}$ hota hai. Isliye roots $= 1$ aur $\\frac{b}{(a - b)/2} = \\frac{2b}{a - b}$.",
+    "trick": "Quadratic mein $A + B + C = 0$ dikhe toh seedhe roots $1$ aur $\\frac{C}{A}$ likh dein."
+  },
+  {
+    "id": "cds-2025-2-q26",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $x - \\frac{1}{x} = 2$, $x > 0$; then what is $x^2 - \\frac{1}{x^2}$ equal to?",
+    "q_hi": "यदि $x - \\frac{1}{x} = 2$, $x > 0$ है; तो $x^2 - \\frac{1}{x^2}$ किसके बराबर है?",
+    "options": ["$6$", "$4\\sqrt{2}$", "$4$", "$2\\sqrt{2}$"],
+    "answer": 1,
+    "solution": "Pehle $x + \\frac{1}{x}$ nikalein: $\\left(x + \\frac{1}{x}\\right)^2 = \\left(x - \\frac{1}{x}\\right)^2 + 4 = 2^2 + 4 = 8 \\Rightarrow x + \\frac{1}{x} = 2\\sqrt{2}$ (kyunki $x > 0$). Ab $x^2 - \\frac{1}{x^2} = \\left(x - \\frac{1}{x}\\right)\\left(x + \\frac{1}{x}\\right) = 2 \\times 2\\sqrt{2} = 4\\sqrt{2}$.",
+    "trick": "Agar $x - \\frac{1}{x} = k$ ho, toh $x^2 - \\frac{1}{x^2} = k\\sqrt{k^2 + 4} = 2\\sqrt{8} = 4\\sqrt{2}$."
+  },
+  {
+    "id": "cds-2025-2-q27",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $(a - b)^2 + (b - c)^2 + (c - a)^2 = 6$ and $a^2 + b^2 + c^2 = 29$, then what is $(a + b + c)$ equal to?",
+    "q_hi": "यदि $(a - b)^2 + (b - c)^2 + (c - a)^2 = 6$ तथा $a^2 + b^2 + c^2 = 29$ है, तो $(a + b + c)$ किसके बराबर है?",
+    "options": ["$\\pm 9$", "$\\pm 8$", "$\\pm 6$", "$\\pm 3$"],
+    "answer": 0,
+    "solution": "Expand karne par: $(a - b)^2 + (b - c)^2 + (c - a)^2 = 2(a^2 + b^2 + c^2) - 2(ab + bc + ca) = 6$. Value rakhne par: $2(29) - 2(ab + bc + ca) = 6 \\Rightarrow 2(ab + bc + ca) = 58 - 6 = 52$. Ab $(a + b + c)^2 = (a^2 + b^2 + c^2) + 2(ab + bc + ca) = 29 + 52 = 81 \\Rightarrow a + b + c = \\pm 9$.",
+    "trick": "Direct identity: $(a + b + c)^2 + (a - b)^2 + (b - c)^2 + (c - a)^2 = 3(a^2 + b^2 + c^2) \\Rightarrow (a+b+c)^2 = 3(29) - 6 = 81 \\Rightarrow \\pm 9$."
+  },
+  {
+    "id": "cds-2025-2-q28",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $p = \\frac{\\sqrt{5} - 2}{\\sqrt{5} + 2}$ and $q = \\frac{\\sqrt{5} + 2}{\\sqrt{5} - 2}$, then what is $\\left(\\frac{p}{q} + \\frac{q}{p}\\right)$ equal to?",
+    "q_hi": "यदि $p = \\frac{\\sqrt{5} - 2}{\\sqrt{5} + 2}$ तथा $q = \\frac{\\sqrt{5} + 2}{\\sqrt{5} - 2}$ है, तो $\\left(\\frac{p}{q} + \\frac{q}{p}\\right)$ किसके बराबर है?",
+    "options": ["$18$", "$8\\sqrt{5}$", "$322$", "$72\\sqrt{5}$"],
+    "answer": 2,
+    "solution": "Yahan $pq = 1$ hai, isliye $\\frac{p}{q} + \\frac{q}{p} = \\frac{p^2 + q^2}{pq} = p^2 + q^2$. Rationalize karne par $p = (\\sqrt{5} - 2)^2 = 9 - 4\\sqrt{5}$ aur $q = (\\sqrt{5} + 2)^2 = 9 + 4\\sqrt{5}$. Dono ko jod kar $p + q = 18$. Ab $p^2 + q^2 = (p + q)^2 - 2pq = 18^2 - 2 = 324 - 2 = 322$.",
+    "trick": "Jab $\\frac{\\sqrt{a}-\\sqrt{b}}{\\sqrt{a}+\\sqrt{b}}$ aur uska ulta ho, toh $p + q = 2\\left(\\frac{a+b}{a-b}\\right) = 2(9) = 18 \\Rightarrow p^2 + q^2 = 18^2 - 2 = 322$."
+  },
+  {
+    "id": "cds-2025-2-q29",
+    "chapter": "Number System",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "What is the digit at hundreds place of the number $(25)^{10}$?",
+    "q_hi": "संख्या $(25)^{10}$ में सैकड़ा अंक क्या है?",
+    "options": ["$1$", "$2$", "$5$", "$6$"],
+    "answer": 3,
+    "solution": "$25$ ki powers ke last $3$ digits dekhein: $25^1 = 25$, $25^2 = 625$, $25^3 = 15625$, $25^4 = 390625$. Kyunki $625 \\times 25 = 15625 \\equiv 625 \\pmod{1000}$, isliye har $n \\ge 2$ ke liye $25^n$ ke aakhiri teen ank hamesha $625$ hote hain. Isliye hundreds place digit $6$ hoga.",
+    "trick": "Golden Number System Rule: $25^n$ ($n \\ge 2$) hamesha `$625$` par khatam hota hai $\\Rightarrow$ Hundreds digit $= 6$."
+  },
+  {
+    "id": "cds-2025-2-q30",
+    "chapter": "Number System",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A number $N$ is such that when divided by $4, 6, 7$ or $9$, it leaves $3$ as remainder. What is the smallest $4$-digit number that satisfies this property?",
+    "q_hi": "एक संख्या $N$ इस प्रकार है कि इसको $4, 6, 7$ या $9$ से भाग देने पर $3$ शेषफल बचता है। इस स्थिति को संतुष्ट करने वाली $4$ अंकों की सबसे छोटी संख्या क्या है?",
+    "options": ["$1003$", "$1005$", "$1007$", "$1011$"],
+    "answer": 3,
+    "solution": "Pehle $\\text{LCM}(4, 6, 7, 9)$ nikalein $= 4 \\times 9 \\times 7 = 252$. Sabse chhota $4$-digit multiple of $252$ hai $252 \\times 4 = 1008$. Har case mein $3$ remainder chahiye, isliye $N = 1008 + 3 = 1011$.",
+    "trick": "9 ki divisibility rule lagayein: $N - 3$ hamesha $9$ se katna chahiye. Options mein se $3$ ghatane par sirf $1011 - 3 = 1008$ (digit sum $9$) divisible hai!"
+  },
+  {
+    "id": "cds-2025-2-q31",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If $\\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\dots}}}} = \\csc\\theta$, then what is $\\sin\\theta$ equal to?",
+    "q_hi": "यदि $\\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\sqrt{2 + \\dots}}}} = \\csc\\theta$ है, तो $\\sin\\theta$ किसके बराबर है?",
+    "options": ["$1$", "$\\frac{\\sqrt{3}}{2}$", "$\\frac{1}{\\sqrt{2}}$", "$\\frac{1}{2}$"],
+    "answer": 3,
+    "solution": "Maan lo $x = \\sqrt{2 + \\sqrt{2 + \\dots}} \\Rightarrow x = \\sqrt{2 + x}$. Square karein: $x^2 - x - 2 = 0 \\Rightarrow (x - 2)(x + 1) = 0$. Kyunki $x > 0$, isliye $x = 2$. Diya hai $\\csc\\theta = 2 \\Rightarrow \\sin\\theta = \\frac{1}{2}$.",
+    "trick": "Infinite root $\\sqrt{n(n+1) + \\sqrt{\\dots}}$ ka answer hamesha bada factor $(n+1)$ hota hai. $2 = 1 \\times 2 \\Rightarrow \\csc\\theta = 2 \\Rightarrow \\sin\\theta = \\frac{1}{2}$."
+  }
+]
