@@ -603,3 +603,254 @@
     "trick": "$\\sec^2\\theta - \\tan^2\\theta = 1$ aur $(\\sqrt{p^2 + 1})^2 - p^2 = 1$ ko direct compare karte hi $\\sec\\theta = \\sqrt{p^2 + 1}$ aur $\\tan\\theta = p$ mil jata hai!"
   }
 ]
+[
+  {
+    "id": "cds-2025-2-q60",
+    "chapter": "Profit, Loss & Discount",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A shopkeeper sells an article at a profit of $8\\%$ on the cost price after giving three successive discounts of $10\\%$, $20\\%$ and $25\\%$. If he had sold the article after the first discount only, what would have been his profit percentage?",
+    "q_hi": "एक दुकानदार किसी वस्तु पर $10\\%$, $20\\%$ व $25\\%$ की तीन क्रमागत छूट देने के बाद उस वस्तु को क्रय मूल्य पर $8\\%$ लाभ से बेचता है। यदि उसने पहली छूट के बाद वस्तु बेची होती, तो उसे कितना लाभ होता?",
+    "options": ["$20\\%$", "$40\\%$", "$50\\%$", "None of the above"],
+    "answer": 3,
+    "solution": "Maan lo $CP = 100$ aur Marked Price $= M$. Teeno discounts ke baad $SP = M \\times 0.9 \\times 0.8 \\times 0.75 = 0.54M$. Diya hai $8\\%$ laabh $\\Rightarrow 0.54M = 108 \\Rightarrow M = 200$. Agar sirf pehli discount ($10\\%$) ke baad becha jaye, toh naya $SP = 200 \\times 0.9 = 180$. Profit $\\% = \\frac{180 - 100}{100} \\times 100 = 80\\%$, jo options mein nahi hai (None of the above).",
+    "trick": "Baad ke do discounts ($20\\%, 25\\%$) ka factor $0.8 \\times 0.75 = 0.6$ hai. Pehli discount ke baad $SP = \\frac{108}{0.6} = 180 \\Rightarrow 80\\%$ profit $\\Rightarrow$ Option (d)."
+  },
+  {
+    "id": "cds-2025-2-q61",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $AD$ be the altitude of a triangle $ABC$. If $(AB + AC) = p$, $(AB - AC) = q$ and $(BD - CD) = r$, then what is $BC$ equal to?",
+    "q_hi": "मान लीजिए $AD$ किसी त्रिभुज $ABC$ का शीर्षलंब है। यदि $(AB + AC) = p$, $(AB - AC) = q$ तथा $(BD - CD) = r$ है, तो $BC$ किसके बराबर है?",
+    "options": ["$\\frac{qr}{p}$", "$\\frac{pr}{q}$", "$\\frac{pq}{r}$", "$p + q - r$"],
+    "answer": 2,
+    "solution": "Right triangles $\\triangle ABD$ aur $\\triangle ACD$ mein Pythagoras lagayein: $AB^2 - BD^2 = AD^2 = AC^2 - CD^2 \\Rightarrow AB^2 - AC^2 = BD^2 - CD^2$. Factorize karne par $(AB + AC)(AB - AC) = (BD + CD)(BD - CD) \\Rightarrow p \\cdot q = BC \\cdot r \\Rightarrow BC = \\frac{pq}{r}$.",
+    "trick": "Direct altitude property: $AB^2 - AC^2 = BD^2 - CD^2 \\Rightarrow pq = BC \\cdot r \\Rightarrow BC = \\frac{pq}{r}$."
+  },
+  {
+    "id": "cds-2025-2-q62",
+    "chapter": "Mensuration 3D",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The sum of the height and radius of a right circular cylinder is $21\\text{ cm}$. The radius is less than the height. If the curved surface area of the cylinder is $616\\text{ cm}^2$, then what is the volume of the cylinder? (Take $\\pi = \\frac{22}{7}$)",
+    "q_hi": "किसी लंब वृत्ताकार बेलन की ऊँचाई तथा उसकी त्रिज्या का योग $21\\text{ cm}$ है। त्रिज्या, ऊँचाई से कम है। यदि बेलन के वक्रपृष्ठ का क्षेत्रफल $616\\text{ cm}^2$ है, तो बेलन का आयतन क्या है? ($\\pi = \\frac{22}{7}$ लीजिए)",
+    "options": ["$1078\\text{ cm}^3$", "$1617\\text{ cm}^3$", "$1927\\text{ cm}^3$", "$2156\\text{ cm}^3$"],
+    "answer": 3,
+    "solution": "Diya hai $r + h = 21$ ($r < h$) aur $CSA = 2\\pi rh = 616 \\Rightarrow 2 \\times \\frac{22}{7} \\times rh = 616 \\Rightarrow rh = 98$. Aise do numbers jinka sum $21$ aur product $98$ ho, woh $7$ aur $14$ hain. Kyunki $r < h$, isliye $r = 7\\text{ cm}$ aur $h = 14\\text{ cm}$. Volume $= \\pi r^2 h = \\frac{22}{7} \\times 7 \\times 7 \\times 14 = 2156\\text{ cm}^3$.",
+    "trick": "Cylinder formula: $\\text{Volume} = \\frac{CSA \\times r}{2}$. $r = 7$ milte hi $\\frac{616 \\times 7}{2} = 308 \\times 7 = 2156\\text{ cm}^3$."
+  },
+  {
+    "id": "cds-2025-2-q63",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "$ABC$ is a triangle right-angled at $B$. $P$ is the midpoint of $AB$ and $Q$ is the midpoint of $BC$. Consider the following:\nI. $AQ = \\sqrt{73}$ units\nII. $CP = \\sqrt{52}$ units\nWhich of the above is/are necessary to determine the area of the triangle?",
+    "q_hi": "$ABC$ एक त्रिभुज है, जिसका समकोण $B$ है। $AB$ का मध्यबिन्दु $P$ है तथा $BC$ का मध्यबिन्दु $Q$ है। निम्नलिखित पर विचार कीजिए :\nI. $AQ = \\sqrt{73}$ इकाई\nII. $CP = \\sqrt{52}$ इकाई\nत्रिभुज के क्षेत्रफल के निर्धारण के लिए उपर्युक्त में से कौन-सा/से आवश्यक है/हैं?",
+    "options": ["I only", "II only", "Both I and II", "More information is required"],
+    "answer": 2,
+    "solution": "Maan lo $AB = 2a$ aur $BC = 2b$, toh Area $= 2ab$. Statement I se $4a^2 + b^2 = 73$ aur Statement II se $a^2 + 4b^2 = 52$. Kisi ek se unique $(a, b)$ nahi milta, par dono ko solve karne par $a^2 = 16$ ($a = 4$) aur $b^2 = 9$ ($b = 3$) milta hai, jisse Area $= 24$ sq units nikal aata hai. Dono statements zaroori hain.",
+    "trick": "Do unknown sides ($a, b$) hain, isliye $4a^2 + b^2$ aur $a^2 + 4b^2$ dono equations milakar hi unique Area nikalta hai $\\Rightarrow$ Both I and II."
+  },
+  {
+    "id": "cds-2025-2-q64",
+    "chapter": "Mensuration 3D",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The length, breadth and height of a cuboid are consecutive integers. If the volume of the cuboid is $336$ cubic units, then what is the total surface area of the cuboid?",
+    "q_hi": "किसी घनाभ की लंबाई, चौड़ाई व ऊँचाई क्रमागत पूर्णांक हैं। यदि घनाभ का आयतन $336$ घन इकाई है, तो घनाभ का कुल पृष्ठीय क्षेत्रफल क्या है?",
+    "options": [
+      "$288$ square units",
+      "$292$ square units",
+      "$296$ square units",
+      "Cannot be determined due to insufficient data"
+    ],
+    "answer": 1,
+    "solution": "Teen lagatar purnank jinka gunanfal $336$ ho: $6 \\times 7 \\times 8 = 336$. Total Surface Area $= 2(lb + bh + hl) = 2(42 + 56 + 48) = 2 \\times 146 = 292$ square units.",
+    "trick": "$7^3 = 343$ ke paas hai $336$, isliye sides turant $6, 7, 8$ pakdein $\\Rightarrow TSA = 2(42 + 56 + 48) = 292$."
+  },
+  {
+    "id": "cds-2025-2-q65",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "In a circle of radius $14\\text{ cm}$, $APB$ is a minor arc and $P$ is the midpoint of that arc. Let $C$ be the midpoint of chord $AB$ and $PC = 7\\text{ cm}$. What is the length of chord $AP$?",
+    "q_hi": "$14\\text{ cm}$ त्रिज्या वाले किसी वृत्त में $APB$ छोटा चाप है तथा $P$ उस चाप का मध्यबिन्दु है। मान लीजिए $C$, जीवा $AB$ का मध्यबिन्दु है तथा $PC = 7\\text{ cm}$ है। जीवा $AP$ की लंबाई क्या है?",
+    "options": ["$3.5\\text{ cm}$", "$7\\text{ cm}$", "$10.5\\text{ cm}$", "$14\\text{ cm}$"],
+    "answer": 3,
+    "solution": "Kendra $O$ se $OP = 14\\text{ cm}$ aur $OP \\perp AB$ ($C$ par). Diya hai $PC = 7\\text{ cm}$, isliye $OC = 14 - 7 = 7\\text{ cm}$. Right $\\triangle OCA$ mein $AC^2 = 14^2 - 7^2 = 147$. Right $\\triangle PCA$ mein $AP = \\sqrt{AC^2 + PC^2} = \\sqrt{147 + 49} = \\sqrt{196} = 14\\text{ cm}$.",
+    "trick": "Direct circle property: $AP^2 = \\text{Diameter} \\times PC = 28 \\times 7 = 196 \\Rightarrow AP = 14\\text{ cm}$."
+  },
+  {
+    "id": "cds-2025-2-q66",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two poles of heights $10\\text{ m}$ and $15\\text{ m}$ are $25\\text{ m}$ apart. What is the height of the point of intersection of the lines joining the tip of each pole to the foot of the other pole?",
+    "q_hi": "$10\\text{ m}$ और $15\\text{ m}$ ऊँचाई के दो खंभे एक-दूसरे से $25\\text{ m}$ की दूरी पर हैं। प्रत्येक खंभे के शीर्ष को दूसरे खंभे के पाद से मिलाने वाली रेखाओं के प्रतिच्छेदन बिंदु की ऊँचाई क्या है?",
+    "options": ["$4.8\\text{ m}$", "$5\\text{ m}$", "$6\\text{ m}$", "$6.4\\text{ m}$"],
+    "answer": 2,
+    "solution": "Similar triangles property se intersection point ki unchai $h = \\frac{h_1 h_2}{h_1 + h_2}$ hoti hai (yeh khambhon ke beech ki doori par nirbhar nahi karti). Isliye $h = \\frac{10 \\times 15}{10 + 15} = \\frac{150}{25} = 6\\text{ m}$.",
+    "trick": "Direct formula: $h = \\frac{ab}{a + b} = \\frac{10 \\times 15}{25} = 6\\text{ m}$ ($25\\text{ m}$ sirf distract karne ke liye diya hai)."
+  },
+  {
+    "id": "cds-2025-2-q67",
+    "chapter": "Mensuration 2D",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "$ABC$ is a triangle right angled at $B$. Further, $(AB + BC)$ exceeds $AC$ by $10$ units. If the perimeter of the triangle is $60$ units, then what is the area of the triangle?",
+    "q_hi": "$ABC$ एक त्रिभुज है, जिसका कोण $B$ समकोण है। इसके अलावा, $(AB + BC)$, $AC$ से $10$ इकाई अधिक है। यदि त्रिभुज का परिमाप $60$ इकाई है, तो त्रिभुज का क्षेत्रफल क्या है?",
+    "options": [
+      "$75$ square units",
+      "$100$ square units",
+      "$125$ square units",
+      "$150$ square units"
+    ],
+    "answer": 3,
+    "solution": "Diya hai $(AB + BC) - AC = 10$ aur $(AB + BC) + AC = 60$. Dono ko solve karne par $AB + BC = 35$ aur hypotenuse $AC = 25$. Right triangle mein inradius $r = \\frac{AB + BC - AC}{2} = \\frac{10}{2} = 5$ aur semi-perimeter $s = \\frac{60}{2} = 30$. Area $= r \\times s = 5 \\times 30 = 150$ square units.",
+    "trick": "Golden shortcut: Right triangle mein $\\text{Area} = r \\times s = \\frac{10}{2} \\times \\frac{60}{2} = 5 \\times 30 = 150$ (ya seedhe triplet $15, 20, 25$)."
+  },
+  {
+    "id": "cds-2025-2-q68",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two poles are situated $24\\text{ m}$ apart and their heights differ by $10\\text{ m}$. What is the distance between their tips?",
+    "q_hi": "दो खंभे एक-दूसरे से $24\\text{ m}$ की दूरी पर स्थित हैं और उनकी ऊँचाइयों का अंतर $10\\text{ m}$ है। उनके शीर्षों के बीच की दूरी क्या है?",
+    "options": [
+      "$25\\text{ m}$",
+      "$26\\text{ m}$",
+      "$30\\text{ m}$",
+      "Cannot be determined due to insufficient data"
+    ],
+    "answer": 1,
+    "solution": "Khambhon ke beech ki kshaitij doori $= 24\\text{ m}$ aur unchai ka antar $= 10\\text{ m}$. Pythagoras se tips ke beech ki doori $= \\sqrt{24^2 + 10^2} = \\sqrt{576 + 100} = \\sqrt{676} = 26\\text{ m}$.",
+    "trick": "Pythagorean triplet $(5, 12, 13) \\times 2 = (10, 24, 26) \\Rightarrow 26\\text{ m}$."
+  },
+  {
+    "id": "cds-2025-2-q69",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $X$, $Y$ and $Z$ be the midpoints of the sides $BC$, $CA$ and $AB$ of a triangle $ABC$ respectively. Consider the following statements:\nI. The quadrilateral $AZXY$ is a parallelogram.\nII. The area of the quadrilateral $AZXY$ is half of the area of the triangle $ABC$.\nWhich of the statements given above is/are correct?",
+    "q_hi": "मान लीजिए $X$, $Y$ और $Z$ क्रमशः त्रिभुज $ABC$ की भुजाओं $BC$, $CA$ और $AB$ के मध्यबिंदु हैं। निम्नलिखित कथनों पर विचार कीजिए :\nI. चतुर्भुज $AZXY$ एक समांतर चतुर्भुज है।\nII. चतुर्भुज $AZXY$ का क्षेत्रफल त्रिभुज $ABC$ के क्षेत्रफल का आधा है।\nउपर्युक्त कथनों में से कौन-सा/से सही है/हैं?",
+    "options": ["I only", "II only", "Both I and II", "Neither I nor II"],
+    "answer": 2,
+    "solution": "Midpoint Theorem se $ZX \\parallel AY$ ($ZX = AY$) aur $XY \\parallel AZ$ ($XY = AZ$), isliye $AZXY$ ek parallelogram hai (Statement I Sahi). Midpoints jodne se $\\triangle ABC$ chaar barabar area wale triangles mein bant-ta hai, aur $AZXY$ mein unmein se $2$ triangles ($\\triangle AYZ + \\triangle XYZ$) aate hain, isliye $\\text{Area}(AZXY) = \\frac{1}{2}\\text{Area}(\\triangle ABC)$ (Statement II Sahi).",
+    "trick": "Medial triangle rule: $4$ equal parts mein se $2$ parts milkar parallelogram $AZXY$ banate hain $\\Rightarrow$ Both I and II."
+  },
+  {
+    "id": "cds-2025-2-q70",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Consider the following angles:\nI. $4^\\circ$\nII. $5^\\circ$\nIII. $6^\\circ$\nIV. $8^\\circ$\nHow many of the above can be the exterior angle of a regular polygon?",
+    "q_hi": "निम्नलिखित कोणों पर विचार कीजिए :\nI. $4^\\circ$\nII. $5^\\circ$\nIII. $6^\\circ$\nIV. $8^\\circ$\nउपर्युक्त में से कितने किसी सम बहुभुज के बाह्य कोण हो सकते हैं?",
+    "options": ["One", "Two", "Three", "All four"],
+    "answer": 3,
+    "solution": "Regular polygon ka har exterior angle $\\frac{360^\\circ}{n}$ hota hai, matlab angle ko $360^\\circ$ ko poora divide karna chahiye. Check karein: $360/4 = 90$, $360/5 = 72$, $360/6 = 60$, aur $360/8 = 45$ — chaaron integer hain. Isliye sabhi chaar sambhav hain.",
+    "trick": "Bas check karein ki $360$ kis-kis se poora kat-ta hai: $4, 5, 6, 8$ chaaron $360$ ke factors hain $\\Rightarrow$ All four."
+  },
+  {
+    "id": "cds-2025-2-q81",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: What is the remainder when $x^{2n} - y^{2n} + 1$ is divided by $x^n + y^n$, where $n$ is a natural number?\nStatement-I: $n$ is odd.\nStatement-II: $n$ is even.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: शेषफल क्या है, जब $x^{2n} - y^{2n} + 1$ को $x^n + y^n$ द्वारा विभाजित किया जाता है, जहाँ $n$ एक प्राकृतिक संख्या है?\nकथन-I: $n$ विषम है।\nकथन-II: $n$ सम है।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 3,
+    "solution": "Har natural number $n$ ke liye $x^{2n} - y^{2n} = (x^n - y^n)(x^n + y^n)$ hamesha $(x^n + y^n)$ se poora divisible hota hai. Isliye $x^{2n} - y^{2n} + 1$ ko $(x^n + y^n)$ se bhaag dene par remainder hamesha $1$ aayega—chahe $n$ odd ho ya even. Kisi bhi statement ki zaroorat nahi hai.",
+    "trick": "$a^2 - b^2$ hamesha $(a + b)$ se kat-ta hai, isliye $+1$ hamesha remainder bachega $\\Rightarrow$ Option (d)."
+  },
+  {
+    "id": "cds-2025-2-q82",
+    "chapter": "Number System",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: The product of a natural number $N$ and a number $M$ is $252$, where $M$ is formed by reversing the digits of $N$. What is the number $N$?\nStatement-I: $N + M = 33$\nStatement-II: $N > M$",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: एक प्राकृतिक संख्या $N$ और संख्या $M$ का गुणनफल $252$ है, जहाँ $M$, $N$ के अंकों को विपरीत क्रम में लिखकर निर्मित किया जाता है। संख्या $N$ क्या है?\nकथन-I: $N + M = 33$\nकथन-II: $N > M$",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 0,
+    "solution": "$N \\times M = 252$ ko satisfy karne wala ekmatra digit-reversal pair $\\{12, 21\\}$ hai ($12 \\times 21 = 252$). Statement I ($N + M = 33$) se pata nahi chalta ki $N = 12$ hai ya $21$ (insufficient). Statement II ($N > M$) se turant fix ho jata hai ki $N = 21$ (sufficient). Isliye keval Statement II akela kaafi hai.",
+    "trick": "$252 = 12 \\times 21$ unique pair hai; $N + M = 33$ se $12$ ya $21$ fix nahi hota, lekin $N > M$ se seedhe $N = 21$ lock ho jata hai $\\Rightarrow$ Option (a)."
+  },
+  {
+    "id": "cds-2025-2-q83",
+    "chapter": "Number System",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: The last digit in the expansion of $(54D)^{100}$ is $1$. What is the value of digit $D$?\nStatement-I: $D > 5$\nStatement-II: $D$ is a multiple of $3$.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: संख्या $(54D)^{100}$ के प्रसार में अंतिम अंक $1$ है। अंक $D$ का मान क्या है?\nकथन-I: $D > 5$\nकथन-II: $D$, $3$ का एक गुणज है।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 2,
+    "solution": "Power $100$ multiple of $4$ hai, isliye $D^{100}$ ka unit digit $1$ tabhi hoga jab $D \\in \\{1, 3, 7, 9\\}$. Statement I ($D > 5$) se $D \\in \\{7, 9\\}$ (unique nahi). Statement II ($3$ ka multiple) se $D \\in \\{3, 9\\}$ (unique nahi). Dono ko milane par unique answer $D = 9$ milta hai.",
+    "trick": "$D \\in \\{1, 3, 7, 9\\}$ mein I deta hai $\\{7, 9\\}$ aur II deta hai $\\{3, 9\\}$ $\\Rightarrow$ intersection $9$ dono ko milakar hi milega (Option c)."
+  },
+  {
+    "id": "cds-2025-2-q84",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: In a triangle $ABC$, $\\angle A = \\angle B - \\angle C$. Is angle $A$ acute?\nStatement-I: $ABC$ is not an obtuse-angled triangle.\nStatement-II: Angle $C$ is acute.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: त्रिभुज $ABC$ में $\\angle A = \\angle B - \\angle C$ है। क्या कोण $A$ न्यून है?\nकथन-I: $ABC$ एक अधिककोणी त्रिभुज नहीं है।\nकथन-II: कोण $C$ न्यून है।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 3,
+    "solution": "Diya hai $\\angle A = \\angle B - \\angle C \\Rightarrow \\angle A + \\angle C = \\angle B$. Tribhuj mein $\\angle A + \\angle B + \\angle C = 180^\\circ \\Rightarrow 2\\angle B = 180^\\circ \\Rightarrow \\angle B = 90^\\circ$. Kyunki $\\angle B$ samkon hai, $\\angle A$ aur $\\angle C$ hamesha acute ($< 90^\\circ$) honge. Kisi bhi statement ki zaroorat nahi hai.",
+    "trick": "$\\angle A + \\angle C = \\angle B$ ka matlab seedhe $\\angle B = 90^\\circ$, isliye $\\angle A$ pakka acute hai $\\Rightarrow$ Option (d)."
+  },
+  {
+    "id": "cds-2025-2-q87",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: $AB$ and $CD$ are chords of a circle intersecting at $P$. If $AP \\times PB = 48$ square units, then what is $CP \\times PD$ equal to?\nStatement-I: $AP = 8$ units\nStatement-II: $CP = 10$ units",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: $AB$ और $CD$ एक वृत्त की जीवा हैं, जो $P$ पर प्रतिच्छेदी हैं। यदि $AP \\times PB = 48$ वर्ग इकाई है, तो $CP \\times PD$ किसके बराबर है?\nकथन-I: $AP = 8$ इकाई\nकथन-II: $CP = 10$ इकाई",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 3,
+    "solution": "Intersecting Chords Theorem ke anusaar $AP \\times PB = CP \\times PD$ hamesha barabar hota hai. Isliye $CP \\times PD = 48$ square units bina kisi statement ke seedha mil jata hai.",
+    "trick": "Direct theorem $AP \\cdot PB = CP \\cdot PD = 48 \\Rightarrow$ Option (d) without using any statement."
+  },
+  {
+    "id": "cds-2025-2-q88",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: In a quadrilateral $ABCD$, $AB = 6$ units, $BC = 18$ units, $CD = 6$ units, $DA = 9$ units. What is the length of diagonal $BD$?\nStatement-I: The length of $BD$ is an integer greater than $13$.\nStatement-II: The length of $BD$ is an even integer.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: एक चतुर्भुज $ABCD$ में $AB = 6$ इकाई, $BC = 18$ इकाई, $CD = 6$ इकाई, $DA = 9$ इकाई है। विकर्ण $BD$ की लंबाई क्या है?\nकथन-I: $BD$ की लंबाई $13$ से बड़ा एक पूर्णांक है।\nकथन-II: $BD$ की लंबाई एक सम पूर्णांक है।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 1,
+    "solution": "Triangle Inequality se: $\\triangle ABD$ mein $9 - 6 < BD < 9 + 6 \\Rightarrow 3 < BD < 15$, aur $\\triangle BCD$ mein $18 - 6 < BD < 18 + 6 \\Rightarrow 12 < BD < 24$. Dono ko milane par $12 < BD < 15$ (yani sambhav integers sirf $13$ aur $14$ hain). Statement I ($> 13$) akela $BD = 14$ fix karta hai, aur Statement II (even integer) bhi akela $BD = 14$ fix karta hai. Isliye dono mein se koi bhi ek statement akela kaafi hai.",
+    "trick": "Range $12 < BD < 15$ mein sirf $13, 14$ integers hain — dono statements akele-akele $14$ lock kar dete hain $\\Rightarrow$ Option (b)."
+  }
+]
