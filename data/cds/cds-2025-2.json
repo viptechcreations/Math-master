@@ -854,3 +854,125 @@
     "trick": "Range $12 < BD < 15$ mein sirf $13, 14$ integers hain — dono statements akele-akele $14$ lock kar dete hain $\\Rightarrow$ Option (b)."
   }
 ]
+[
+  {
+    "id": "cds-2025-2-q91",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Which measure of central tendency is least affected by the presence of extreme observations in the data?",
+    "q_hi": "आँकड़ों में चरम प्रेक्षणों (extreme observations) की उपस्थिति से केंद्रीय प्रवृत्ति का कौन-सा माप सबसे कम प्रभावित होता है?",
+    "options": ["Arithmetic mean", "Harmonic mean", "Geometric mean", "Median"],
+    "answer": 3,
+    "solution": "Arithmetic Mean, Geometric Mean aur Harmonic Mean teeno data ki har ek value par depend karte hain, isliye extreme values (outliers) inhe turant badal deti hain. Median sirf beech ki position (middle value) par depend karta hai, isliye extreme observations se sabse kam prabhavit hota hai.",
+    "trick": "Yaad rakhein: Extreme values/outliers ka sabse kam asar hamesha Median (aur Mode) par padta hai."
+  },
+  {
+    "id": "cds-2025-2-q92",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "To find the average ratio like price/unit, work done/hour, kilometre/hour under certain conditions, the suitable measure of central tendency applicable is:",
+    "q_hi": "कुछ विशेष परिस्थितियों में औसत अनुपात जैसे मूल्य/इकाई, किया गया कार्य/घंटा, किलोमीटर/घंटा ज्ञात करने के लिए केंद्रीय प्रवृत्ति का कौन-सा उपयुक्त माप लागू होता है?",
+    "options": ["arithmetic mean", "geometric mean", "harmonic mean", "mode"],
+    "answer": 2,
+    "solution": "Jab rate ya ratio (jaise speed $\\text{km/hr}$, $\\text{work/hr}$, ya $\\text{price/unit}$) ka average nikalna ho aur numerator constant ho (jaise equal distance par average speed $= \\frac{2xy}{x+y}$), tab Harmonic Mean sabse upyukt maap hota hai.",
+    "trick": "Speed/rate averages ($\\text{km/hr}$, $\\text{work/hr}$) = Harmonic Mean; Growth/percentage rates = Geometric Mean."
+  },
+  {
+    "id": "cds-2025-2-q93",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The frequency distribution of marks of $100$ candidates in a particular examination is as follows: More than $10$ ($100$), More than $20$ ($75$), More than $30$ ($60$), More than $40$ ($40$). What are the average marks of the candidates?",
+    "q_hi": "एक विशेष परीक्षा में $100$ अभ्यर्थियों के अंकों का बारंबारता बंटन इस प्रकार है: $10$ से अधिक ($100$), $20$ से अधिक ($75$), $30$ से अधिक ($60$), $40$ से अधिक ($40$)। अभ्यर्थियों के औसत अंक क्या हैं?",
+    "options": ["$20.5$", "$22.5$", "$30.5$", "$32.5$"],
+    "answer": 3,
+    "solution": "'More than' cumulative frequency ko class intervals mein badlein: $10\\text{--}20$ ($f = 100 - 75 = 25$, midpoint $x = 15$), $20\\text{--}30$ ($f = 75 - 60 = 15$, $x = 25$), $30\\text{--}40$ ($f = 60 - 40 = 20$, $x = 35$), $40\\text{--}50$ ($f = 40$, $x = 45$). Ab $\\sum fx = 25(15) + 15(25) + 20(35) + 40(45) = 375 + 375 + 700 + 1800 = 3250$. Average $= \\frac{3250}{100} = 32.5$.",
+    "trick": "Frequencies $(25, 15, 20, 40)$ ko $5$ se divide karke chhota ratio $(5, 3, 4, 8)$ (sum $= 20$) banayein: $\\frac{5(15)+3(25)+4(35)+8(45)}{20} = \\frac{650}{20} = 32.5$."
+  },
+  {
+    "id": "cds-2025-2-q94",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The arithmetic mean of $200$ observations is $60$. If $5$ is multiplied to each observation, then what will be the new arithmetic mean?",
+    "q_hi": "$200$ प्रेक्षणों का समांतर माध्य $60$ है। यदि प्रत्येक प्रेक्षण को $5$ से गुणा किया जाए, तो नया समांतर माध्य क्या होगा?",
+    "options": ["$500$", "$300$", "$60$", "$40$"],
+    "answer": 1,
+    "solution": "Arithmetic Mean ki scale property ke anusaar agar har observation ko kisi constant $k$ se multiply kiya jaye, toh mean bhi $k$ se multiply ho jata hai. Isliye naya mean $= 60 \\times 5 = 300$.",
+    "trick": "Direct mental math: $60 \\times 5 = 300$ (observations ki sankhya $200$ ka koi use nahi)."
+  },
+  {
+    "id": "cds-2025-2-q95",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A distribution consists of $3$ components with frequencies $45$, $40$ and $55$ having their means $2$, $2.5$ and $2$ respectively. What is the mean of the combined distribution?",
+    "q_hi": "एक बंटन में $3$ घटक हैं जिनकी बारंबारताएँ $45$, $40$ और $55$ हैं तथा उनके माध्य क्रमशः $2$, $2.5$ और $2$ हैं। संयुक्त बंटन का माध्य क्या है?",
+    "options": ["$2.14$", "$2.25$", "$2.37$", "$2.50$"],
+    "answer": 0,
+    "solution": "Combined Mean $= \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2 + n_3\\bar{x}_3}{n_1 + n_2 + n_3} = \\frac{45(2) + 40(2.5) + 55(2)}{45 + 40 + 55} = \\frac{90 + 100 + 110}{140} = \\frac{300}{140} = \\frac{15}{7} \\approx 2.14$.",
+    "trick": "Assumed mean $2$ lein: sirf $40$ observations par $+0.5$ extra hai $= +20$. Total $N = 140 \\Rightarrow 2 + \\frac{20}{140} = 2 + \\frac{1}{7} \\approx 2.14$."
+  },
+  {
+    "id": "cds-2025-2-q96",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Which one of the following is a positional average?",
+    "q_hi": "निम्नलिखित में से कौन-सा एक स्थिति संबंधी माध्य (positional average) है?",
+    "options": ["Arithmetic mean", "Median", "Mode", "Geometric mean"],
+    "answer": 1,
+    "solution": "Median (maadhyika) ko positional average kaha jata hai kyunki yeh ordered data mein middle position (50th percentile) ke aadhar par nikalta hai, jabki Arithmetic Mean aur Geometric Mean mathematical averages hain.",
+    "trick": "UPSC/NCERT standard classification: Mathematical average = AM, GM, HM; Positional average = Median."
+  },
+  {
+    "id": "cds-2025-2-q97",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The following data represent the distance covered (in metres) by two groups of athletic children: $0\\text{--}5$ (Group 1: $u$, Group 2: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$). It is known that the median distance in the first group is $20.8\\text{ m}$ while the mean distance in the second group is $17.3\\text{ m}$. What is the value of $u$?",
+    "q_hi": "निम्नलिखित आँकड़े खिलाड़ी बच्चों के दो समूहों द्वारा तय की गई दूरी (मीटर में) को निरूपित करते हैं: $0\\text{--}5$ (पहला समूह: $u$, दूसरा समूह: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$)। पहले समूह में माध्यिका दूरी $20.8\\text{ m}$ है जबकि दूसरे समूह में माध्य दूरी $17.3\\text{ m}$ है। $u$ का मान क्या है?",
+    "options": ["$1$", "$2$", "$3$", "$4$"],
+    "answer": 2,
+    "solution": "First Group mein median $20.8$ class $20\\text{--}25$ ($L = 20, h = 5, f = 75$) mein hai. Kul $N_1 = 160 + u + v$ aur $cf = 63 + u + v$. Formula se: $20.8 = 20 + \\frac{\\frac{160+u+v}{2} - (63+u+v)}{75} \\times 5 \\Rightarrow 0.8 = \\frac{17 - (u+v)/2}{15} \\Rightarrow 12 = 17 - \\frac{u+v}{2} \\Rightarrow u + v = 10$. Second Group mein $N_2 = 148 + 3u + 2v$ aur $\\sum fx = 2820 + 7.5u + 15v$. Mean $= 17.3$ rakhne par: $2820 + 7.5u + 15v = 17.3(148 + 3u + 2v) \\Rightarrow 44.4u + 19.6v = 259.6$. Isme $v = 10 - u$ rakhne par $24.8u = 63.6 \\Rightarrow u \\approx 2.56$, jiska nearest integer $3$ hai.",
+    "trick": "Median se turant $u + v = 10$ lock karein, fir mean equation mein $v = 10 - u$ daalte hi $u \\approx 2.56 \\to 3$ mil jata hai."
+  },
+  {
+    "id": "cds-2025-2-q98",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "The following data represent the distance covered (in metres) by two groups of athletic children: $0\\text{--}5$ (Group 1: $u$, Group 2: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$). It is known that the median distance in the first group is $20.8\\text{ m}$ while the mean distance in the second group is $17.3\\text{ m}$. What is the value of $v$?",
+    "q_hi": "निम्नलिखित आँकड़े खिलाड़ी बच्चों के दो समूहों द्वारा तय की गई दूरी (मीटर में) को निरूपित करते हैं: $0\\text{--}5$ (पहला समूह: $u$, दूसरा समूह: $3u$), $5\\text{--}10$ ($v$, $2v$), $10\\text{--}15$ ($11$, $40$), $15\\text{--}20$ ($52$, $50$), $20\\text{--}25$ ($75$, $30$), $25\\text{--}30$ ($22$, $28$)। पहले समूह में माध्यिका दूरी $20.8\\text{ m}$ है जबकि दूसरे समूह में माध्य दूरी $17.3\\text{ m}$ है। $v$ का मान क्या है?",
+    "options": ["$5$", "$6$", "$7$", "$8$"],
+    "answer": 2,
+    "solution": "Pichle calculation se $u + v = 10$ aur $u = 3$ mila. Isliye $v = 10 - 3 = 7$.",
+    "trick": "$u + v = 10$ aur $u = 3$ se seedha $v = 7$."
+  },
+  {
+    "id": "cds-2025-2-q99",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Consider the following distribution having median value $24$: Marks Less than $10$ ($5$), Less than $20$ ($30$), Less than $30$ ($30 + k$), Less than $40$ ($48 + k$), Less than $50$ ($55 + k$). What is the value of $k$?",
+    "q_hi": "निम्नलिखित बंटन, जिसका माध्यिका मान $24$ है, पर विचार कीजिए: $10$ से कम ($5$), $20$ से कम ($30$), $30$ से कम ($30 + k$), $40$ से कम ($48 + k$), $50$ से कम ($55 + k$)। $k$ का मान क्या है?",
+    "options": ["$20$", "$22$", "$25$", "$30$"],
+    "answer": 2,
+    "solution": "Class frequencies: $0\\text{--}10$ ($5$), $10\\text{--}20$ ($25$), $20\\text{--}30$ ($k$), $30\\text{--}40$ ($18$), $40\\text{--}50$ ($7$). Median $= 24$ class $20\\text{--}30$ ($L = 20, h = 10, f = k, cf = 30$) mein hai, aur kul $N = 55 + k$. Formula se: $24 = 20 + \\frac{\\frac{55+k}{2} - 30}{k} \\times 10 \\Rightarrow \\frac{4}{10} = \\frac{k - 5}{2k} \\Rightarrow 0.8k = k - 5 \\Rightarrow 0.2k = 5 \\Rightarrow k = 25$.",
+    "trick": "Median $24$ class $20\\text{--}30$ ka $40\\%$ ($\\frac{4}{10}$) hissa hai $\\Rightarrow \\frac{k - 5}{2k} = \\frac{2}{5} \\Rightarrow 5k - 25 = 4k \\Rightarrow k = 25$."
+  },
+  {
+    "id": "cds-2025-2-q100",
+    "chapter": "Statistics & DI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Consider the following distribution having median value $24$: Marks Less than $10$ ($5$), Less than $20$ ($30$), Less than $30$ ($30 + k$), Less than $40$ ($48 + k$), Less than $50$ ($55 + k$). What is the mean of the distribution?",
+    "q_hi": "निम्नलिखित बंटन, जिसका माध्यिका मान $24$ है, पर विचार कीजिए: $10$ से कम ($5$), $20$ से कम ($30$), $30$ से कम ($30 + k$), $40$ से कम ($48 + k$), $50$ से कम ($55 + k$)। बंटन का माध्य क्या है?",
+    "options": ["$21.625$", "$22.225$", "$23.225$", "$24.625$"],
+    "answer": 3,
+    "solution": "$k = 25$ rakhne par total $N = 55 + 25 = 80$, aur class frequencies $(5, 25, 25, 18, 7)$ ke saath midpoints $(5, 15, 25, 35, 45)$ hain. $\\sum fx = 5(5) + 25(15) + 25(25) + 18(35) + 7(45) = 25 + 375 + 625 + 630 + 315 = 1970$. Mean $= \\frac{1970}{80} = 24.625$.",
+    "trick": "Assumed mean $25$ lein: deviations $(-20, -10, 0, +10, +20)$ se $\\sum fd = -100 - 250 + 0 + 180 + 140 = -30 \\Rightarrow 25 - \\frac{30}{80} = 25 - 0.375 = 24.625$."
+  }
+]
