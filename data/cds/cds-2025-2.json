@@ -976,3 +976,232 @@
     "trick": "Assumed mean $25$ lein: deviations $(-20, -10, 0, +10, +20)$ se $\\sum fd = -100 - 250 + 0 + 180 + 140 = -30 \\Rightarrow 25 - \\frac{30}{80} = 25 - 0.375 = 24.625$."
   }
 ]
+[
+  {
+    "id": "cds-2025-2-q48",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$. What is $\\tan\\theta$ equal to?",
+    "q_hi": "मान लीजिए $\\frac{1 + \\sin\\theta}{\\cos\\theta} = p + \\sqrt{p^2 + 1}$ है। $\\tan\\theta$ किसके बराबर है?",
+    "options": [
+      "$p$",
+      "$\\sqrt{p^2 + 1}$",
+      "$\\frac{1}{\\sqrt{p^2 + 1}}$",
+      "$\\frac{p}{\\sqrt{p^2 + 1}}$"
+    ],
+    "answer": 0,
+    "solution": "Diya hai $\\sec\\theta + \\tan\\theta = \\sqrt{p^2 + 1} + p$. Reciprocal lene par $\\sec\\theta - \\tan\\theta = \\frac{1}{\\sqrt{p^2 + 1} + p} = \\sqrt{p^2 + 1} - p$. Pehli equation mein se doosri ghatane par $2\\tan\\theta = 2p \\Rightarrow \\tan\\theta = p$.",
+    "trick": "$\\sec^2\\theta - \\tan^2\\theta = 1$ aur $(\\sqrt{p^2 + 1})^2 - p^2 = 1$ ko seedha compare karein $\\Rightarrow \\tan\\theta = p$."
+  },
+  {
+    "id": "cds-2025-2-q49",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\sin\\theta + \\cos\\theta = p$ and $\\sec\\theta + \\csc\\theta = q$, where $p \\neq 1$. What is the relation between $p$ and $q$?",
+    "q_hi": "मान लीजिए $\\sin\\theta + \\cos\\theta = p$ तथा $\\sec\\theta + \\csc\\theta = q$, जहाँ $p \\neq 1$ है। $p$ व $q$ में क्या संबंध है?",
+    "options": [
+      "$p = q(p^2 - 1)$",
+      "$2p = q(p^2 - 1)$",
+      "$q = p^2 - 1$",
+      "$2q = p(p^2 - 1)$"
+    ],
+    "answer": 1,
+    "solution": "$p^2 = (\\sin\\theta + \\cos\\theta)^2 = 1 + 2\\sin\\theta\\cos\\theta \\Rightarrow \\sin\\theta\\cos\\theta = \\frac{p^2 - 1}{2}$. Ab $q = \\frac{1}{\\cos\\theta} + \\frac{1}{\\sin\\theta} = \\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta\\cos\\theta} = \\frac{p}{(p^2 - 1)/2} = \\frac{2p}{p^2 - 1} \\Rightarrow 2p = q(p^2 - 1)$.",
+    "trick": "$\\theta = 45^\\circ$ put karein: $p = \\sqrt{2}$ aur $q = 2\\sqrt{2}$. Option (b): $2\\sqrt{2} = 2\\sqrt{2}(2 - 1)$ turant match hota hai."
+  },
+  {
+    "id": "cds-2025-2-q50",
+    "chapter": "Trigonometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Let $\\sin\\theta + \\cos\\theta = p$ and $\\sec\\theta + \\csc\\theta = q$, where $p \\neq 1$. What is $\\tan\\theta + \\cot\\theta$ equal to?",
+    "q_hi": "मान लीजिए $\\sin\\theta + \\cos\\theta = p$ तथा $\\sec\\theta + \\csc\\theta = q$, जहाँ $p \\neq 1$ है। $\\tan\\theta + \\cot\\theta$ किसके बराबर है?",
+    "options": ["$\\frac{p}{q}$", "$\\frac{q}{p}$", "$\\frac{2p}{q}$", "$\\frac{2q}{p}$"],
+    "answer": 1,
+    "solution": "Hum jaante hain $q = \\frac{\\sin\\theta + \\cos\\theta}{\\sin\\theta\\cos\\theta} = \\frac{p}{\\sin\\theta\\cos\\theta} \\Rightarrow \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{q}{p}$. Aur $\\tan\\theta + \\cot\\theta = \\frac{\\sin\\theta}{\\cos\\theta} + \\frac{\\cos\\theta}{\\sin\\theta} = \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{q}{p}$.",
+    "trick": "$\\theta = 45^\\circ$ par $p = \\sqrt{2}, q = 2\\sqrt{2}$ aur $\\tan 45^\\circ + \\cot 45^\\circ = 2 = \\frac{q}{p}$."
+  },
+  {
+    "id": "cds-2025-2-q51",
+    "chapter": "Time, Speed & Distance",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two trains $X$ and $Y$ are travelling in the same direction at $100\\text{ km/hr}$ and $60\\text{ km/hr}$ respectively. Train $X$ crosses a man in train $Y$ in $9\\text{ seconds}$. What is the length of train $X$?",
+    "q_hi": "दो रेलगाड़ियाँ $X$ तथा $Y$ क्रमशः $100\\text{ km/hr}$ व $60\\text{ km/hr}$ की गति से एक ही दिशा में गतिमान हैं। रेलगाड़ी $Y$ में बैठे हुए एक व्यक्ति को रेलगाड़ी $X$, $9\\text{ सेकंड}$ में पार करती है। रेलगाड़ी $X$ की लंबाई क्या है?",
+    "options": ["$80\\text{ m}$", "$100\\text{ m}$", "$120\\text{ m}$", "$150\\text{ m}$"],
+    "answer": 1,
+    "solution": "Same direction mein relative speed $= 100 - 60 = 40\\text{ km/hr} = 40 \\times \\frac{5}{18} = \\frac{100}{9}\\text{ m/s}$. Vyakti ko paar karne mein tay doori train $X$ ki lambai hogi: $L = \\frac{100}{9} \\times 9 = 100\\text{ m}$.",
+    "trick": "Direct mental math: $40 \\times \\frac{5}{18} \\times 9 = 40 \\times \\frac{5}{2} = 100\\text{ m}$."
+  },
+  {
+    "id": "cds-2025-2-q52",
+    "chapter": "Time, Speed & Distance",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two persons $X$ and $Y$ leave place $P$ for place $Q$ at $7:00\\text{ a.m.}$ and $7:10\\text{ a.m.}$ respectively along the same path. $X$ walks at a speed of $4.8\\text{ km/hr}$ and $Y$ walks at a speed of $6\\text{ km/hr}$. How many kilometres from place $P$ will $X$ meet $Y$?",
+    "q_hi": "दो व्यक्ति $X$ तथा $Y$ एक ही मार्ग पर किसी स्थान $P$ से स्थान $Q$ के लिए क्रमशः पूर्वाह्न $7:00$ बजे तथा पूर्वाह्न $7:10$ बजे निकलते हैं। $X$, $4.8\\text{ km/hr}$ तथा $Y$, $6\\text{ km/hr}$ की गति से चलता है। स्थान $P$ से कितने किलोमीटर की दूरी पर $X$, $Y$ से मिलेगा?",
+    "options": ["$3\\text{ km}$", "$3.5\\text{ km}$", "$4\\text{ km}$", "$4.5\\text{ km}$"],
+    "answer": 2,
+    "solution": "$10\\text{ min}$ ($\\frac{1}{6}\\text{ hr}$) mein $X$ ki aage ki doori $= 4.8 \\times \\frac{1}{6} = 0.8\\text{ km}$. Relative speed $= 6 - 4.8 = 1.2\\text{ km/hr}$. Milane ka samay $= \\frac{0.8}{1.2} = \\frac{2}{3}\\text{ hr}$. $P$ se doori $= 6 \\times \\frac{2}{3} = 4\\text{ km}$.",
+    "trick": "Direct formula: $D = \\frac{S_1 \\cdot S_2}{S_2 - S_1} \\times \\Delta t = \\frac{4.8 \\times 6}{1.2} \\times \\frac{1}{6} = 4\\text{ km}$."
+  },
+  {
+    "id": "cds-2025-2-q53",
+    "chapter": "Percentage",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "There are two employees $X$ and $Y$. $X$'s salary is first increased by $12\\%$ and then decreased by $10\\%$, and $Y$'s salary is first increased by $10\\%$ and then decreased by $12\\%$. If their salaries at present are equal, then what was the ratio of initial salary of $X$ to initial salary of $Y$?",
+    "q_hi": "$X$ तथा $Y$ दो कर्मचारी हैं। $X$ का वेतन पहले $12\\%$ बढ़ाया जाता है, तत्पश्चात् $10\\%$ घटाया जाता है तथा $Y$ का वेतन पहले $10\\%$ बढ़ाया जाता है, तत्पश्चात् $12\\%$ घटाया जाता है। यदि दोनों के वर्तमान वेतन समान हैं, तो $X$ व $Y$ के प्रारंभिक वेतनों का अनुपात क्या था?",
+    "options": ["$50 : 53$", "$51 : 53$", "$121 : 126$", "$121 : 125$"],
+    "answer": 2,
+    "solution": "$X$ ka vartaman vetan $= X \\times 1.12 \\times 0.90 = 1.008X$. $Y$ ka vartaman vetan $= Y \\times 1.10 \\times 0.88 = 0.968Y$. Barabar karne par $1.008X = 0.968Y \\Rightarrow \\frac{X}{Y} = \\frac{968}{1008} = \\frac{121}{126}$ ($8$ se kaatne par).",
+    "trick": "$1.10 \\times 0.88$ mein $11 \\times 11 = 121$ factor hai aur $1.12 \\times 0.90$ mein $9$ ka factor ($126$) hai $\\Rightarrow 121 : 126$."
+  },
+  {
+    "id": "cds-2025-2-q54",
+    "chapter": "Mixture & Alligation",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "In a village consisting of $p$ persons, $x\\%$ can read and write. Of the males, only $y\\%$ can read and write. Of the females, only $z\\%$ can read and write. If $x, y > z$, then what is the number of males in the village?",
+    "q_hi": "किसी गाँव में $p$ व्यक्ति हैं, जिनमें से $x\\%$ पढ़ व लिख सकते हैं। पुरुषों में केवल $y\\%$ पढ़ व लिख सकते हैं। महिलाओं में केवल $z\\%$ पढ़ व लिख सकती हैं। यदि $x, y > z$ है, तो गाँव में पुरुषों की संख्या क्या है?",
+    "options": [
+      "$\\frac{p(x - z)}{y - z}$",
+      "$\\frac{p(y - z)}{x - z}$",
+      "$\\frac{px}{y}$",
+      "$\\frac{py}{x}$"
+    ],
+    "answer": 0,
+    "solution": "Maan lo purushon ki sankhya $M$ aur mahilaon ki $(p - M)$ hai. Kul sakshar log: $M \\cdot y\\% + (p - M) \\cdot z\\% = p \\cdot x\\% \\Rightarrow My + pz - Mz = px \\Rightarrow M(y - z) = p(x - z) \\Rightarrow M = \\frac{p(x - z)}{y - z}$.",
+    "trick": "Alligation rule: Males : Females $= (x - z) : (y - x)$. Total parts $= (x - z) + (y - x) = y - z \\Rightarrow \\text{Males} = \\frac{p(x - z)}{y - z}$."
+  },
+  {
+    "id": "cds-2025-2-q55",
+    "chapter": "Mixture & Alligation",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "$X$ and $Y$ are two alloys of copper ($\\text{Cu}$) and zinc ($\\text{Zn}$). Alloy $X$ is prepared by mixing $\\text{Cu}$ and $\\text{Zn}$ in the ratio $5 : 4$, and alloy $Y$ is prepared by mixing $\\text{Cu}$ and $\\text{Zn}$ in the ratio $5 : 13$ respectively. If equal quantities of alloys $X$ and $Y$ are melted to form a third alloy $Z$, then what is the ratio of $\\text{Cu}$ to $\\text{Zn}$ in $Z$?",
+    "q_hi": "$X$ व $Y$ ताँबे ($\\text{Cu}$) व जस्ते ($\\text{Zn}$) की दो मिश्रधातुएँ हैं। मिश्रधातु $X$ को $\\text{Cu}$ व $\\text{Zn}$ को क्रमशः $5 : 4$ के अनुपात में मिलाकर तैयार किया जाता है तथा मिश्रधातु $Y$ को $\\text{Cu}$ व $\\text{Zn}$ को क्रमशः $5 : 13$ के अनुपात में मिलाकर तैयार किया जाता है। यदि मिश्रधातुओं $X$ व $Y$ को समान मात्रा में पिघलाकर एक तीसरी मिश्रधातु $Z$ तैयार की जाती है, तो $Z$ में $\\text{Cu}$ का $\\text{Zn}$ से अनुपात क्या है?",
+    "options": ["$5 : 8$", "$5 : 7$", "$6 : 7$", "$7 : 8$"],
+    "answer": 1,
+    "solution": "Alloy $X$ ka kul bhaag $= 5 + 4 = 9$ aur Alloy $Y$ ka kul bhaag $= 5 + 13 = 18$. Saman matra ($18$ units) banane ke liye $X$ ko $2$ se guna karein: $X = 10 : 8$ aur $Y = 5 : 13$. Milane par $Z$ mein $\\text{Cu} : \\text{Zn} = (10 + 5) : (8 + 13) = 15 : 21 = 5 : 7$.",
+    "trick": "Total equal karo ($9 \\to 18$): $(10, 8) + (5, 13) = 15 : 21 = 5 : 7$."
+  },
+  {
+    "id": "cds-2025-2-q56",
+    "chapter": "Ratio & Proportion",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "Two students $X$ and $Y$ appeared in a test. The score of $X$ is $20$ more than that of $Y$. If the score of $X$ is $75\\%$ of the sum of the scores of $X$ and $Y$, then what is the ratio of score of $X$ to score of $Y$?",
+    "q_hi": "दो विद्यार्थी $X$ व $Y$ किसी परीक्षा में बैठते हैं। $X$ के अंक $Y$ के अंकों से $20$ अधिक हैं। यदि $X$ के अंक, $X$ व $Y$ के अंकों के योग के $75\\%$ हैं, तो $X$ व $Y$ के अंकों का अनुपात क्या है?",
+    "options": ["$5 : 1$", "$4 : 1$", "$3 : 1$", "$3 : 2$"],
+    "answer": 2,
+    "solution": "Diya hai $X = 75\\% \\text{ of } (X + Y) = \\frac{3}{4}(X + Y) \\Rightarrow 4X = 3X + 3Y \\Rightarrow X = 3Y$. Isliye $X : Y = 3 : 1$.",
+    "trick": "'$20$ more' data extra hai! Agar $X$ total ka $75\\%$ hai, toh $Y$ bacha hua $25\\%$ hoga $\\Rightarrow 75 : 25 = 3 : 1$."
+  },
+  {
+    "id": "cds-2025-2-q57",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "If one root of the equation $2x^2 - 5px + 2p^2 = 0$ exceeds the other by $4$, then what is the value of $p$?",
+    "q_hi": "यदि समीकरण $2x^2 - 5px + 2p^2 = 0$ का एक मूल, दूसरे मूल से $4$ अधिक है, तो $p$ का मान क्या है?",
+    "options": ["$\\frac{8}{3}$", "$\\frac{4}{3}$", "$\\frac{2}{3}$", "$\\frac{1}{3}$"],
+    "answer": 0,
+    "solution": "Factorize karne par $2x^2 - 4px - px + 2p^2 = 0 \\Rightarrow (2x - p)(x - 2p) = 0$. Iske roots $2p$ aur $\\frac{p}{2}$ hain. Inka antar $= 2p - \\frac{p}{2} = \\frac{3p}{2} = 4 \\Rightarrow p = \\frac{8}{3}$.",
+    "trick": "Direct roots difference formula: $|\\alpha - \\beta| = \\frac{\\sqrt{D}}{a} = \\frac{\\sqrt{25p^2 - 16p^2}}{2} = \\frac{3p}{2} = 4 \\Rightarrow p = \\frac{8}{3}$."
+  },
+  {
+    "id": "cds-2025-2-q58",
+    "chapter": "SI & CI",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "An amount of ₹$10,000$ is borrowed at $10\\%$ per annum on compound interest for $3$ years, compounded annually, and paid back in $3$ equal annual installments during these years. What is the amount of each installment (approximately)?",
+    "q_hi": "₹$10,000$ की राशि $10\\%$ चक्रवृद्धि ब्याज की वार्षिक दर से $3$ वर्ष के लिए ली जाती है और इन वर्षों में $3$ समान वार्षिक किश्तों में इसका वापस भुगतान किया जाता है। प्रत्येक किश्त की धनराशि (लगभग) कितनी है?",
+    "options": ["₹$4,437$", "₹$4,237$", "₹$4,021$", "₹$3,811$"],
+    "answer": 2,
+    "solution": "$10\\% = \\frac{1}{10}$ ke liye $3$ equal installments ($I$) ka present value formula: $P = I\\left(\\frac{10}{11} + \\frac{100}{121} + \\frac{1000}{1331}\\right) = I \\times \\frac{3310}{1331}$. Isliye $I = \\frac{10000 \\times 1331}{3310} = \\frac{1331000}{331} \\approx ₹4,021$.",
+    "trick": "$10\\%$ par $3$-saal ki CI installment ka standard ratio yaad rakhein: $\\text{Principal} : \\text{Installment} = 3310 : 1331$. Seedhe $\\frac{1331000}{331} \\approx 4021$."
+  },
+  {
+    "id": "cds-2025-2-q59",
+    "chapter": "Algebra",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "What is the solution of the inequalities $5x + 3 < 8x - 9$ and $2x + 20 > 5x + 2$?",
+    "q_hi": "निम्नलिखित असमताओं का हल क्या है? $5x + 3 < 8x - 9$ व $2x + 20 > 5x + 2$",
+    "options": ["$4 < x < 6$", "$3 < x < 5$", "$x < 3$ or $x > 5$", "$x < 4$ or $x > 6$"],
+    "answer": 0,
+    "solution": "Pehli inequality: $5x + 3 < 8x - 9 \\Rightarrow 12 < 3x \\Rightarrow x > 4$. Doosri inequality: $2x + 20 > 5x + 2 \\Rightarrow 18 > 3x \\Rightarrow x < 6$. Dono ko milane par $4 < x < 6$.",
+    "trick": "Direct mental solve: $3x > 12 \\Rightarrow x > 4$, aur $3x < 18 \\Rightarrow x < 6 \\Rightarrow 4 < x < 6$."
+  },
+  {
+    "id": "cds-2025-2-q85",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: In a triangle $ABC$, right-angled at $B$, $AC = 20\\text{ cm}$. What is the circumradius of the triangle?\nStatement-I: $AB = 12\\text{ cm}$\nStatement-II: $BC = 16\\text{ cm}$",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: एक त्रिभुज $ABC$ में, जिसमें $B$ समकोण है, $AC = 20\\text{ cm}$ है। त्रिभुज की परित्रिज्या क्या है?\nकथन-I: $AB = 12\\text{ cm}$\nकथन-II: $BC = 16\\text{ cm}$",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 3,
+    "solution": "Samkon tribhuj (right-angled triangle) ki circumradius (paritrijya) hamesha hypotenuse ki aadhi hoti hai: $R = \\frac{AC}{2} = \\frac{20}{2} = 10\\text{ cm}$. Iske liye kisi bhi statement ki zaroorat nahi hai.",
+    "trick": "Right triangle mein $R = \\frac{\\text{Hypotenuse}}{2} = 10\\text{ cm}$ seedha question se nikal aata hai $\\Rightarrow$ Option (d)."
+  },
+  {
+    "id": "cds-2025-2-q86",
+    "chapter": "Mensuration 2D",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: $ABCD$ is a parallelogram in which $\\angle ABC = 60^\\circ$. If the area of the parallelogram is $7\\sqrt{3}$ square units, then what is the perimeter of the parallelogram?\nStatement-I: The lengths of sides $AB$ and $DA$ are prime numbers.\nStatement-II: The lengths of the sides are natural numbers, each greater than $1$ unit.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: $ABCD$ एक समांतर-चतुर्भुज है, जिसमें $\\angle ABC = 60^\\circ$ है। यदि समांतर-चतुर्भुज का क्षेत्रफल $7\\sqrt{3}$ वर्ग इकाइयाँ है, तो समांतर-चतुर्भुज का परिमाप क्या है?\nकथन-I: भुजाओं $AB$ और $DA$ की लंबाइयाँ अभाज्य संख्याएँ हैं।\nकथन-II: भुजाओं की लंबाइयाँ प्राकृतिक संख्याएँ हैं, जो कि प्रत्येक $1$ इकाई से अधिक हैं।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 1,
+    "solution": "Area $= AB \\times DA \\times \\sin 60^\\circ = AB \\times DA \\times \\frac{\\sqrt{3}}{2} = 7\\sqrt{3} \\Rightarrow AB \\times DA = 14$. Statement-I (dono prime) se unique pair $(2, 7)$ milta hai $\\Rightarrow \\text{Perimeter} = 2(2 + 7) = 18$ (Sufficient). Statement-II (natural numbers $> 1$) se bhi $14$ ka ekmatra factor pair $(2, 7)$ milta hai $\\Rightarrow \\text{Perimeter} = 18$ (Sufficient). Isliye dono mein se koi bhi ek statement akela kaafi hai.",
+    "trick": "$AB \\cdot DA = 14$ ke sirf do integer pairs hain $(1, 14)$ aur $(2, 7)$. Dono statements akele-akele $(1, 14)$ ko eliminate karke $(2, 7)$ lock kar dete hain $\\Rightarrow$ Option (b)."
+  },
+  {
+    "id": "cds-2025-2-q89",
+    "chapter": "Mensuration 2D",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: $ABC$ is an isosceles triangle with $AB = AC = 10$ units. If the area of the triangle is $48$ square units, then what is the length of the base $BC$?\nStatement-I: The length of $BC$ is an even integer.\nStatement-II: The height of the triangle is greater than the length of half of the base.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: $ABC$ एक समद्विबाहु त्रिभुज है जिसमें $AB = AC = 10$ इकाई है। यदि त्रिभुज का क्षेत्रफल $48$ वर्ग इकाई है, तो आधार $BC$ की लंबाई क्या है?\nकथन-I: $BC$ की लंबाई एक सम पूर्णांक है।\nकथन-II: त्रिभुज की ऊँचाई आधार के आधे की लंबाई से अधिक है।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 0,
+    "solution": "Maan lo aadha base $x$ aur height $h$ hai. Pythagoras se $x^2 + h^2 = 10^2 = 100$ aur Area $= xh = 48$. Triplet $(6, 8, 10)$ se do cases bante hain: $(x = 6, h = 8 \\Rightarrow BC = 12)$ ya $(x = 8, h = 6 \\Rightarrow BC = 16)$. Statement-I ($BC$ even) se $12$ aur $16$ dono valid hain (insufficient). Statement-II ($h > x$) se sirf $h = 8, x = 6 \\Rightarrow BC = 12$ fix hota hai (sufficient). Isliye keval Statement-II akela kaafi hai.",
+    "trick": "Triplet $(6, 8, 10)$ se $BC = 12$ ya $16$ (dono even). Sirf Statement-II ($h > x$) unique answer $BC = 12$ deta hai $\\Rightarrow$ Option (a)."
+  },
+  {
+    "id": "cds-2025-2-q90",
+    "chapter": "Geometry",
+    "set": "CDS 2 2025",
+    "exam": "CDS 2 2025",
+    "q_en": "A Question is given followed by two Statements I and II. Consider the Question and the Statements.\nQuestion: The diagonals of a rhombus $ABCD$ are in the ratio $5 : 12$. Is one of the diagonals equal to side of the rhombus?\nStatement-I: The sum of the diagonals $= 34\\text{ cm}$.\nStatement-II: The length of a side $= 13\\text{ cm}$.",
+    "q_hi": "एक प्रश्न दिया गया है, जिसके बाद दो कथन I और II दिए गए हैं। प्रश्न और कथनों पर विचार कीजिए।\nप्रश्न: एक समचतुर्भुज $ABCD$ के विकर्ण $5 : 12$ के अनुपात में हैं। क्या कोई एक विकर्ण समचतुर्भुज की भुजा के बराबर है?\nकथन-I: विकर्णों का योग $= 34\\text{ cm}$।\nकथन-II: एक भुजा की लंबाई $= 13\\text{ cm}$।",
+    "options": [
+      "The Question can be answered by using one of the Statements alone, but cannot be answered using the other Statement alone",
+      "The Question can be answered by using either Statement alone",
+      "The Question can be answered by using both the Statements together, but cannot be answered using either Statement alone",
+      "The Question can be answered even without using any of the Statements"
+    ],
+    "answer": 3,
+    "solution": "Maan lo diagonals $d_1 = 5k$ aur $d_2 = 12k$ hain. Rhombus ki side $a = \\sqrt{(d_1/2)^2 + (d_2/2)^2} = \\frac{k}{2}\\sqrt{5^2 + 12^2} = 6.5k$. Kyunki $6.5k$ na $5k$ ke barabar hai na $12k$ ke, isliye pakka jawab 'Nahi (No)' bina kisi statement ke mil jata hai.",
+    "trick": "Triplet $(5, 12, 13)$ se ratio $d_1 : d_2 : a = 5 : 12 : 6.5$ fix hai, isliye koi bhi diagonal side ke barabar nahi ho sakta $\\Rightarrow$ Option (d)."
+  }
+]
