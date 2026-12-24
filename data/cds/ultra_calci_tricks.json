@@ -1,0 +1,56 @@
+[
+  {
+    "id": "unit_digit",
+    "name": "Unit Digit (इकाई अंक)",
+    "shortTag": "Unit Digit",
+    "heading": "1. Unit Digit — इकाई अंक से झटके में Answer",
+    "whenToUse": "जब चारों options के अंतिम अंक (last digits) अलग-अलग हों।",
+    "formula": "• +, -, × में सिर्फ़ last digits पर काम करो: $347 \\times 28 \\to 7 \\times 8 = 56 \\to 6$\n• Perfect Square का unit digit सिर्फ़ $0, 1, 4, 5, 6, 9$ होता है — कभी $2, 3, 7, 8$ नहीं।\n• 2 options का unit digit match हो जाए, तो Approximation से फैसला करो।",
+    "trick": "CDS में बड़ी multiplication, square root, series sum और mensuration में सबसे पहले 1 second में options के last digits check करो।"
+  },
+  {
+    "id": "digital_sum",
+    "name": "Digital Sum (9 वाला खेल)",
+    "shortTag": "Digital Sum",
+    "heading": "2. Digital Sum — 9 वाला खेल",
+    "whenToUse": "जब options का unit digit एक जैसा हो, लेकिन उनके अंकों का योग (Digital Sum) अलग-अलग हो।",
+    "formula": "• अंकों को जोड़ते जाओ जब तक 1 digit न बचे ($9 = 0$ मानो)।\n• $+, -, \\times$ पर DS सीधा काम करता है।\n• Negative DS: $7 \\to -2$, $8 \\to -1$ (कैलकुलेशन और तेज़)।\n• Division में नीचे $2\\leftrightarrow 5$, $4\\leftrightarrow 7$, $8\\leftrightarrow 8$ से गुणा कर 1 बनाओ ($3, 6, 9$ पर fail)।",
+    "trick": "CDS के long simplification, cubes ($a^3 \\pm b^3$) और compound interest सवालों में Digital Sum से 5 second में उत्तर निकलता है।"
+  },
+  {
+    "id": "divisibility",
+    "name": "Divisibility & Multiples (11, 9, 7, 4)",
+    "shortTag": "Divisibility / Multiple",
+    "heading": "3. Multiples & Divisibility — Options खुद बोलेंगे",
+    "whenToUse": "Number System, LCM/HCF, Mensuration ($\\pi = \\frac{22}{7} \\Rightarrow 11$ का multiple) और Ratio सवालों में।",
+    "formula": "• Co-prime में तोड़ो: $24 = 3 \\times 8$, $44 = 4 \\times 11$, $72 = 8 \\times 9$, $88 = 8 \\times 11$\n• $4 \\to$ last 2 digits | $8 \\to$ last 3 digits | $3/9 \\to$ digit sum\n• $7, 11, 13 \\to$ दाएँ से 3-3 digits के pair का अंतर चेक करो।",
+    "trick": "Mensuration 2D/3D (Circle, Cylinder, Cone, Sphere) में अगर $\\pi$ है, तो 90% मामलों में answer $11$ (और कई बार $7$) का multiple होता है!"
+  },
+  {
+    "id": "value_putting",
+    "name": "Value Putting (θ = 45°, x = 1)",
+    "shortTag": "Value Putting",
+    "heading": "4. Value Putting — θ = 45°, 0°, 90° या x = 1, 2 रखो",
+    "whenToUse": "Trigonometry और Algebra के ऐसे सवाल जिनमें options में variable न हो (या identity पूछी हो)।",
+    "formula": "• $\\sin, \\cos$ में $\\theta = 0^\\circ$ या $90^\\circ$ रखो (ध्यान रहे denominator $0$ न बने)।\n• $\\tan, \\cot, \\sec, \\csc$ में $\\theta = 45^\\circ$ सबसे safe है।\n• Algebra में $a = b = c = 1$ या $x = 1, 2$ रखकर options match करो।",
+    "trick": "CDS Trigonometry में 50%+ सवाल बिना identity लगाए सीधे $\\theta = 45^\\circ$ या $30^\\circ$ रखकर 15 second में हल हो जाते हैं।"
+  },
+  {
+    "id": "algebra_shortcuts",
+    "name": "Algebra Power & Symmetry",
+    "shortTag": "Algebra Shortcut",
+    "heading": "5. Algebra Power, Value Hitting & Symmetry",
+    "whenToUse": "$x \\pm \\frac{1}{x}$, $a^3+b^3+c^3-3abc$, और symmetric equations में।",
+    "formula": "• $x^4 + \\frac{1}{x^4}$, $x^6 + \\frac{1}{x^6}$, $x^8 + \\frac{1}{x^8}$ में $+2$ करने पर हमेशा **Perfect Square** बनता है।\n• $x^n \\pm \\frac{1}{x^n}$ (odd $n$) हमेशा $(x \\pm \\frac{1}{x})$ से divisible होता है।\n• $a^3 + b^3 + c^3 - 3abc$ हमेशा $(a + b + c)$ से divisible होता है।\n• Value Hitting: $a+b=6, ab=8 \\Rightarrow a=4, b=2$।",
+    "trick": "जब सभी variables ($a, b, c$) एक जैसे दिखें (Symmetry), तो $a = b = c$ मानकर सवाल तुरंत छोटा कर लो।"
+  },
+  {
+    "id": "vomita",
+    "name": "Vomita (Ulta Remainder Rule)",
+    "shortTag": "Vomita / Remainder",
+    "heading": "6. Vomita — Ulta Remainder Rule",
+    "whenToUse": "जब किसी संख्या को एक divisor से भाग देने पर remainder दिया हो और दूसरे divisor से पूछा हो।",
+    "formula": "• **सीधा नियम:** बड़े divisor का remainder पता हो $\\to$ उसके factor का remainder निकालने के लिए सीधे पुराने remainder को भाग दे दो।\n• **उल्टा नियम:** $\\div 3 \\to 1 \\Rightarrow \\div 6 \\to 1$ या $4$; $\\div 5 \\to 3 \\Rightarrow$ अंतिम अंक $3$ या $8$।",
+    "trick": "CDS Number System के remainder और LCM+k वाले सवालों में सीधे options को छोटे divisor ($9, 5, 4$) से भाग देकर चेक करो।"
+  }
+]
