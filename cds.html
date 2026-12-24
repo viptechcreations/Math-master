@@ -132,6 +132,7 @@
         <div class="inline-flex bg-slate-100 p-1 rounded-2xl border border-slate-200/80">
           <button type="button" onclick="switchMainMode('chapters')" data-mode="chapters" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">📚 Chapter-Wise</button>
           <button type="button" onclick="switchMainMode('papers')" data-mode="papers" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">📄 Full Papers (Year-Wise)</button>
+          <button type="button" onclick="switchMainMode('ultracalci')" data-mode="ultracalci" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">⚡ Ultra Calci</button>
           <button type="button" onclick="switchMainMode('bookmarks')" data-mode="bookmarks" class="mode-tab-btn px-4 py-2 rounded-xl text-xs font-extrabold transition-all">🔖 Bookmarks</button>
         </div>
         <div id="loaderStatusPill" class="text-[11px] font-bold text-slate-500">Loading papers...</div>
@@ -192,6 +193,21 @@
         <p class="text-xs text-slate-500 mt-0.5">Solve a complete UPSC CDS paper (100 Qs = 120 Min) or practice question-by-question</p>
       </div>
       <div id="papersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- VIEW 2B: ULTRA CALCI TRICKS FOLDER -->
+    <section id="viewUltraCalci" class="hidden space-y-5">
+      <div class="bg-gradient-to-r from-amber-50 via-white to-indigo-50 rounded-3xl border-2 border-amber-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-extrabold">⚡ Auto-Linked to All CDS Mocks</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">Ultra Calci Tricks Folder</h2>
+          <p class="text-xs sm:text-sm text-slate-600">Loaded from <code class="bg-white px-1.5 py-0.5 rounded border border-amber-200 font-bold text-amber-800">data/cds/ultra_calci_tricks.json</code> • Automatically detects &amp; tags eligible CDS PYQs</p>
+        </div>
+        <button type="button" onclick="startUltraCalciPractice()" class="shrink-0 px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-amber-500/20 transition-all">
+          ⚡ Practice Eligible PYQs (<span id="ucEligibleCount">0</span>) →
+        </button>
+      </div>
+      <div id="ultraCalciGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- VIEW 3: BOOKMARKS -->
@@ -263,6 +279,7 @@
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="px-3 py-1 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-extrabold">Q <span id="qzNum">1</span> / <span id="qzTotal">1</span></span>
             <span id="qzExamBadge" class="hidden px-2.5 py-1 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold"></span>
+            <button type="button" id="qzUcBadge" onclick="openCurrentQuestionUcHint()" class="hidden px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] font-extrabold shadow-xs hover:opacity-95 transition-all" title="Click to view Ultra Calci Trick">⚡ Ultra Calci</button>
             <span id="qzMarkedPill" class="hidden px-2.5 py-1 rounded-xl bg-purple-100 text-purple-700 text-[11px] font-bold">Marked</span>
           </div>
           <div class="flex items-center gap-2">
@@ -339,6 +356,9 @@
   <script>
     // ==================== CONFIG & FIXED CHAPTER BUCKETS ====================
     const CDS_INDEX_URL = './data/cds/index.json';
+    const ULTRA_CALCI_URL = './data/cds/ultra_calci_tricks.json';
+    const DEFAULT_UC_TRICKS = [{"id": "unit_digit", "name": "Unit Digit (इकाई अंक)", "shortTag": "Unit Digit", "heading": "1. Unit Digit — इकाई अंक से झटके में Answer", "whenToUse": "जब चारों options के अंतिम अंक (last digits) अलग-अलग हों।", "formula": "• +, -, × में सिर्फ़ last digits पर काम करो: $347 \\times 28 \\to 7 \\times 8 = 56 \\to 6$\n• Perfect Square का unit digit सिर्फ़ $0, 1, 4, 5, 6, 9$ होता है — कभी $2, 3, 7, 8$ नहीं।\n• 2 options का unit digit match हो जाए, तो Approximation से फैसला करो।", "trick": "CDS में बड़ी multiplication, square root, series sum और mensuration में सबसे पहले 1 second में options के last digits check करो।"}, {"id": "digital_sum", "name": "Digital Sum (9 वाला खेल)", "shortTag": "Digital Sum", "heading": "2. Digital Sum — 9 वाला खेल", "whenToUse": "जब options का unit digit एक जैसा हो, लेकिन उनके अंकों का योग (Digital Sum) अलग-अलग हो।", "formula": "• अंकों को जोड़ते जाओ जब तक 1 digit न बचे ($9 = 0$ मानो)।\n• $+, -, \\times$ पर DS सीधा काम करता है।\n• Negative DS: $7 \\to -2$, $8 \\to -1$ (कैलकुलेशन और तेज़)।\n• Division में नीचे $2\\leftrightarrow 5$, $4\\leftrightarrow 7$, $8\\leftrightarrow 8$ से गुणा कर 1 बनाओ ($3, 6, 9$ पर fail)।", "trick": "CDS के long simplification, cubes ($a^3 \\pm b^3$) और compound interest सवालों में Digital Sum से 5 second में उत्तर निकलता है।"}, {"id": "divisibility", "name": "Divisibility & Multiples (11, 9, 7, 4)", "shortTag": "Divisibility / Multiple", "heading": "3. Multiples & Divisibility — Options खुद बोलेंगे", "whenToUse": "Number System, LCM/HCF, Mensuration ($\\pi = \\frac{22}{7} \\Rightarrow 11$ का multiple) और Ratio सवालों में।", "formula": "• Co-prime में तोड़ो: $24 = 3 \\times 8$, $44 = 4 \\times 11$, $72 = 8 \\times 9$, $88 = 8 \\times 11$\n• $4 \\to$ last 2 digits | $8 \\to$ last 3 digits | $3/9 \\to$ digit sum\n• $7, 11, 13 \\to$ दाएँ से 3-3 digits के pair का अंतर चेक करो।", "trick": "Mensuration 2D/3D (Circle, Cylinder, Cone, Sphere) में अगर $\\pi$ है, तो 90% मामलों में answer $11$ (और कई बार $7$) का multiple होता है!"}, {"id": "value_putting", "name": "Value Putting (θ = 45°, x = 1)", "shortTag": "Value Putting", "heading": "4. Value Putting — θ = 45°, 0°, 90° या x = 1, 2 रखो", "whenToUse": "Trigonometry और Algebra के ऐसे सवाल जिनमें options में variable न हो (या identity पूछी हो)।", "formula": "• $\\sin, \\cos$ में $\\theta = 0^\\circ$ या $90^\\circ$ रखो (ध्यान रहे denominator $0$ न बने)।\n• $\\tan, \\cot, \\sec, \\csc$ में $\\theta = 45^\\circ$ सबसे safe है।\n• Algebra में $a = b = c = 1$ या $x = 1, 2$ रखकर options match करो।", "trick": "CDS Trigonometry में 50%+ सवाल बिना identity लगाए सीधे $\\theta = 45^\\circ$ या $30^\\circ$ रखकर 15 second में हल हो जाते हैं।"}, {"id": "algebra_shortcuts", "name": "Algebra Power & Symmetry", "shortTag": "Algebra Shortcut", "heading": "5. Algebra Power, Value Hitting & Symmetry", "whenToUse": "$x \\pm \\frac{1}{x}$, $a^3+b^3+c^3-3abc$, और symmetric equations में।", "formula": "• $x^4 + \\frac{1}{x^4}$, $x^6 + \\frac{1}{x^6}$, $x^8 + \\frac{1}{x^8}$ में $+2$ करने पर हमेशा **Perfect Square** बनता है।\n• $x^n \\pm \\frac{1}{x^n}$ (odd $n$) हमेशा $(x \\pm \\frac{1}{x})$ से divisible होता है।\n• $a^3 + b^3 + c^3 - 3abc$ हमेशा $(a + b + c)$ से divisible होता है।\n• Value Hitting: $a+b=6, ab=8 \\Rightarrow a=4, b=2$।", "trick": "जब सभी variables ($a, b, c$) एक जैसे दिखें (Symmetry), तो $a = b = c$ मानकर सवाल तुरंत छोटा कर लो।"}, {"id": "vomita", "name": "Vomita (Ulta Remainder Rule)", "shortTag": "Vomita / Remainder", "heading": "6. Vomita — Ulta Remainder Rule", "whenToUse": "जब किसी संख्या को एक divisor से भाग देने पर remainder दिया हो और दूसरे divisor से पूछा हो।", "formula": "• **सीधा नियम:** बड़े divisor का remainder पता हो $\\to$ उसके factor का remainder निकालने के लिए सीधे पुराने remainder को भाग दे दो।\n• **उल्टा नियम:** $\\div 3 \\to 1 \\Rightarrow \\div 6 \\to 1$ या $4$; $\\div 5 \\to 3 \\Rightarrow$ अंतिम अंक $3$ या $8$।", "trick": "CDS Number System के remainder और LCM+k वाले सवालों में सीधे options को छोटे divisor ($9, 5, 4$) से भाग देकर चेक करो।"}];
+    let ultraCalciTricks = [...DEFAULT_UC_TRICKS];
     const STORAGE_KEY = 'math_master_cds_state_v1';
 
     const CHAPTER_BUCKETS = {
@@ -447,10 +467,76 @@
       } catch (e) {}
     }
 
+    // ==================== AUTO ULTRA CALCI DETECTOR ====================
+    function extractPureNumber(opt) {
+      const cleaned = String(opt || '').replace(/[,₹$%\s]/g, '').replace(/(cm²|cm2|cm|m|km\/h|km|hrs|days)/gi, '').trim();
+      return /^-?\d+(\.\d+)?$/.test(cleaned) ? cleaned : null;
+    }
+    function calcDigitalSum(numStr) {
+      const digits = numStr.replace(/[^0-9]/g, '');
+      if (!digits) return null;
+      let s = digits.split('').reduce((a, b) => a + Number(b), 0);
+      while (s > 9) s = String(s).split('').reduce((a, b) => a + Number(b), 0);
+      return s === 9 ? 0 : s;
+    }
+
+    function detectUltraCalciTricks(q) {
+      const matched = [];
+      const text = `${q.q_en || ''} ${q.q_hi || ''} ${q.trick || ''}`.toLowerCase();
+      const ch = (q.chapter || '').toLowerCase();
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const numOpts = opts.map(extractPureNumber).filter(Boolean);
+
+      // 1. Unit Digit check (all 4 numeric, at least one >= 2 digits, all last digits unique)
+      if (numOpts.length === 4 && numOpts.some(n => n.replace(/[^0-9]/g, '').length >= 2)) {
+        const lastDigits = numOpts.map(n => n.replace(/[^0-9]/g, '').slice(-1));
+        if (new Set(lastDigits).size === 4) {
+          matched.push({ id: 'unit_digit', label: 'Unit Digit', reason: 'Chaaron options ke last digits alag hain — Unit Digit se fast solve ho sakta hai!' });
+        } else {
+          // 2. Digital Sum check (unit digits repeat, but digital sums are unique)
+          const dsList = numOpts.map(calcDigitalSum);
+          if (new Set(dsList).size === 4) {
+            matched.push({ id: 'digital_sum', label: 'Digital Sum', reason: 'Options ke last digits same hain par Digital Sum (9-Rule) alag hain!' });
+          }
+        }
+      }
+
+      // 3. Vomita / Remainder Rule
+      if (/(remainder|शेषफल|divided by|भाग देने पर)/i.test(text)) {
+        matched.push({ id: 'vomita', label: 'Vomita / Remainder', reason: 'Remainder based question — Vomita / Factor Remainder Rule lag sakta hai!' });
+      }
+
+      // 4. Divisibility / Multiples (incl. Mensuration pi = 22/7 -> 11 multiple)
+      if (/(divisible|multiple|विभाज्य|गुणज|lcm|hcf|sphere|cylinder|cone|circle|गोले|बेलन|शंकु|वृत्त)/i.test(text) || ch.includes('mensuration')) {
+        matched.push({ id: 'divisibility', label: 'Divisibility / 11-Rule', reason: 'Divisibility ya π (11/7 multiple) check se options eliminate ho sakte hain!' });
+      }
+
+      // 5. Value Putting (Trigonometry / Algebra identities)
+      if (ch.includes('trigonometry') || /(\\sin|\\cos|\\tan|\\cot|\\sec|\\csc|\\theta|sin\s|cos\s|tan\s)/i.test(text)) {
+        matched.push({ id: 'value_putting', label: 'Value Putting (θ=45°)', reason: 'Trigonometry question — θ = 45° / 0° / 90° rakh kar direct check karein!' });
+      }
+
+      // 6. Algebra Power & Symmetry
+      if (ch.includes('algebra') || /(x\^4|x\^3|a\^3\s*\+\s*b\^3|1\/x|\\frac\{1\}\{x\})/i.test(text)) {
+        matched.push({ id: 'algebra_shortcuts', label: 'Algebra / Value Hitting', reason: 'Algebra shortcut (+2 Perfect Square, Value Hitting ya Symmetry) lag sakta hai!' });
+      }
+
+      // Deduplicate by id
+      const seen = new Set();
+      return matched.filter(m => !seen.has(m.id) && seen.add(m.id));
+    }
+
     // ==================== DATA LOADER ====================
     async function loadCdsData(isManual) {
       const statusEl = document.getElementById('loaderStatusPill');
       statusEl.textContent = 'Loading papers...';
+      try {
+        const ucRes = await fetch(`${ULTRA_CALCI_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (ucRes.ok) {
+          const ucJson = await ucRes.json();
+          if (Array.isArray(ucJson) && ucJson.length) ultraCalciTricks = ucJson;
+        }
+      } catch (e) {}
       try {
         const idxRes = await fetch(`${CDS_INDEX_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (!idxRes.ok) throw new Error('index.json not found');
@@ -501,6 +587,7 @@
               solution: String(raw.solution || '').trim(),
               trick: String(raw.trick || '').trim()
             });
+            merged[merged.length - 1].ucMatches = detectUltraCalciTricks(merged[merged.length - 1]);
           });
         });
 
@@ -536,12 +623,13 @@
 
     function switchMainMode(mode) {
       mainMode = mode;
-      ['viewChapters', 'viewChapterDetail', 'viewPapers', 'viewBookmarks', 'viewAnalysis'].forEach(id => {
+      ['viewChapters', 'viewChapterDetail', 'viewPapers', 'viewUltraCalci', 'viewBookmarks', 'viewAnalysis'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
       if (mode === 'chapters') document.getElementById('viewChapters').classList.remove('hidden');
       if (mode === 'chapterDetail') document.getElementById('viewChapterDetail').classList.remove('hidden');
       if (mode === 'papers') document.getElementById('viewPapers').classList.remove('hidden');
+      if (mode === 'ultracalci') document.getElementById('viewUltraCalci').classList.remove('hidden');
       if (mode === 'bookmarks') document.getElementById('viewBookmarks').classList.remove('hidden');
       if (mode === 'analysis') document.getElementById('viewAnalysis').classList.remove('hidden');
 
@@ -555,6 +643,7 @@
       if (mode === 'chapters') renderChaptersGrid();
       if (mode === 'chapterDetail') renderChapterDetail();
       if (mode === 'papers') renderPapersGrid();
+      if (mode === 'ultracalci') renderUltraCalciFolder();
       if (mode === 'bookmarks') renderBookmarks();
       if (mode === 'analysis') renderAnalysisView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -782,6 +871,67 @@
       });
     }
 
+    // ==================== ULTRA CALCI FOLDER ====================
+    function renderUltraCalciFolder() {
+      const eligible = allQuestions.filter(q => (q.ucMatches && q.ucMatches.length) || q.trick);
+      document.getElementById('ucEligibleCount').textContent = eligible.length;
+      const grid = document.getElementById('ultraCalciGrid');
+      grid.innerHTML = ultraCalciTricks.map((t, i) => {
+        const matchCount = allQuestions.filter(q => (q.ucMatches || []).some(m => m.id === t.id)).length;
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-xs space-y-3 flex flex-col justify-between">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] font-black">TRICK ${String(i + 1).padStart(2, '0')}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">${matchCount} Matching PYQs</span>
+              </div>
+              <h3 class="font-black text-base text-slate-900">${rich(t.heading || t.name)}</h3>
+              ${t.whenToUse ? `<p class="text-xs font-semibold text-slate-600"><strong>Kab lagayein:</strong> ${rich(t.whenToUse)}</p>` : ''}
+              ${t.formula ? `<div class="rounded-xl bg-indigo-50/70 border border-indigo-200/80 p-3 text-xs font-bold text-indigo-950 whitespace-pre-line">${rich(t.formula)}</div>` : ''}
+              ${t.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3 text-xs text-amber-950 whitespace-pre-line"><strong>⚡ CDS Tip: </strong>${rich(t.trick)}</div>` : ''}
+            </div>
+            ${matchCount ? `<button type="button" onclick="startTrickSpecificPractice('${escJs(t.id)}','${escJs(t.name)}')" class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs transition-all">⚡ Practice ${matchCount} ${esc(t.shortTag || t.name)} PYQs →</button>` : ''}
+          </article>
+        `;
+      }).join('');
+      renderMath(grid);
+    }
+
+    function startUltraCalciPractice() {
+      const eligible = allQuestions.filter(q => (q.ucMatches && q.ucMatches.length) || q.trick);
+      if (!eligible.length) return toast('Abhi koi Ultra Calci eligible PYQ loaded nahi hai', true);
+      startQuiz({ mode: 'practice', title: '⚡ Ultra Calci Eligible CDS PYQs', key: '', questions: eligible, minutes: 0 });
+    }
+
+    function startTrickSpecificPractice(trickId, trickName) {
+      const qs = allQuestions.filter(q => (q.ucMatches || []).some(m => m.id === trickId));
+      if (!qs.length) return toast('No matching PYQs yet', true);
+      startQuiz({ mode: 'practice', title: `⚡ ${trickName} — CDS PYQs`, key: '', questions: qs, minutes: 0 });
+    }
+
+    function openCurrentQuestionUcHint() {
+      const q = quiz.questions[quiz.index];
+      if (!q) return;
+      const matches = q.ucMatches || [];
+      document.getElementById('tmTitle').textContent = '⚡ Ye Question Ultra Calci se bhi ho sakta hai!';
+      const body = document.getElementById('tmBody');
+      const cards = matches.map(m => {
+        const full = ultraCalciTricks.find(t => t.id === m.id);
+        return `
+          <article class="bg-white rounded-2xl border-2 border-amber-200 p-4 space-y-2.5">
+            <div class="inline-block px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900 text-[11px] font-extrabold">⚡ ${esc(m.label)}</div>
+            <p class="text-xs font-bold text-emerald-700">${esc(m.reason)}</p>
+            ${full && full.formula ? `<div class="rounded-xl bg-indigo-50 border border-indigo-200 p-3 text-xs font-bold text-indigo-950 whitespace-pre-line">${rich(full.formula)}</div>` : ''}
+            ${full && full.trick ? `<div class="rounded-xl bg-amber-50 border-l-4 border-amber-500 p-3 text-xs text-amber-950 whitespace-pre-line">${rich(full.trick)}</div>` : ''}
+          </article>
+        `;
+      }).join('');
+      const directTrick = q.trick ? `<div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-xs sm:text-sm text-emerald-950 whitespace-pre-line"><strong>✅ Is Question ki Direct Trick:</strong><br/>${rich(q.trick)}</div>` : '';
+      body.innerHTML = cards + directTrick;
+      renderMath(body);
+      document.getElementById('tricksModal').classList.remove('hidden');
+    }
+
     // ==================== BOOKMARKS ====================
     function renderBookmarks() {
       const list = state.bookmarks.map(id => allQuestions.find(q => q.id === id)).filter(Boolean);
@@ -910,6 +1060,15 @@
       const eb = document.getElementById('qzExamBadge');
       if (q.exam) { eb.textContent = `🏷️ ${q.exam}`; eb.classList.remove('hidden'); }
       else eb.classList.add('hidden');
+
+      const ucb = document.getElementById('qzUcBadge');
+      const ucm = q.ucMatches || [];
+      if (ucm.length || q.trick) {
+        ucb.textContent = ucm.length ? `⚡ Ultra Calci: ${ucm[0].label}` : '⚡ Ultra Calci Trick';
+        ucb.classList.remove('hidden');
+      } else {
+        ucb.classList.add('hidden');
+      }
 
       const bmBtn = document.getElementById('qzBookmarkBtn');
       bmBtn.textContent = isBookmarked ? '🔖 Saved' : '🔖 Save';
@@ -1092,7 +1251,7 @@
               <div class="flex flex-wrap gap-1.5 items-center">
                 <span class="px-2.5 py-0.5 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">Q${item.idx + 1}</span>
                 <span class="px-2.5 py-0.5 rounded-lg border text-[11px] font-bold capitalize ${item.status === 'correct' ? 'bg-emerald-50 text-emerald-700' : (item.status === 'wrong' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100')}">${item.status}</span>
-                ${q.exam ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">🏷️ ${esc(q.exam)}</span>` : ''}
+                ${q.exam ? `<span class="px-2.5 py-0.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">🏷️ ${esc(q.exam)}</span>` : ''}${(q.ucMatches && q.ucMatches.length) ? `<span class="px-2.5 py-0.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-800 text-[11px] font-extrabold">⚡ Ultra Calci: ${esc(q.ucMatches[0].label)}</span>` : ''}
               </div>
               <button type="button" onclick="toggleBookmarkById('${escJs(q.id)}')" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${bm ? 'bg-indigo-50 text-indigo-700 border-indigo-300' : 'bg-white text-slate-500'}">${bm ? '🔖 Saved' : '🔖 Save'}</button>
             </div>
