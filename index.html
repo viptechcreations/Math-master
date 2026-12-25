@@ -210,6 +210,53 @@
 </head>
 <body class="min-h-screen font-sans antialiased flex flex-col pb-28 md:pb-14">
 
+  <!-- APP SECURITY LOCK SCREEN -->
+  <div id="appLockScreen" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-50/95 backdrop-blur-md p-4">
+    <div class="modal-pop w-full max-w-md bg-white border border-indigo-100 rounded-3xl shadow-2xl overflow-hidden text-center">
+      <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 animated-gradient px-6 py-6 text-white">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs border border-white/25 text-[11px] font-extrabold mb-3">
+          <span>🙏</span>
+          <span>Private Study Space</span>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight">Math Master</h1>
+        <p class="text-xs text-indigo-100 mt-1">Protected for Friends &amp; Dedicated Students</p>
+      </div>
+
+      <div class="p-6 sm:p-7 space-y-5">
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+          Welcome, friends and students! May God bless your hard work and guide you to success. 
+          Please enter the <strong class="text-slate-900">secret blessing message</strong> shared by the owner to unlock the app.
+        </p>
+
+        <form id="unlockForm" onsubmit="handleUnlockSubmit(event)" class="space-y-3">
+          <input
+            id="lockPasscode"
+            type="text"
+            placeholder="Enter Secret Blessing Message..."
+            autocomplete="off"
+            required
+            class="w-full px-4 py-3 text-center text-sm sm:text-base font-bold rounded-xl border border-slate-300 bg-slate-50 text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+          />
+
+          <p id="lockError" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+            Incorrect message. Please ask the owner for the secret blessing.
+          </p>
+
+          <button
+            type="submit"
+            class="btn-shimmer w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95 cursor-pointer"
+          >
+            🔓 Unlock App
+          </button>
+        </form>
+
+        <p class="text-[11px] font-semibold text-slate-400">
+          Private Access Only • Guest Login Disabled
+        </p>
+      </div>
+    </div>
+  </div>
+
   <!-- GLASS HEADER -->
   <header class="sticky top-0 z-30 glass-header border-b border-slate-200/80 shadow-[0_2px_16px_rgba(15,23,42,0.04)]">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
@@ -249,8 +296,8 @@
           <span id="refreshIcon" class="text-sm font-bold">↻</span>
         </button>
         <button type="button" id="headerProfileBtn" onclick="openProfileOrAuth()" title="Account &amp; Profile" class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 text-indigo-700 transition-all active:scale-95">
-          <span id="headerUserAvatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-xs font-black flex items-center justify-center shadow-xs">G</span>
-          <span id="headerUserName" class="hidden sm:inline text-xs font-extrabold max-w-[84px] truncate">Guest</span>
+          <span id="headerUserAvatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-xs font-black flex items-center justify-center shadow-xs">👤</span>
+          <span id="headerUserName" class="hidden sm:inline text-xs font-extrabold max-w-[84px] truncate">Login</span>
         </button>
       </div>
     </div>
@@ -780,8 +827,7 @@
     </div>
   </div>
 
-
-  <!-- LOGIN / SIGNUP MODAL -->
+  <!-- LOGIN / SIGNUP MODAL (GUEST LOGIN REMOVED) -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="modal-pop relative bg-white rounded-3xl border border-indigo-100 shadow-2xl w-full max-w-md overflow-hidden my-auto">
       <div class="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 animated-gradient px-6 py-6 text-white text-center">
@@ -849,16 +895,6 @@
             Create Free Account →
           </button>
         </form>
-
-        <div class="relative flex items-center py-1">
-          <div class="flex-grow border-t border-slate-200"></div>
-          <span class="shrink mx-3 text-[11px] font-bold text-slate-400">OR</span>
-          <div class="flex-grow border-t border-slate-200"></div>
-        </div>
-
-        <button type="button" onclick="continueAsGuest()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all">
-          Continue as Guest →
-        </button>
       </div>
     </div>
   </div>
@@ -868,10 +904,10 @@
     <div onclick="event.stopPropagation()" class="modal-pop bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
       <div class="bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-5 text-white flex items-center justify-between">
         <div class="flex items-center gap-3">
-          <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-xl font-black">G</div>
+          <div id="profAvatar" class="w-12 h-12 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center text-xl font-black">U</div>
           <div>
-            <h3 id="profName" class="text-base font-black leading-tight">Guest User</h3>
-            <p id="profMeta" class="text-xs text-indigo-100 mt-0.5">@guest • SSC CGL 2026</p>
+            <h3 id="profName" class="text-base font-black leading-tight">Student</h3>
+            <p id="profMeta" class="text-xs text-indigo-100 mt-0.5">@user • SSC CGL 2026</p>
           </div>
         </div>
         <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold">✕</button>
@@ -912,11 +948,6 @@
           <button type="button" onclick="saveProfileEdits()" class="w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold text-xs">Save Profile Changes</button>
         </div>
 
-        <div id="profGuestCta" class="hidden rounded-2xl bg-indigo-50 border border-indigo-200 p-4 text-center space-y-2.5">
-          <p class="text-xs font-semibold text-indigo-900">Guest mode me hain. Apna account bana kar progress permanently save karein!</p>
-          <button type="button" onclick="closeProfileModal(); openAuthModal('signup', true);" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-extrabold text-xs shadow-sm">Login / Create Account</button>
-        </div>
-
         <button type="button" onclick="closeProfileModal(); openAdminLogsPrompt();" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-xs transition-all">
           <span>📊</span><span>Admin Login Tracker (Kisne Kab Login Kiya)</span>
         </button>
@@ -928,7 +959,6 @@
       </div>
     </div>
   </div>
-
 
   <!-- ADMIN LOGIN TRACKER MODAL -->
   <div id="adminLogsModal" onclick="closeAdminLogsModal()" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
@@ -948,7 +978,6 @@
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
-        <!-- Stats Row -->
         <div class="grid grid-cols-3 gap-2.5 text-center">
           <div class="rounded-2xl bg-indigo-50/80 border border-indigo-100 p-3">
             <div id="logStatTotal" class="text-xl font-black text-indigo-700">0</div>
@@ -964,25 +993,21 @@
           </div>
         </div>
 
-        <!-- Cloud Sync Notice (If Firebase URL not configured) -->
         <div id="adminFirebaseNotice" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 space-y-1">
           <div class="font-extrabold text-amber-800">☁️ Live Cross-Device Tracking (Firebase)</div>
           <p class="text-[11px] leading-relaxed">Abhi sirf is device ke logins dikh rahe hain. Sabhi doston ke live logins dekhne ke liye <code class="bg-amber-100 px-1 rounded font-bold">index.html</code> me <code class="bg-amber-100 px-1 rounded font-bold">FIREBASE_DB_URL</code> me apna Firebase Realtime Database URL paste kar dein (GS Master wala hi chalega).</p>
         </div>
 
-        <!-- Search & Actions -->
         <div class="flex flex-wrap items-center gap-2">
           <input id="adminLogSearch" type="text" oninput="renderAdminLogsList()" placeholder="Search name, username ya exam..." class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-indigo-500 focus:outline-none text-xs font-semibold" />
           <button type="button" onclick="exportLoginLogsCsv()" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold text-xs">⬇ CSV</button>
           <button type="button" onclick="clearLocalLoginLogs()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-xs">Clear Local</button>
         </div>
 
-        <!-- Logs List -->
         <div id="adminLogsList" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
-
 
   <!-- INLINE CLASS NOTES / PDF READER MODAL -->
   <div id="notesReaderModal" onclick="closeNotesReader()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
@@ -998,10 +1023,11 @@
     </div>
   </div>
 
-  <div id="toastStack" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+  <div id="toastStack" class="fixed top-20 right-4 z-[110] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
   <script>
     const BATCHES_INDEX_URL = './data/batches.json', PYQ_INDEX_URL = './data/pyq.json', FORMULAS_URLS = ['./data/formulas.json', './formulas.json'], STORAGE_KEY = 'math_master_state_v6';
+    const APP_LOCK_KEY = 'math_master_unlocked_v1', SECRET_BLESSING = 'radhe radhe';
     const BATCH_GRADIENTS = ['from-indigo-600 via-purple-600 to-fuchsia-600', 'from-sky-600 via-blue-600 to-indigo-700', 'from-emerald-600 via-teal-600 to-cyan-600', 'from-amber-500 via-orange-600 to-rose-600'];
     const DEFAULT_BATCHES = [
       { id: 'infinity-batch', name: 'Maths Special — Infinity Batch', subtitle: 'Arithmetic + Advanced • Abhinay Sharma 2.0', thumb: './images/infinity-batch.jpg', folder: './data/infinity-batch', dppFiles: ['dpp.json'] },
@@ -1040,11 +1066,46 @@
     let lastAnalysis = null, analysisFilter = 'all', analysisSortSlowest = false;
 
     const USERS_STORAGE_KEY = 'math_master_users_v1', ACTIVE_USER_KEY = 'math_master_active_user_v1', LOGIN_LOGS_KEY = 'math_master_login_logs_v1';
-    // 👇 Live tracking (sabhi doston ke logins dekhne) ke liye apna Firebase Realtime DB URL yahan paste karein:
-    // Example: 'https://your-project-default-rtdb.firebaseio.com'
     const FIREBASE_DB_URL = 'https://vocab-master-a761f-default-rtdb.firebaseio.com';
     const ADMIN_PIN = '2005';
     let activeUser = null, authMode = 'login', adminLogsCache = [], logoTapCount = 0, logoTapTimer = null;
+
+    /* APP SECURITY LOCK */
+    function isAppUnlocked() {
+      return localStorage.getItem(APP_LOCK_KEY) === 'true';
+    }
+
+    function initAppLock() {
+      const lockScreen = document.getElementById('appLockScreen');
+      if (isAppUnlocked()) {
+        lockScreen.classList.add('hidden');
+        initAuthSession();
+      } else {
+        lockScreen.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        const inp = document.getElementById('lockPasscode');
+        if (inp) setTimeout(() => inp.focus(), 120);
+      }
+    }
+
+    function handleUnlockSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('lockPasscode');
+      const errorMsg = document.getElementById('lockError');
+      const entered = (input.value || '').trim().replace(/\s+/g, ' ').toLowerCase();
+      if (entered === SECRET_BLESSING) {
+        localStorage.setItem(APP_LOCK_KEY, 'true');
+        document.getElementById('appLockScreen').classList.add('hidden');
+        errorMsg.classList.add('hidden');
+        document.body.style.overflow = '';
+        showToast('Radhe Radhe! App Unlocked 🙏', 'success');
+        initAuthSession();
+      } else {
+        errorMsg.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      }
+    }
 
     function getDeviceSummary() {
       const ua = navigator.userAgent || '';
@@ -1067,8 +1128,8 @@
       const now = new Date();
       const entry = {
         id: 'log_' + now.getTime().toString(36) + '_' + Math.random().toString(36).slice(2, 6),
-        name: (user && user.name) || 'Guest',
-        username: (user && user.username) || 'guest',
+        name: (user && user.name) || 'Student',
+        username: (user && user.username) || 'user',
         exam: (user && user.exam) || 'SSC CGL / CDS 2026',
         type: actionType || 'Login',
         time: formatISTDateTime(now),
@@ -1076,13 +1137,11 @@
         timestamp: now.getTime(),
         device: getDeviceSummary()
       };
-      // Save locally
       try {
         const logs = getLocalLoginLogs();
         logs.unshift(entry);
         localStorage.setItem(LOGIN_LOGS_KEY, JSON.stringify(logs.slice(0, 300)));
       } catch (e) {}
-      // Push to Firebase Realtime DB if configured
       const base = String(FIREBASE_DB_URL || '').trim().replace(/\/+$/, '');
       if (base) {
         try {
@@ -1117,7 +1176,7 @@
 
     function closeAdminLogsModal() {
       document.getElementById('adminLogsModal').classList.add('hidden');
-      if (!cbt.active && !formulaStudy.open) document.body.style.overflow = '';
+      if (!cbt.active && !formulaStudy.open && isAppUnlocked()) document.body.style.overflow = '';
     }
 
     async function loadAdminLogs(isManual) {
@@ -1181,7 +1240,7 @@
       }
 
       box.innerHTML = filtered.map(l => {
-        const badgeCls = l.type === 'Signup' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : (l.type === 'Guest' ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200');
+        const badgeCls = l.type === 'Signup' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-indigo-50 text-indigo-700 border-indigo-200';
         const initial = String(l.name || 'U').trim().charAt(0).toUpperCase();
         return `
           <div class="rounded-2xl bg-white border border-slate-200/90 p-3.5 flex items-center justify-between gap-3 hover:border-indigo-200 transition-all">
@@ -1192,7 +1251,7 @@
                   <span class="font-extrabold text-sm text-slate-900 truncate">${escapeHtml(l.name || 'User')}</span>
                   <span class="px-2 py-0.5 rounded-full border text-[10px] font-extrabold ${badgeCls}">${escapeHtml(l.type || 'Login')}</span>
                 </div>
-                <div class="text-[11px] font-semibold text-slate-500 truncate">@${escapeHtml(l.username || 'guest')} • ${escapeHtml(l.exam || '')}</div>
+                <div class="text-[11px] font-semibold text-slate-500 truncate">@${escapeHtml(l.username || 'user')} • ${escapeHtml(l.exam || '')}</div>
               </div>
             </div>
             <div class="text-right shrink-0">
@@ -1228,30 +1287,30 @@
     function getUsersList() { try { const r = localStorage.getItem(USERS_STORAGE_KEY); return r ? JSON.parse(r) : []; } catch (e) { return []; } }
     function saveUsersList(list) { try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(list)); } catch (e) {} }
     function simpleHash(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h) + str.charCodeAt(i); return 'h_' + (h >>> 0).toString(36); }
-    function getActiveProgressKey() { return activeUser && !activeUser.isGuest ? `${STORAGE_KEY}_${activeUser.id}` : STORAGE_KEY; }
+    function getActiveProgressKey() { return activeUser ? `${STORAGE_KEY}_${activeUser.id}` : STORAGE_KEY; }
 
     function initAuthSession() {
       const savedId = localStorage.getItem(ACTIVE_USER_KEY);
       if (savedId === 'guest') {
-        activeUser = { id: 'guest', name: 'Guest', username: 'guest', exam: 'SSC CGL / CDS 2026', isGuest: true };
+        localStorage.removeItem(ACTIVE_USER_KEY);
       } else if (savedId) {
         const found = getUsersList().find(u => u.id === savedId);
-        if (found) activeUser = { ...found, isGuest: false };
+        if (found) activeUser = { ...found };
       }
       updateUserUI();
       if (!activeUser) openAuthModal('login', false);
     }
 
     function updateUserUI() {
-      const u = activeUser || { name: 'Login', username: 'guest', exam: 'SSC CGL / CDS 2026', isGuest: true };
-      const initial = (u.name || 'G').trim().charAt(0).toUpperCase();
+      const u = activeUser || { name: 'Login', username: '', exam: 'SSC CGL / CDS 2026' };
+      const initial = (u.name || 'U').trim().charAt(0).toUpperCase();
       const av = document.getElementById('headerUserAvatar'), nm = document.getElementById('headerUserName');
       if (av) av.textContent = activeUser ? initial : '👤';
       if (nm) nm.textContent = activeUser ? u.name.split(' ')[0] : 'Login';
       const ex = document.getElementById('heroExamBadge'), gr = document.getElementById('heroGreetingLine'), hn = document.getElementById('heroUserName');
       if (ex) ex.textContent = u.exam || 'SSC CGL / CDS 2026';
       if (gr && hn) {
-        if (activeUser && !activeUser.isGuest) { hn.textContent = u.name.split(' ')[0]; gr.classList.remove('hidden'); }
+        if (activeUser) { hn.textContent = u.name.split(' ')[0]; gr.classList.remove('hidden'); }
         else gr.classList.add('hidden');
       }
     }
@@ -1272,7 +1331,7 @@
       document.getElementById('authModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); if (!cbt.active && !formulaStudy.open) document.body.style.overflow = ''; }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); if (!cbt.active && !formulaStudy.open && isAppUnlocked()) document.body.style.overflow = ''; }
 
     function handleLoginSubmit(e) {
       e.preventDefault();
@@ -1280,7 +1339,7 @@
       const pass = document.getElementById('loginPassword').value;
       const user = getUsersList().find(u => u.username.toLowerCase() === uname && u.passHash === simpleHash(pass));
       if (!user) return showAuthError('Galat Username ya Password! Dobara check karein ya naya account banayein.');
-      activeUser = { ...user, isGuest: false };
+      activeUser = { ...user };
       localStorage.setItem(ACTIVE_USER_KEY, activeUser.id);
       recordLoginEvent(activeUser, 'Login');
       document.getElementById('loginForm').reset();
@@ -1301,7 +1360,7 @@
       if (list.some(u => u.username.toLowerCase() === uname.toLowerCase())) return showAuthError('Ye Username already registered hai. Login karein ya doosra username chunein.');
       const newUser = { id: 'u_' + Date.now().toString(36), name, username: uname, exam, passHash: simpleHash(pass), createdAt: new Date().toISOString() };
       list.push(newUser); saveUsersList(list);
-      activeUser = { ...newUser, isGuest: false };
+      activeUser = { ...newUser };
       localStorage.setItem(ACTIVE_USER_KEY, activeUser.id);
       recordLoginEvent(activeUser, 'Signup');
       document.getElementById('signupForm').reset();
@@ -1309,37 +1368,23 @@
       showToast(`Account created! Welcome, ${name.split(' ')[0]} 🎉`, 'success');
     }
 
-    function continueAsGuest() {
-      activeUser = { id: 'guest', name: 'Guest', username: 'guest', exam: 'SSC CGL / CDS 2026', isGuest: true };
-      localStorage.setItem(ACTIVE_USER_KEY, 'guest');
-      recordLoginEvent(activeUser, 'Guest');
-      closeAuthModal(); loadProgress(); updateUserUI(); refreshAll();
-      showToast('Continuing as Guest', 'success');
-    }
-
     function openProfileOrAuth() {
-      if (!activeUser) return openAuthModal('login', true);
-      const isGuest = Boolean(activeUser.isGuest);
-      document.getElementById('profAvatar').textContent = (activeUser.name || 'G').trim().charAt(0).toUpperCase();
-      document.getElementById('profName').textContent = activeUser.name || 'Guest User';
-      document.getElementById('profMeta').textContent = `@${activeUser.username || 'guest'} • ${activeUser.exam || 'SSC CGL 2026'}`;
+      if (!activeUser) return openAuthModal('login', false);
+      document.getElementById('profAvatar').textContent = (activeUser.name || 'U').trim().charAt(0).toUpperCase();
+      document.getElementById('profName').textContent = activeUser.name || 'Student';
+      document.getElementById('profMeta').textContent = `@${activeUser.username || 'user'} • ${activeUser.exam || 'SSC CGL 2026'}`;
       document.getElementById('profStreak').textContent = progress.streak || 1;
       document.getElementById('profAccuracy').textContent = `${progress.totalAttempts > 0 ? Math.round((progress.totalCorrect / progress.totalAttempts) * 100) : 0}%`;
       document.getElementById('profTests').textContent = progress.testsCompleted || 0;
-      document.getElementById('profEditBox').classList.toggle('hidden', isGuest);
-      document.getElementById('profGuestCta').classList.toggle('hidden', !isGuest);
-      document.getElementById('profLogoutBtn').textContent = isGuest ? 'Exit Guest' : 'Logout';
-      if (!isGuest) {
-        document.getElementById('profEditName').value = activeUser.name || '';
-        document.getElementById('profEditExam').value = activeUser.exam || 'SSC CGL 2026';
-      }
+      document.getElementById('profEditName').value = activeUser.name || '';
+      document.getElementById('profEditExam').value = activeUser.exam || 'SSC CGL 2026';
       document.getElementById('profileModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
-    function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); if (!cbt.active && !formulaStudy.open) document.body.style.overflow = ''; }
+    function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); if (!cbt.active && !formulaStudy.open && isAppUnlocked()) document.body.style.overflow = ''; }
 
     function saveProfileEdits() {
-      if (!activeUser || activeUser.isGuest) return;
+      if (!activeUser) return;
       const newName = document.getElementById('profEditName').value.trim();
       const newExam = document.getElementById('profEditExam').value;
       if (newName.length < 2) return showToast('Enter a valid name', 'error');
@@ -1474,7 +1519,7 @@
     }
 
     function openImageLightbox(src) { if (!src) return; lightboxScale = 1; const img = document.getElementById('lightboxImg'); img.src = src; img.style.transform = 'scale(1)'; document.getElementById('lightboxZoomPct').textContent = '100%'; document.getElementById('imageLightbox').classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
-    function closeImageLightbox() { document.getElementById('imageLightbox').classList.add('hidden'); if (!cbt.active && !formulaStudy.open) document.body.style.overflow = ''; }
+    function closeImageLightbox() { document.getElementById('imageLightbox').classList.add('hidden'); if (!cbt.active && !formulaStudy.open && isAppUnlocked()) document.body.style.overflow = ''; }
     function adjustLightboxZoom(d) { lightboxScale = Math.max(0.75, Math.min(3, Number((lightboxScale + d).toFixed(2)))); document.getElementById('lightboxImg').style.transform = `scale(${lightboxScale})`; document.getElementById('lightboxZoomPct').textContent = `${Math.round(lightboxScale * 100)}%`; }
     function resetLightboxZoom() { lightboxScale = 1; adjustLightboxZoom(0); }
 
@@ -1530,7 +1575,7 @@
     }
 
     function openFormulaModal(topic) { const items = formulasData.filter(f => f.topic === topic); if (!items.length) return; formulaStudy = { open: true, topic, mode: 'flashcards', queue: [...items], index: 0, flipped: false }; document.getElementById('fmTopicTitle').textContent = topic; document.getElementById('formulaModal').classList.remove('hidden'); document.body.style.overflow = 'hidden'; renderFormulaModalContent(); }
-    function closeFormulaModal() { formulaStudy.open = false; document.getElementById('formulaModal').classList.add('hidden'); if (!cbt.active) document.body.style.overflow = ''; renderHome(); }
+    function closeFormulaModal() { formulaStudy.open = false; document.getElementById('formulaModal').classList.add('hidden'); if (!cbt.active && isAppUnlocked()) document.body.style.overflow = ''; renderHome(); }
     function setFormulaModalMode(m) { formulaStudy.mode = m; renderFormulaModalContent(); }
     function flipFormulaCard() { formulaStudy.flipped = !formulaStudy.flipped; document.getElementById('fmFlipInner').classList.toggle('rotate-y-180', formulaStudy.flipped); renderMath(document.getElementById('fmFlashcardsView')); }
     function handleFormulaGotIt() { const c = formulaStudy.queue[formulaStudy.index]; if (c && !progress.masteredFormulas.includes(c.id)) { progress.masteredFormulas.push(c.id); saveProgress(); } formulaStudy.index++; formulaStudy.flipped = false; renderFormulaModalContent(); }
@@ -1664,7 +1709,6 @@
         const b = buildBatchCardsData(dppData).find(x => x.name === selectedDppBatch); if (!b) return backToDppBatchLobby();
         document.getElementById('dppBatchBanner').innerHTML = `<div class="flex flex-col sm:flex-row">${b.thumb ? `<div class="w-full sm:w-52 aspect-video sm:h-32 shrink-0 bg-slate-100"><img src="${escapeHtml(b.thumb)}" onerror="this.closest('div').style.display='none'" class="w-full h-full object-cover" /></div>` : ''}<div class="p-4 flex flex-col justify-center"><span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">Course Workspace</span><h2 class="text-lg font-black text-slate-900">${escapeHtml(b.name)}</h2><p class="text-xs text-slate-500 mt-0.5">${escapeHtml(b.subtitle || `${b.chapters.size} Chapters • ${b.sets.size} DPPs`)}</p></div></div>`;
 
-        // Update 3-tab buttons & visibility
         document.querySelectorAll('.course-sub-btn').forEach(btn => {
           const active = btn.dataset.ctab === courseSubTab;
           btn.className = active
@@ -1814,7 +1858,7 @@
     function closeNotesReader() {
       document.getElementById('notesReaderModal').classList.add('hidden');
       document.getElementById('nrBody').innerHTML = '';
-      if (!cbt.active && !formulaStudy.open) document.body.style.overflow = '';
+      if (!cbt.active && !formulaStudy.open && isAppUnlocked()) document.body.style.overflow = '';
     }
     function openNotesTestSetup(b, c, s) {
       const qs = notesTestData.filter(d => d.batch === b && d.chapter === c && d.set === s);
@@ -2024,7 +2068,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      initAuthSession(); loadProgress(); batchesMeta = [...DEFAULT_BATCHES]; pyqSeriesData = [...DEFAULT_PYQ]; formulasData = [...DEFAULT_FORMULAS];
+      initAppLock(); loadProgress(); batchesMeta = [...DEFAULT_BATCHES]; pyqSeriesData = [...DEFAULT_PYQ]; formulasData = [...DEFAULT_FORMULAS];
       refreshAll(); switchTab('home'); fetchAllRemoteData(false);
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
