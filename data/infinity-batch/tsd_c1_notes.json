@@ -1,0 +1,31 @@
+[
+  {
+    "id": "tsd-class-1",
+    "book": "Time, Speed & Distance",
+    "chapter": "Time, Speed & Distance — Class 1",
+    "part": "Class 1",
+    "subtitle": "Basics, Units & Conversion (km/h ↔ m/s)",
+    "pages": "6 Pages • 18 PYQs",
+    "summary": "Speed की मूल परिभाषा (एकांक समय में तय दूरी), 3 मूल सूत्र (S, D, T), Unit Conversion (5/18 व 18/5), और बिना speed निकाले सीधा Ratio/Distance से हल करने की tricks।",
+    "sections": [
+      {
+        "heading": "TSD Basics — Speed की परिभाषा और 3 Formulas",
+        "content": "• Speed = एकांक समय (1 hr / 1 min / 1 sec) में तय की गई दूरी।\n• उदाहरण: $10\\text{ hr}$ में $300\\text{ km} \\Rightarrow 1\\text{ hr}$ में $\\frac{300}{10} = 30\\text{ km} \\Rightarrow \\text{Speed} = 30\\text{ km/h}$।",
+        "formula": "• $\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}}$\n• $\\text{Distance} = \\text{Speed} \\times \\text{Time}$\n• $\\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}}$",
+        "trick": "कई सवालों में formula की जगह सीधा definition (1 hr = 60 min में कितना) लगाने से 2 सेकंड में उत्तर आता है, जैसे $20\\text{ km/h}$ पर $15\\text{ min}$ ($\\frac{1}{4}\\text{ hr}$) $= 5\\text{ km} = 5000\\text{ m}$।"
+      },
+      {
+        "heading": "Unit Conversion (km/h ↔ m/s)",
+        "content": "• $1\\text{ km/h} = \\frac{1000\\text{ m}}{3600\\text{ s}} = \\frac{5}{18}\\text{ m/s}$।\n• बड़ी इकाई ($\\text{km/h}$) से छोटी इकाई ($\\text{m/s}$) में जाने के लिए $\\frac{5}{18}$ से गुणा करें।\n• छोटी इकाई ($\\text{m/s}$) से बड़ी इकाई ($\\text{km/h}$) में जाने के लिए $\\frac{18}{5}$ से गुणा करें।",
+        "formula": "• $\\text{km/h} \\to \\text{m/s}: \\times \\frac{5}{18}$ (जैसे $72 \\times \\frac{5}{18} = 20\\text{ m/s}$)\n• $\\text{m/s} \\to \\text{km/h}: \\times \\frac{18}{5}$ (जैसे $15 \\times \\frac{18}{5} = 54\\text{ km/h}$)",
+        "trick": "18 का पहाड़ा और 5 का पहाड़ा याद रखें: $18\\text{ km/h} = 5\\text{ m/s}$, $36 = 10$, $54 = 15$, $72 = 20$, $90 = 25$, $144 = 40\\text{ m/s}$।"
+      },
+      {
+        "heading": "Ratio & Direct Distance Shortcut (बिना Speed निकाले)",
+        "content": "• समान समय में जैसी Speed का अनुपात होता है, वैसा ही Distance का अनुपात होता है ($D \\propto S$)।\n• समान चाल पर जैसा Time का अनुपात होता है, वैसा ही Distance का अनुपात होता है ($D \\propto T$)।",
+        "formula": "$\\text{Speed ratio } 7 : 8 \\text{ और } 8\\text{ unit} = 100 \\Rightarrow 1\\text{ unit} = 12.5 \\Rightarrow 7\\text{ unit} = 100 - 12.5 = 87.5$",
+        "trick": "जहाँ अनुपात या गुना (जैसे 3 गुना तेज, आधी चाल, 30% अधिक) दिया हो, वहाँ अलग से speed निकालने की ज़रूरत नहीं—सीधे distance पर ratio लगाएँ।"
+      }
+    ]
+  }
+]
