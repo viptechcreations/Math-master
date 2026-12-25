@@ -1,0 +1,427 @@
+[
+  {
+    "id": "inf-simp-dpp3-q1",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "Practice",
+    "q_en": "Simplify: $[0.08 - \\{3.5 - 4.9 - (12.5 - 7.8 - 4.6)\\}]$",
+    "q_hi": "सरल कीजिए: $[0.08 - \\{3.5 - 4.9 - (12.5 - 7.8 - 4.6)\\}]$",
+    "options": [
+      "$1.58$",
+      "$0.08$",
+      "$2.58$",
+      "$12.58$"
+    ],
+    "answer": 0,
+    "solution": "सबसे अंदर वाला $()$ bracket: $(12.5 - 7.8 - 4.6) = 12.5 - 12.4 = 0.1$।\n$\\{\\}$ bracket: $\\{3.5 - 4.9 - 0.1\\} = 3.5 - 5.0 = -1.5$।\n$[]$ bracket: $[0.08 - (-1.5)] = 0.08 + 1.5 = 1.58$।",
+    "trick": "$12.5 - 12.4 = 0.1 \\to 3.5 - 5.0 = -1.5 \\to 0.08 + 1.5 = 1.58$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q2",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2024, 26 Sep 2024, Shift 2",
+    "q_en": "Simplify: $(60 + 64 \\div 4 \\text{ of } 4) \\times \\{1000 \\div ((10 \\text{ of } (3 + 2)) \\times 2 \\text{ of } 5)\\} - 28 + (100 \\times 3 \\text{ of } 3)$",
+    "q_hi": "सरल कीजिए: $(60 + 64 \\div 4 \\text{ of } 4) \\times \\{1000 \\div ((10 \\text{ of } (3 + 2)) \\times 2 \\text{ of } 5)\\} - 28 + (100 \\times 3 \\text{ of } 3)$",
+    "options": [
+      "$600$",
+      "$1000$",
+      "$100$",
+      "$500$"
+    ],
+    "answer": 1,
+    "solution": "पहला bracket: $64 \\div 16 = 4 \\Rightarrow 60 + 4 = 64$।\nदूसरा bracket: $10 \\text{ of } 5 = 50$, $2 \\text{ of } 5 = 10 \\Rightarrow 1000 \\div (50 \\times 10) = 2$।\nतीसरा bracket: $100 \\times 9 = 900$।\nकुल: $64 \\times 2 - 28 + 900 = 128 - 28 + 900 = 1000$।",
+    "trick": "$64 \\times 2 - 28 = 100$, और $100 + 900 = 1000$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q3",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2024, 11 Sep 2024, Shift 2",
+    "q_en": "Simplify: $1020 \\div \\left[\\frac{4}{3} \\text{ of } (26 + 4) - 11\\frac{2}{3}\\right]$",
+    "q_hi": "सरल कीजिए: $1020 \\div \\left[\\frac{4}{3} \\text{ of } (26 + 4) - 11\\frac{2}{3}\\right]$",
+    "options": [
+      "$28$",
+      "$36$",
+      "$17$",
+      "$31$"
+    ],
+    "answer": 1,
+    "solution": "$(26 + 4) = 30 \\Rightarrow \\frac{4}{3} \\text{ of } 30 = 40$।\n$11\\frac{2}{3} = \\frac{35}{3} \\Rightarrow 40 - \\frac{35}{3} = \\frac{85}{3}$।\n$1020 \\div \\frac{85}{3} = 1020 \\times \\frac{3}{85} = 12 \\times 3 = 36$।",
+    "trick": "$1020 \\div 85 = 12 \\Rightarrow 12 \\times 3 = 36$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q4",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2024, 19 Sep 2024, Shift 1",
+    "q_en": "The value of $4\\frac{1}{6} \\div 25 \\times 75 \\div \\frac{1}{5} \\text{ of } 125$ is:",
+    "q_hi": "$4\\frac{1}{6} \\div 25 \\times 75 \\div \\frac{1}{5} \\text{ of } 125$ का मान है:",
+    "options": [
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$"
+    ],
+    "answer": 3,
+    "solution": "पहले 'of': $\\frac{1}{5} \\text{ of } 125 = 25$, और $4\\frac{1}{6} = \\frac{25}{6}$।\nबाएँ से दाएँ: $\\frac{25}{6} \\times \\frac{1}{25} \\times 75 \\times \\frac{1}{25} = \\frac{75}{150} = \\frac{1}{2}$।",
+    "trick": "$25$ से $25$ कटा, $75 \\div 25 = 3 \\Rightarrow \\frac{3}{6} = \\frac{1}{2}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q5",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2021, 20 Apr 2022, Shift 1",
+    "q_en": "The value of $\\left[25 + 8 \\div 2 - \\left\\{16 + (14 \\text{ of } 7 \\div 14) - \\left(18 \\div 12 \\text{ of } \\frac{1}{2}\\right)\\right\\}\\right]$ is:",
+    "q_hi": "$\\left[25 + 8 \\div 2 - \\left\\{16 + (14 \\text{ of } 7 \\div 14) - \\left(18 \\div 12 \\text{ of } \\frac{1}{2}\\right)\\right\\}\\right]$ का मान है:",
+    "options": [
+      "$6$",
+      "$3$",
+      "$9$",
+      "$12$"
+    ],
+    "answer": 2,
+    "solution": "$14 \\text{ of } 7 \\div 14 = 7$ और $18 \\div (12 \\text{ of } \\frac{1}{2}) = 18 \\div 6 = 3$।\n$\\{16 + 7 - 3\\} = 20$।\n$[25 + 4 - 20] = 9$।",
+    "trick": "$7 - 3 = 4 \\to 16 + 4 = 20 \\to 29 - 20 = 9$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q6",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2023, 26 Jul 2023, Shift 4",
+    "q_en": "Simplify: $120 \\div 15 \\text{ of } 4 + [11 \\times 4 \\div 4 \\text{ of } \\{4 \\times 2 - (8 - 11)\\}]$",
+    "q_hi": "सरल कीजिए: $120 \\div 15 \\text{ of } 4 + [11 \\times 4 \\div 4 \\text{ of } \\{4 \\times 2 - (8 - 11)\\}]$",
+    "options": [
+      "$\\frac{120}{61}$",
+      "$\\frac{61}{120}$",
+      "$3$",
+      "$-3$"
+    ],
+    "answer": 2,
+    "solution": "$(8 - 11) = -3 \\Rightarrow \\{8 - (-3)\\} = 11$।\n$[11 \\times 4 \\div (4 \\text{ of } 11)] = 44 \\div 44 = 1$।\nबाहर: $120 \\div (15 \\text{ of } 4) = 120 \\div 60 = 2$।\nकुल $= 2 + 1 = 3$।",
+    "trick": "$120 \\div 60 = 2$ और $44 \\div 44 = 1 \\Rightarrow 2 + 1 = 3$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q7",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2018, 6 Jun 2019, Shift 3",
+    "q_en": "The value of $16 \\div 4 \\text{ of } 4 \\times [3 \\div 4 \\text{ of } \\{4 \\times 3 \\div (3 + 3)\\}] \\div (2 \\div 4 \\text{ of } 8)$ is:",
+    "q_hi": "$16 \\div 4 \\text{ of } 4 \\times [3 \\div 4 \\text{ of } \\{4 \\times 3 \\div (3 + 3)\\}] \\div (2 \\div 4 \\text{ of } 8)$ का मान है:",
+    "options": [
+      "$6$",
+      "$9$",
+      "$48$",
+      "$16$"
+    ],
+    "answer": 0,
+    "solution": "$(3+3)=6 \\Rightarrow \\{12 \\div 6\\}=2 \\Rightarrow [3 \\div (4 \\text{ of } 2)] = \\frac{3}{8}$।\n$(2 \\div 32) = \\frac{1}{16}$ और $16 \\div 16 = 1$।\nअंत में $1 \\times \\frac{3}{8} \\div \\frac{1}{16} = \\frac{3}{8} \\times 16 = 6$।",
+    "trick": "$1 \\times \\frac{3}{8} \\times 16 = 6$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q8",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2021, 23 Aug 2021, Shift 3",
+    "q_en": "The value of $54 \\div 16 \\text{ of } 3 \\times [12 \\div 4 \\text{ of } \\{6 \\times 3 \\div (11 - 2)\\}] \\div (12 \\div 8 \\times 2)$ is:",
+    "q_hi": "$54 \\div 16 \\text{ of } 3 \\times [12 \\div 4 \\text{ of } \\{6 \\times 3 \\div (11 - 2)\\}] \\div (12 \\div 8 \\times 2)$ का मान है:",
+    "options": [
+      "$\\frac{3}{4}$",
+      "$\\frac{9}{16}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{9}{8}$"
+    ],
+    "answer": 1,
+    "solution": "$(11-2)=9 \\Rightarrow \\{18 \\div 9\\}=2 \\Rightarrow [12 \\div 8]=\\frac{3}{2}$।\n$(12 \\div 8 \\times 2) = \\frac{3}{2} \\times 2 = 3$ और $54 \\div 48 = \\frac{9}{8}$।\nकुल: $\\frac{9}{8} \\times \\frac{3}{2} \\div 3 = \\frac{9}{16}$।",
+    "trick": "$\\frac{9}{8} \\times \\frac{3}{2} \\times \\frac{1}{3} = \\frac{9}{16}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q9",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2021, 13 Aug 2021, Shift 3",
+    "q_en": "The value of $90 \\div 20 \\text{ of } 6 \\times [11 \\div 4 \\text{ of } \\{3 \\times 2 - (3 - 8)\\}] \\div (9 \\div 3 \\times 2)$ is:",
+    "q_hi": "$90 \\div 20 \\text{ of } 6 \\times [11 \\div 4 \\text{ of } \\{3 \\times 2 - (3 - 8)\\}] \\div (9 \\div 3 \\times 2)$ का मान है:",
+    "options": [
+      "$\\frac{1}{36}$",
+      "$\\frac{9}{8}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{1}{32}$"
+    ],
+    "answer": 3,
+    "solution": "$(3-8)=-5 \\Rightarrow \\{6 - (-5)\\}=11 \\Rightarrow [11 \\div 44] = \\frac{1}{4}$।\n$(9 \\div 3 \\times 2) = 6$ और $90 \\div 120 = \\frac{3}{4}$।\nकुल: $\\frac{3}{4} \\times \\frac{1}{4} \\div 6 = \\frac{3}{16} \\times \\frac{1}{6} = \\frac{1}{32}$।",
+    "trick": "$\\frac{3}{4} \\times \\frac{1}{4} \\times \\frac{1}{6} = \\frac{1}{32}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q10",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL Mains 2019, 16 Nov 2020",
+    "q_en": "The value of $4 \\div 12 \\text{ of } [3 \\div 4 \\text{ of } \\{(4 - 2) \\times 6 \\div 2\\}] - 2 \\times 6 \\div 8 + 3$ is:",
+    "q_hi": "$4 \\div 12 \\text{ of } [3 \\div 4 \\text{ of } \\{(4 - 2) \\times 6 \\div 2\\}] - 2 \\times 6 \\div 8 + 3$ का मान है:",
+    "options": [
+      "$3\\frac{1}{3}$",
+      "$4\\frac{1}{6}$",
+      "$7\\frac{1}{6}$",
+      "$2\\frac{1}{3}$"
+    ],
+    "answer": 1,
+    "solution": "$(4-2)=2 \\Rightarrow \\{2 \\times 6 \\div 2\\}=6 \\Rightarrow [3 \\div 24]=\\frac{1}{8}$।\n$12 \\text{ of } \\frac{1}{8} = \\frac{3}{2} \\Rightarrow 4 \\div \\frac{3}{2} = \\frac{8}{3}$।\n$2 \\times 6 \\div 8 = \\frac{3}{2} \\Rightarrow \\frac{8}{3} - \\frac{3}{2} + 3 = \\frac{25}{6} = 4\\frac{1}{6}$।",
+    "trick": "$\\frac{8}{3} - \\frac{3}{2} + 3 = \\frac{16 - 9 + 18}{6} = 4\\frac{1}{6}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q11",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2019, 4 Mar 2020, Shift 3",
+    "q_en": "The value of $\\frac{8 \\div [(8 - 3) \\div \\{(4 \\div 4 \\text{ of } 8) + 4 - 4 \\times 4 \\div 8\\} - 2]}{8 \\times 8 \\div 4 - 8 \\div 8 \\text{ of } 2 - 7}$ is:",
+    "q_hi": "$\\frac{8 \\div [(8 - 3) \\div \\{(4 \\div 4 \\text{ of } 8) + 4 - 4 \\times 4 \\div 8\\} - 2]}{8 \\times 8 \\div 4 - 8 \\div 8 \\text{ of } 2 - 7}$ का मान है:",
+    "options": [
+      "$\\frac{17}{8}$",
+      "$\\frac{8}{3}$",
+      "$\\frac{16}{170}$",
+      "$\\frac{2}{17}$"
+    ],
+    "answer": 1,
+    "solution": "अंश: $\\{\\frac{1}{8} + 4 - 2\\} = \\frac{17}{8} \\Rightarrow [5 \\div \\frac{17}{8} - 2] = \\frac{6}{17} \\Rightarrow 8 \\div \\frac{6}{17} = \\frac{68}{3}$।\nहर: $16 - \\frac{1}{2} - 7 = \\frac{17}{2}$।\nमान $= \\frac{68}{3} \\times \\frac{2}{17} = \\frac{8}{3}$।",
+    "trick": "$\\frac{68}{3} \\times \\frac{2}{17} = \\frac{4 \\times 2}{3} = \\frac{8}{3}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q12",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "Practice",
+    "q_en": "Simplify: $\\left[\\left(5\\frac{1}{4} \\div 3\\frac{1}{2} \\times \\frac{5}{12}\\right) - \\frac{3}{16}\\right] \\div \\left(3\\frac{4}{7} \\div \\frac{5}{14} \\text{ of } 6\\frac{2}{3}\\right) \\text{ of } 1\\frac{1}{3}$",
+    "q_hi": "सरल कीजिए: $\\left[\\left(5\\frac{1}{4} \\div 3\\frac{1}{2} \\times \\frac{5}{12}\\right) - \\frac{3}{16}\\right] \\div \\left(3\\frac{4}{7} \\div \\frac{5}{14} \\text{ of } 6\\frac{2}{3}\\right) \\text{ of } 1\\frac{1}{3}$",
+    "options": [
+      "$\\frac{5}{32}$",
+      "$\\frac{17}{32}$",
+      "$\\frac{3}{32}$",
+      "$\\frac{7}{32}$"
+    ],
+    "answer": 3,
+    "solution": "पहला bracket: $(\\frac{21}{4} \\times \\frac{2}{7} \\times \\frac{5}{12}) - \\frac{3}{16} = \\frac{5}{8} - \\frac{3}{16} = \\frac{7}{16}$।\nदूसरा bracket: $\\frac{25}{7} \\div (\\frac{5}{14} \\times \\frac{20}{3}) = \\frac{25}{7} \\times \\frac{21}{50} = \\frac{3}{2}$।\nअब 'of' पहले: $\\frac{3}{2} \\text{ of } \\frac{4}{3} = 2 \\Rightarrow \\frac{7}{16} \\div 2 = \\frac{7}{32}$।",
+    "trick": "$\\frac{7}{16} \\div 2 = \\frac{7}{32}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q13",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CHSL 2024",
+    "q_en": "Simplify: $\\frac{5 + 7 \\times 5 \\div 8 \\text{ of } 5 + 3 \\div 3 \\times 5}{6 \\div 6 \\text{ of } 4 + 9 \\times 9 \\div 3 \\times 2 \\times 2}$",
+    "q_hi": "सरल कीजिए: $\\frac{5 + 7 \\times 5 \\div 8 \\text{ of } 5 + 3 \\div 3 \\times 5}{6 \\div 6 \\text{ of } 4 + 9 \\times 9 \\div 3 \\times 2 \\times 2}$",
+    "options": [
+      "$\\frac{77}{861}$",
+      "$\\frac{97}{881}$",
+      "$\\frac{87}{866}$",
+      "$\\frac{67}{859}$"
+    ],
+    "answer": 2,
+    "solution": "अंश $= 5 + 35 \\div 40 + 5 = 10\\frac{7}{8} = \\frac{87}{8}$।\nहर $= \\frac{1}{4} + 27 \\times 4 = \\frac{1}{4} + 108 = \\frac{433}{4}$।\nमान $= \\frac{87}{8} \\times \\frac{4}{433} = \\frac{87}{866}$।",
+    "trick": "Ultra Calci: अंश $\\frac{87}{8}$ आते ही सिर्फ़ Option C के अंश में $87$ है $\\Rightarrow \\frac{87}{866}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q14",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CHSL 2024",
+    "q_en": "Simplify: $\\frac{2 \\times 2 + 2}{2 \\div 2 \\times 2} \\div \\frac{\\left[\\frac{1}{2} \\div \\frac{1}{2} \\text{ of } \\frac{1}{2}\\right]}{\\left[\\frac{1}{2} + \\frac{1}{2} \\text{ of } \\frac{1}{2}\\right]}$",
+    "q_hi": "सरल कीजिए: $\\frac{2 \\times 2 + 2}{2 \\div 2 \\times 2} \\div \\frac{\\left[\\frac{1}{2} \\div \\frac{1}{2} \\text{ of } \\frac{1}{2}\\right]}{\\left[\\frac{1}{2} + \\frac{1}{2} \\text{ of } \\frac{1}{2}\\right]}$",
+    "options": [
+      "$2\\frac{1}{8}$",
+      "$3\\frac{1}{8}$",
+      "$1\\frac{1}{8}$",
+      "$4\\frac{1}{8}$"
+    ],
+    "answer": 2,
+    "solution": "पहला भाग: $\\frac{6}{2} = 3$।\nदूसरा भाग: $\\frac{\\frac{1}{2} \\div \\frac{1}{4}}{\\frac{1}{2} + \\frac{1}{4}} = \\frac{2}{3/4} = \\frac{8}{3}$।\nकुल $= 3 \\div \\frac{8}{3} = \\frac{9}{8} = 1\\frac{1}{8}$।",
+    "trick": "$3 \\div \\frac{8}{3} = \\frac{9}{8} = 1\\frac{1}{8}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q15",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "RRB Group D 2025",
+    "q_en": "Simplify: $\\frac{\\frac{7}{2} \\div \\frac{3}{2} \\times \\frac{5}{2}}{8 \\div \\frac{5}{2} \\text{ of } \\frac{1}{2}} \\div \\frac{25}{8}$",
+    "q_hi": "सरल कीजिए: $\\frac{\\frac{7}{2} \\div \\frac{3}{2} \\times \\frac{5}{2}}{8 \\div \\frac{5}{2} \\text{ of } \\frac{1}{2}} \\div \\frac{25}{8}$",
+    "options": [
+      "$\\frac{7}{24}$",
+      "$\\frac{11}{24}$",
+      "$\\frac{13}{24}$",
+      "$\\frac{5}{24}$"
+    ],
+    "answer": 0,
+    "solution": "अंश $= \\frac{7}{2} \\times \\frac{2}{3} \\times \\frac{5}{2} = \\frac{35}{6}$।\nहर $= 8 \\div \\frac{5}{4} = \\frac{32}{5}$।\nमान $= \\frac{35}{6} \\times \\frac{5}{32} \\times \\frac{8}{25} = \\frac{7}{24}$।",
+    "trick": "अंश में $7$ का factor है $\\Rightarrow$ options में सिर्फ़ $\\frac{7}{24}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q16",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "RRB JE CBT-1 2026, 28 Oct 2026, Shift 1",
+    "q_en": "Evaluate: $\\left(\\frac{18}{18} \\div \\frac{18}{9}\\right) \\div \\left(\\frac{2}{10} \\times \\frac{20}{6} + \\frac{2}{6}\\right) + \\frac{9}{11} \\div \\frac{18}{14} \\text{ of } \\frac{14}{11}$",
+    "q_hi": "$\\left(\\frac{18}{18} \\div \\frac{18}{9}\\right) \\div \\left(\\frac{2}{10} \\times \\frac{20}{6} + \\frac{2}{6}\\right) + \\frac{9}{11} \\div \\frac{18}{14} \\text{ of } \\frac{14}{11}$ का मान ज्ञात कीजिए।",
+    "options": [
+      "$9$",
+      "$1$",
+      "$4$",
+      "$2$"
+    ],
+    "answer": 1,
+    "solution": "पहला bracket $= 1 \\div 2 = \\frac{1}{2}$।\nदूसरा bracket $= \\frac{2}{3} + \\frac{1}{3} = 1$।\n'of' भाग $= \\frac{18}{11} \\Rightarrow \\frac{9}{11} \\div \\frac{18}{11} = \\frac{1}{2}$।\nकुल $= \\frac{1}{2} + \\frac{1}{2} = 1$।",
+    "trick": "$\\frac{1}{2} \\div 1 + \\frac{1}{2} = 1$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q17",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CHSL 31 May 2022, Shift 1",
+    "q_en": "$8 + [16 - \\{7 + 4 - (9 \\text{ of } 3 + 6 - 4 \\times 7)\\}] = ?$",
+    "q_hi": "$8 + [16 - \\{7 + 4 - (9 \\text{ of } 3 + 6 - 4 \\times 7)\\}] = ?$",
+    "options": [
+      "$21$",
+      "$16$",
+      "$18$",
+      "$23$"
+    ],
+    "answer": 2,
+    "solution": "$(27 + 6 - 28) = 5 \\Rightarrow \\{11 - 5\\} = 6 \\Rightarrow [16 - 6] = 10 \\Rightarrow 8 + 10 = 18$।",
+    "trick": "$27-28=-1 \\to -1+6=5 \\to 11-5=6 \\to 16-6=10 \\to 8+10=18$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q18",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL Pre 2023",
+    "q_en": "What is the value of $6 - (6 \\div 2 - 3 + 7 - 2) \\times [\\{3 - 2 \\div 2\\} \\times 5 - 6]$?",
+    "q_hi": "$6 - (6 \\div 2 - 3 + 7 - 2) \\times [\\{3 - 2 \\div 2\\} \\times 5 - 6]$ का मान क्या है?",
+    "options": [
+      "$-4$",
+      "$-14$",
+      "$-12$",
+      "$-16$"
+    ],
+    "answer": 1,
+    "solution": "पहला bracket: $(3 - 3 + 7 - 2) = 5$।\nदूसरा bracket: $[\\{3 - 1\\} \\times 5 - 6] = [10 - 6] = 4$।\nकुल: $6 - 5 \\times 4 = 6 - 20 = -14$।",
+    "trick": "$6 - (5 \\times 4) = 6 - 20 = -14$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q19",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "RRB ALP CBT-II 2025",
+    "q_en": "The value of $32 - 4[4 + 5\\{4 - 4 \\times (\\overline{6 - 2}) + 4\\} - 18] \\div 6$ is:",
+    "q_hi": "$32 - 4[4 + 5\\{4 - 4 \\times (\\overline{6 - 2}) + 4\\} - 18] \\div 6$ का मान है:",
+    "options": [
+      "$58$",
+      "$68$",
+      "$60$",
+      "$56$"
+    ],
+    "answer": 1,
+    "solution": "$(\\overline{6-2}) = 4 \\Rightarrow \\{4 - 16 + 4\\} = -8 \\Rightarrow [4 - 40 - 18] = -54$।\nअब $4 \\times (-54) \\div 6 = -36 \\Rightarrow 32 - (-36) = 68$।",
+    "trick": "$54 \\div 6 = 9 \\Rightarrow 32 + 4 \\times 9 = 32 + 36 = 68$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q20",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CPO 2020",
+    "q_en": "The value of $\\frac{2}{3} \\div \\frac{3}{10} \\text{ of } \\frac{4}{9} - \\frac{4}{5} \\times \\frac{11}{9} \\div \\frac{8}{15} + \\frac{3}{4} \\div \\frac{1}{2}$ is:",
+    "q_hi": "$\\frac{2}{3} \\div \\frac{3}{10} \\text{ of } \\frac{4}{9} - \\frac{4}{5} \\times \\frac{11}{9} \\div \\frac{8}{15} + \\frac{3}{4} \\div \\frac{1}{2}$ का मान क्या है?",
+    "options": [
+      "$\\frac{29}{6}$",
+      "$\\frac{17}{9}$",
+      "$\\frac{14}{3}$",
+      "$\\frac{49}{12}$"
+    ],
+    "answer": 2,
+    "solution": "$\\frac{3}{10} \\text{ of } \\frac{4}{9} = \\frac{2}{15} \\Rightarrow \\frac{2}{3} \\div \\frac{2}{15} = 5$।\n$\\frac{4}{5} \\times \\frac{11}{9} \\times \\frac{15}{8} = \\frac{11}{6}$ और $\\frac{3}{4} \\times 2 = \\frac{3}{2}$।\nकुल $= 5 - \\frac{11}{6} + \\frac{3}{2} = \\frac{30 - 11 + 9}{6} = \\frac{28}{6} = \\frac{14}{3}$।",
+    "trick": "$5 - \\frac{11}{6} + \\frac{9}{6} = 5 - \\frac{1}{3} = \\frac{14}{3}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q21",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2018",
+    "q_en": "The value of $9\\frac{3}{4} + \\left[2\\frac{1}{6} \\div \\left\\{4\\frac{1}{3} - \\left(2\\frac{1}{2} + \\frac{3}{4}\\right)\\right\\}\\right]$ is:",
+    "q_hi": "$9\\frac{3}{4} + \\left[2\\frac{1}{6} \\div \\left\\{4\\frac{1}{3} - \\left(2\\frac{1}{2} + \\frac{3}{4}\\right)\\right\\}\\right]$ का मान है:",
+    "options": [
+      "$\\frac{15}{4}$",
+      "$4$",
+      "$\\frac{47}{4}$",
+      "$3$"
+    ],
+    "answer": 2,
+    "solution": "$(2\\frac{1}{2} + \\frac{3}{4}) = \\frac{13}{4} \\Rightarrow \\{\\frac{13}{3} - \\frac{13}{4}\\} = \\frac{13}{12}$।\n$2\\frac{1}{6} \\div \\frac{13}{12} = \\frac{13}{6} \\times \\frac{12}{13} = 2$।\nकुल $= 9\\frac{3}{4} + 2 = 11\\frac{3}{4} = \\frac{47}{4}$।",
+    "trick": "$9\\frac{3}{4} + 2 = 11\\frac{3}{4} = \\frac{47}{4}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q22",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "Practice",
+    "q_en": "The value of $5\\frac{2}{3} \\div 1\\frac{2}{3} \\text{ of } 4\\frac{1}{4} - 2\\frac{4}{5} + \\left(2\\frac{1}{3} + 2\\frac{1}{2} - \\frac{1}{6}\\right) \\div 2\\frac{1}{3} + 5\\frac{1}{3} \\times \\frac{3}{4} \\div 2\\frac{2}{3}$ is:",
+    "q_hi": "$5\\frac{2}{3} \\div 1\\frac{2}{3} \\text{ of } 4\\frac{1}{4} - 2\\frac{4}{5} + \\left(2\\frac{1}{3} + 2\\frac{1}{2} - \\frac{1}{6}\\right) \\div 2\\frac{1}{3} + 5\\frac{1}{3} \\times \\frac{3}{4} \\div 2\\frac{2}{3}$ का मान है:",
+    "options": [
+      "$\\frac{5}{4}$",
+      "$\\frac{3}{8}$",
+      "$\\frac{4}{3}$",
+      "$\\frac{3}{2}$"
+    ],
+    "answer": 3,
+    "solution": "$\\frac{17}{3} \\div (\\frac{5}{3} \\times \\frac{17}{4}) = \\frac{4}{5}$; bracket $= \\frac{14}{3} \\div \\frac{7}{3} = 2$; अंतिम पद $= \\frac{16}{3} \\times \\frac{3}{4} \\times \\frac{3}{8} = \\frac{3}{2}$।\nकुल $= \\frac{4}{5} - \\frac{14}{5} + 2 + \\frac{3}{2} = -2 + 2 + \\frac{3}{2} = \\frac{3}{2}$।",
+    "trick": "$\\frac{4}{5} - \\frac{14}{5} = -2$, जो $+2$ से कट जाएगा $\\Rightarrow \\frac{3}{2}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q23",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC Selection Post Phase 14, 16 Sep 2026, Shift 2",
+    "q_en": "If $(48 \\div 36 \\times 3) - (15 \\div 9 \\times (40 - 31) - 10) + 2P = 8 \\div 4$, then find the value of $P$.",
+    "q_hi": "अगर $(48 \\div 36 \\times 3) - (15 \\div 9 \\times (40 - 31) - 10) + 2P = 8 \\div 4$ है, तो $P$ का मान क्या होगा?",
+    "options": [
+      "$2$",
+      "$\\frac{2}{3}$",
+      "$\\frac{3}{2}$",
+      "$72$"
+    ],
+    "answer": 2,
+    "solution": "पहला bracket $= \\frac{48}{36} \\times 3 = 4$।\nदूसरा bracket $= \\frac{15}{9} \\times 9 - 10 = 15 - 10 = 5$।\n$4 - 5 + 2P = 2 \\Rightarrow 2P = 3 \\Rightarrow P = \\frac{3}{2}$।",
+    "trick": "$4 - 5 + 2P = 2 \\Rightarrow 2P = 3 \\Rightarrow P = \\frac{3}{2}$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q24",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL Pre 2025",
+    "q_en": "Simplify: $(2.4 + 3.125) \\times 0.25 - (0.75 \\div 0.3)$",
+    "q_hi": "सरल करें: $(2.4 + 3.125) \\times 0.25 - (0.75 \\div 0.3)$",
+    "options": [
+      "$-1.11875$",
+      "$1.11875$",
+      "$2.8756$",
+      "$-2.8756$"
+    ],
+    "answer": 0,
+    "solution": "$2.4 + 3.125 = 5.525$ और $0.75 \\div 0.3 = 2.5$।\n$5.525 \\times 0.25 = 1.38125 \\Rightarrow 1.38125 - 2.5 = -1.11875$।",
+    "trick": "Ultra Calci: Last decimal digit $5 \\times 5 \\to 5$ (Option A/B) और $1.38 < 2.5$ तो मान negative होगा $\\Rightarrow -1.11875$।"
+  },
+  {
+    "id": "inf-simp-dpp3-q25",
+    "chapter": "Simplification",
+    "set": "DPP 3",
+    "exam": "SSC CGL 2023 Tier-I",
+    "q_en": "Simplify the given expression: $15 - (-5) \\times \\{4 - (7 - 3)\\} \\div [3 \\times \\{5 + (-3) \\times (-6)\\}]$",
+    "q_hi": "दिए गए व्यंजक का मान ज्ञात कीजिए: $15 - (-5) \\times \\{4 - (7 - 3)\\} \\div [3 \\times \\{5 + (-3) \\times (-6)\\}]$",
+    "options": [
+      "$21$",
+      "$15$",
+      "$88$",
+      "$125$"
+    ],
+    "answer": 1,
+    "solution": "$(7 - 3) = 4 \\Rightarrow \\{4 - 4\\} = 0$।\nअब $15 - (-5) \\times 0 \\div 69 = 15 - 0 = 15$।",
+    "trick": "Ultra Calci: $\\{4 - (7 - 3)\\} = 0$ दिखते ही पूरा गुणा-भाग वाला हिस्सा $0$ हो जाएगा, $[]$ हल करने की ज़रूरत ही नहीं $\\Rightarrow 15$।"
+  }
+]
