@@ -1,0 +1,31 @@
+[
+  {
+    "id": "tsd-class-2",
+    "book": "Time, Speed & Distance",
+    "chapter": "Time, Speed & Distance — Class 2",
+    "part": "Class 2",
+    "subtitle": "Distance Same = उल्टा Ratio (Inverse Ratio)",
+    "pages": "5 Pages • 14 PYQs",
+    "summary": "जब दूरी समान (Distance Constant) हो, तो Speed और Time का अनुपात एक-दूसरे का उल्टा होता है। 3-term inverse ratio, percentage-fraction trick, और early/late वाले सवालों का 1-लाइन Unit Method।",
+    "sections": [
+      {
+        "heading": "Concept 1: Distance Same = Speed और Time का उल्टा Ratio",
+        "content": "• जब दूरी समान हो: $D = S_1 \\times T_1 = S_2 \\times T_2 \\Rightarrow \\frac{S_1}{S_2} = \\frac{T_2}{T_1}$।\n• Speed ज़्यादा तो Time कम ($S \\propto \\frac{1}{T}$)।\n• उदाहरण: $120\\text{ km}$ के लिए $40\\text{ km/h}$ से $3\\text{ hr}$ और $60\\text{ km/h}$ से $2\\text{ hr}$ लगते हैं $\\Rightarrow$ Speed $2 : 3$, तो Time $3 : 2$।",
+        "formula": "• $\\frac{S_1}{S_2} = \\frac{T_2}{T_1}$\n• 3-term inverse: $4 : 5 : 6 \\to \\frac{1}{4} : \\frac{1}{5} : \\frac{1}{6} \\xrightarrow{\\times 60} 15 : 12 : 10$",
+        "trick": "3-term inverse निकालने के लिए पूरा LCM लेने से पहले सिर्फ़ पहले दो का उल्टा ratio options में चेक करें (जैसे $2 : 3 \\to 3 : 2$)—अक्सर एक ही option मैच होता है।"
+      },
+      {
+        "heading": "Common Mistake: Percentage Change में उल्टा Ratio",
+        "content": "• अगर Speed $25\\%$ बढ़े, तो Time $25\\%$ कम नहीं होता!\n• Speed $25\\%$ बढ़ी ($\\frac{1}{4}$) $\\Rightarrow$ Speed $4 : 5 \\Rightarrow$ Time $5 : 4 \\Rightarrow 5$ पर $1$ कम $= 20\\%$ कम।",
+        "formula": "• Time $14\\frac{2}{7}\\%$ ($\\frac{1}{7}$) बढ़ा $\\Rightarrow$ Time $7 : 8 \\Rightarrow$ Speed $8 : 7 \\Rightarrow \\frac{1}{8} = 12\\frac{1}{2}\\%$ कम",
+        "trick": "Fraction में बढ़ा या घटा देख कर सीधा उल्टा ratio लिखो—परसेंटेज के जाल में कभी नहीं फँसोगे।"
+      },
+      {
+        "heading": "Early / Late & Distance Change (Unit Method)",
+        "content": "• जब चाल सामान्य की $\\frac{a}{b}$ हो जाए: Speed $b : a \\Rightarrow$ Time $a : b$। दोनों का अंतर (units) $=$ Early/Late समय।\n• अगर सवाल में दूरी बदल जाए (जैसे $5x$, दोगुनी, या $\\frac{5}{6}$ भाग), तो पहले वही दूरी मानकर नया समय निकालें, फिर अंत में समय को भी उसी गुना ($\\times 5$, $\\times 2$, या $\\times \\frac{5}{6}$) कर दें।",
+        "formula": "• Speed $7 : 3 \\Rightarrow$ Time $3 : 7 \\Rightarrow 4\\text{ units} = 20\\text{ min} \\Rightarrow 1\\text{ unit} = 5\\text{ min} \\Rightarrow$ Usual Time $= 3 \\times 5 = 15\\text{ min}$",
+        "trick": "ध्यान से पढ़ें कि सवाल में 'सामान्य समय (usual time)' पूछा है या 'नया समय', और 'कितनी speed बढ़ानी है' पूछा है या 'नई speed'।"
+      }
+    ]
+  }
+]
