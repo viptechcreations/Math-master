@@ -1,0 +1,39 @@
+[
+  {
+    "id": "simp-class-3",
+    "book": "Simplification",
+    "chapter": "Simplification — Class 3",
+    "part": "Class 3",
+    "subtitle": "BODMAS, Bar (Vinculum), Brackets & 'of' Trap",
+    "pages": "6 Pages • 18 PYQs",
+    "summary": "BODMAS ka exact order (Bar → Brackets → of → ÷/× Left-to-Right → +/- Left-to-Right), nested brackets shortcut, fraction division, decimals aur 'of' trap.",
+    "sections": [
+      {
+        "heading": "BODMAS Rule — Order of Operations (हल करने का क्रम)",
+        "content": "1. Bar (Vinculum): रेखा सबसे पहले हल होती है।\n2. Brackets: अंदर से बाहर — $() \\to \\{\\} \\to []$।\n3. of (का): गुणा है, लेकिन $\\div$ और $\\times$ से पहले हल होता है।\n4. $\\div$ और $\\times$: बराबर दर्जा — हमेशा Left to Right (बाएँ से दाएँ)।\n5. $+$ और $-$: बराबर दर्जा — हमेशा Left to Right (बाएँ से दाएँ)।",
+        "formula": "• Bar: $12 - \\overline{16 - 10} = 12 - 6 = 6$\n• of vs $\\times$: $12 \\div 3 \\text{ of } 2 = 12 \\div 6 = 2$, लेकिन $12 \\div 3 \\times 2 = 8$\n• Left to Right: $4 \\div 8 \\times 2 = 0.5 \\times 2 = 1$ (गलत: $4 \\div 16 = 0.25$)\n• $+ / -$: $10 - 4 + 2 = 6 + 2 = 8$ (गलत: $10 - 6 = 4$)",
+        "trick": "कभी भी $\\times$ को $\\div$ से पहले या $+$ को $-$ से पहले मत करना जब $\\div$ या $-$ बाईं तरफ पहले आया हो।"
+      },
+      {
+        "heading": "Type 5: Bar (Vinculum) & Nested Brackets",
+        "content": "Bar के नीचे वाला हिस्सा सबसे पहले हल करें, फिर छोटे से बड़े bracket तक बाहर आएँ।",
+        "formula": "• $a - (b - c) = a - b + c$\n• $a - [a - \\{a - (a - x)\\}] = x$",
+        "trick": "$a - [a - \\{a - (a - x)\\}]$ पैटर्न में सारे $a$ आपस में कट जाते हैं और सीधा उत्तर $= x$ आता है!",
+        "example": "$30 - [30 - \\{30 - (30 - 30 \\times 3)\\}] \\Rightarrow$ यहाँ $x = 30 \\times 3 = 90$।"
+      },
+      {
+        "heading": "Fraction Division & Decimals Shortcut",
+        "content": "• Fraction $\\div$: भाग ($\\div$) को गुणा ($\\times$) बनाओ और दूसरी fraction उलट दो।\n• Decimals: Integer भाग और Decimal भाग अलग-अलग जोड़ो/घटाओ।",
+        "formula": "$\\frac{a}{b} \\div \\frac{c}{d} = \\frac{a}{b} \\times \\frac{d}{c}$",
+        "trick": "Decimal वाले सवालों में आखिरी decimal digit निकालते ही 1 सेकंड में सही option मिल जाता है।"
+      },
+      {
+        "heading": "Type 6: BODMAS — The 'of' (का) Trap",
+        "content": "जहाँ भी 'of' (का) दिखे, उसे $\\div$ से पहले solve करना अनिवार्य है।",
+        "formula": "$a \\div b \\text{ of } c = a \\div (b \\times c)$",
+        "trick": "'of' दिखे तो मन में तुरंत उसके चारों तरफ bracket बना लो, फिर $\\div$ करो।",
+        "example": "$15 \\div 3 \\text{ of } 2 \\times 2 = 15 \\div 6 \\times 2 = \\frac{5}{2} \\times 2 = 5$।"
+      }
+    ]
+  }
+]
