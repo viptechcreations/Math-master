@@ -10,21 +10,27 @@
       "simp_c2_notes.json",
       "simp_c3_notes.json",
       "simp_c4_notes.json",
-      "simp_c5_notes.json"
+      "simp_c5_notes.json",
+      "tsd_c1_notes.json",
+      "tsd_c2_notes.json"
     ],
     "notes_test_files": [
       "notes_test.json",
       "simp_c2_test.json",
       "simp_c3_test.json",
       "simp_c4_test.json",
-      "simp_c5_test.json"
+      "simp_c5_test.json",
+      "tsd_c1_test.json",
+      "tsd_c2_test.json"
     ],
     "dpp_files": [
       "dpp.json",
       "simp_dpp2.json",
       "simp_dpp3.json",
       "simp_dpp4.json",
-      "simp_dpp5.json"
+      "simp_dpp5.json",
+      "tsd_dpp1.json",
+      "tsd_dpp2.json"
     ]
   },
   {
