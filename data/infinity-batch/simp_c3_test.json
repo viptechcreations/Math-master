@@ -1,0 +1,308 @@
+[
+  {
+    "id": "inf-simp-c3-q1",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CGL 2023 Tier-II, 26 Oct 2023, Shift 1",
+    "q_en": "Solve the following expression: $50 - [20 + (30 - (25 - 5))]$",
+    "q_hi": "निम्नलिखित व्यंजक को हल कीजिए: $50 - [20 + (30 - (25 - 5))]$",
+    "options": [
+      "$10$",
+      "$30$",
+      "$20$",
+      "$40$"
+    ],
+    "answer": 2,
+    "solution": "अंदर से बाहर हल करें: $(25 - 5) = 20 \\Rightarrow (30 - 20) = 10 \\Rightarrow [20 + 10] = 30 \\Rightarrow 50 - 30 = 20$।",
+    "trick": "Brackets अंदर से बाहर: $25-5=20 \\to 30-20=10 \\to 20+10=30 \\to 50-30=20$।"
+  },
+  {
+    "id": "inf-simp-c3-q2",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CPO 2024, 28 Jun 2024, Shift 3",
+    "q_en": "Simplify: $13.5 - [5 + 0.5 \\times (9 - 3 \\times 2)]$",
+    "q_hi": "सरल कीजिए: $13.5 - [5 + 0.5 \\times (9 - 3 \\times 2)]$",
+    "options": [
+      "$5$",
+      "$7$",
+      "$6$",
+      "$8$"
+    ],
+    "answer": 1,
+    "solution": "छोटा bracket पहले: $(9 - 3 \\times 2) = 9 - 6 = 3$। फिर $[5 + 0.5 \\times 3] = 5 + 1.5 = 6.5$। अंत में $13.5 - 6.5 = 7$।",
+    "trick": "$0.5 \\times 3 = 1.5 \\Rightarrow 5 + 1.5 = 6.5 \\Rightarrow 13.5 - 6.5 = 7$।"
+  },
+  {
+    "id": "inf-simp-c3-q3",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CGL 2023, 26 Jul 2023, Shift 4",
+    "q_en": "Find the value of $14 \\div 7 \\times 1 + 3 - [18 - \\{15 - (7 - 7 - 2)\\}]$.",
+    "q_hi": "$14 \\div 7 \\times 1 + 3 - [18 - \\{15 - (7 - 7 - 2)\\}]$ का मान ज्ञात कीजिए।",
+    "options": [
+      "$5$",
+      "$6$",
+      "$4$",
+      "$3$"
+    ],
+    "answer": 2,
+    "solution": "$(7 - 7 - 2) = -2 \\Rightarrow \\{15 - (-2)\\} = 17 \\Rightarrow [18 - 17] = 1$। अब $14 \\div 7 \\times 1 + 3 - 1 = 2 + 3 - 1 = 4$।",
+    "trick": "$7$ और $-7$ कट गए $\\to -2$, बाहर minus से $+2 \\to 15+2=17 \\to 18-17=1 \\to 2+3-1=4$।"
+  },
+  {
+    "id": "inf-simp-c3-q4",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC MTS 2022, 15 May 2023, Shift 2",
+    "q_en": "What is the value of $9 \\times 121 + 11 \\times 84 \\div 4$?",
+    "q_hi": "$9 \\times 121 + 11 \\times 84 \\div 4$ का मान क्या है?",
+    "options": [
+      "$1240$",
+      "$1320$",
+      "$1230$",
+      "$1340$"
+    ],
+    "answer": 1,
+    "solution": "पहले भाग: $84 \\div 4 = 21 \\Rightarrow 9 \\times 121 + 11 \\times 21 = 11(99 + 21) = 11 \\times 120 = 1320$।",
+    "trick": "Ultra Calci (Multiple of 11): $121$ और $11$ दोनों $11$ के multiple हैं $\\Rightarrow$ options में सिर्फ़ $1320$ ही $11$ से कटता है।"
+  },
+  {
+    "id": "inf-simp-c3-q5",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB NTPC 2025 (Graduate)",
+    "q_en": "Evaluate: $30 - [30 - \\{30 - (30 - 30 \\times 3)\\}]$",
+    "q_hi": "$30 - [30 - \\{30 - (30 - 30 \\times 3)\\}]$ का मान ज्ञात कीजिए।",
+    "options": [
+      "$107$",
+      "$105$",
+      "$109$",
+      "$90$"
+    ],
+    "answer": 3,
+    "solution": "पैटर्न $a - [a - \\{a - (a - x)\\}] = x$ में सभी $a$ कट जाते हैं। यहाँ $a = 30$ और $x = 30 \\times 3 = 90$।",
+    "trick": "Direct Pattern: $a - [a - \\{a - (a - x)\\}] = x = 30 \\times 3 = 90$।"
+  },
+  {
+    "id": "inf-simp-c3-q6",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB NTPC 2025 (Graduate)",
+    "q_en": "Simplify: $144 \\div \\left[\\frac{8}{4} \\times \\{7 + 7 - (5 + 8 - (9 + 2))\\}\\right]$",
+    "q_hi": "सरल कीजिए: $144 \\div \\left[\\frac{8}{4} \\times \\{7 + 7 - (5 + 8 - (9 + 2))\\}\\right]$",
+    "options": [
+      "$6$",
+      "$11$",
+      "$3$",
+      "$9$"
+    ],
+    "answer": 0,
+    "solution": "$(9 + 2) = 11 \\Rightarrow (5 + 8 - 11) = 2 \\Rightarrow \\{7 + 7 - 2\\} = 12 \\Rightarrow [2 \\times 12] = 24 \\Rightarrow 144 \\div 24 = 6$।",
+    "trick": "अंदर से बाहर: $11 \\to 2 \\to 12 \\to 2 \\times 12 = 24 \\to 144 \\div 24 = 6$।"
+  },
+  {
+    "id": "inf-simp-c3-q7",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CHSL 30/11/2025 (Shift-02)",
+    "q_en": "Solve: $(111 \\times 5^4) = ?$",
+    "q_hi": "हल करें: $(111 \\times 5^4) = ?$",
+    "options": [
+      "$67000$",
+      "$69375$",
+      "$76500$",
+      "$77200$"
+    ],
+    "answer": 1,
+    "solution": "$5^4 = 625 \\Rightarrow 111 \\times 625 = 625(100 + 10 + 1) = 62500 + 6250 + 625 = 69375$।",
+    "trick": "Ultra Calci (Unit Digit): $5$ की किसी भी power का unit digit $5$ होता है ($1 \\times 5 = 5$) $\\Rightarrow$ सिर्फ़ $69375$।"
+  },
+  {
+    "id": "inf-simp-c3-q8",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB NTPC G CBT-1, 16/06/2025",
+    "q_en": "The value of $891 \\times 909$ is:",
+    "q_hi": "$891 \\times 909$ का मान ज्ञात कीजिए।",
+    "options": [
+      "$809919$",
+      "$811232$",
+      "$809126$",
+      "$811716$"
+    ],
+    "answer": 0,
+    "solution": "$(900 - 9)(900 + 9) = 900^2 - 9^2 = 810000 - 81 = 809919$।",
+    "trick": "Ultra Calci (Unit Digit): $1 \\times 9 = 9 \\Rightarrow$ सिर्फ़ $809919$ के अंत में $9$ है।"
+  },
+  {
+    "id": "inf-simp-c3-q9",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB NTPC CBT 2, Level 3, 17.06.2022, Shift-1",
+    "q_en": "$484.71 + 285.33 - 827.38 + 73.9 = ?$",
+    "q_hi": "$484.71 + 285.33 - 827.38 + 73.9 = ?$",
+    "options": [
+      "$36.54$",
+      "$16.56$",
+      "$15.78$",
+      "$19.78$"
+    ],
+    "answer": 1,
+    "solution": "Decimal भाग: $.71 + .33 + .90 - .38 = 1.94 - .38 = 1.56$। Integer भाग: $484 + 285 + 73 - 827 = 842 - 827 = 15$। कुल $= 15 + 1.56 = 16.56$।",
+    "trick": "Ultra Calci (Last Digit): $1 + 3 + 0 - 8 \\to 14 - 8 = 6 \\Rightarrow$ सिर्फ़ $16.56$।"
+  },
+  {
+    "id": "inf-simp-c3-q10",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB ALP 2018, 17.08.2018, Shift-2",
+    "q_en": "$123 + 12.3 + 1.23 + 0.123 + 0.0123 = ?$",
+    "q_hi": "$123 + 12.3 + 1.23 + 0.123 + 0.0123 = ?$",
+    "options": [
+      "$136.7659$",
+      "$136.653$",
+      "$136.6653$",
+      "$136.7760$"
+    ],
+    "answer": 2,
+    "solution": "Integer भाग: $123 + 12 + 1 = 136$। Decimal भाग: $.3 + .23 + .123 + .0123 = .6653$। उत्तर $= 136.6653$।",
+    "trick": "आखिरी 4th decimal digit सिर्फ़ $3$ है और कुल 4 decimal places होंगे $\\Rightarrow 136.6653$।"
+  },
+  {
+    "id": "inf-simp-c3-q11",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CHSL 2021, 24.05.2022, Shift-3",
+    "q_en": "$(957 + 932)^2 - 4 \\times 957 \\times 932 = ?$",
+    "q_hi": "$(957 + 932)^2 - 4 \\times 957 \\times 932 = ?$",
+    "options": [
+      "$576$",
+      "$676$",
+      "$529$",
+      "$625$"
+    ],
+    "answer": 3,
+    "solution": "Identity: $(a + b)^2 - 4ab = (a - b)^2 = (957 - 932)^2 = 25^2 = 625$।",
+    "trick": "Ultra Calci (Unit Digit): $(7+2)^2 - 4\\times 7\\times 2 \\to 1 - 6 \\to 5 \\Rightarrow 625$।"
+  },
+  {
+    "id": "inf-simp-c3-q12",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB NTPC GL 2025",
+    "q_en": "Find the value of $30 - [30 - \\{30 - (30 - 30 \\times 4)\\}]$.",
+    "q_hi": "$30 - [30 - \\{30 - (30 - 30 \\times 4)\\}]$ का मान ज्ञात कीजिए।",
+    "options": [
+      "$118$",
+      "$132$",
+      "$120$",
+      "$141$"
+    ],
+    "answer": 2,
+    "solution": "पैटर्न $a - [a - \\{a - (a - x)\\}] = x$ से सीधा उत्तर $x = 30 \\times 4 = 120$।",
+    "trick": "Direct Pattern: सभी $30$ कट जाएँगे $\\Rightarrow 30 \\times 4 = 120$।"
+  },
+  {
+    "id": "inf-simp-c3-q13",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRC Group D 2022",
+    "q_en": "The value of $20 - [12 - \\{14 - (12 - \\overline{16 - 10})\\}]$ is:",
+    "q_hi": "$20 - [12 - \\{14 - (12 - \\overline{16 - 10})\\}]$ का मान है:",
+    "options": [
+      "$8$",
+      "$10$",
+      "$16$",
+      "$20$"
+    ],
+    "answer": 2,
+    "solution": "Bar सबसे पहले: $\\overline{16 - 10} = 6 \\Rightarrow (12 - 6) = 6 \\Rightarrow \\{14 - 6\\} = 8 \\Rightarrow [12 - 8] = 4 \\Rightarrow 20 - 4 = 16$।",
+    "trick": "Bar पहले ($6$) $\\to 12-6=6 \\to 14-6=8 \\to 12-8=4 \\to 20-4=16$।"
+  },
+  {
+    "id": "inf-simp-c3-q14",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CGL 2021 (Pre)",
+    "q_en": "What is the simplified value of $\\frac{9 \\div \\frac{3}{7} \\text{ of } (9 + 6 \\times \\overline{4 - 2}) + \\left(\\frac{1}{5} \\div \\frac{7}{25} - \\left\\{\\frac{5}{8} + \\frac{6}{16}\\right\\}\\right)}{24 \\div \\overline{16 - 10} + 36 \\div (5 + 20 \\div 4 - 1)}$?",
+    "q_hi": "$\\frac{9 \\div \\frac{3}{7} \\text{ of } (9 + 6 \\times \\overline{4 - 2}) + \\left(\\frac{1}{5} \\div \\frac{7}{25} - \\left\\{\\frac{5}{8} + \\frac{6}{16}\\right\\}\\right)}{24 \\div \\overline{16 - 10} + 36 \\div (5 + 20 \\div 4 - 1)}$ का मान ज्ञात कीजिए।",
+    "options": [
+      "$\\frac{51}{56}$",
+      "$\\frac{7}{40}$",
+      "$\\frac{40}{7}$",
+      "$\\frac{5}{56}$"
+    ],
+    "answer": 3,
+    "solution": "अंश (Numerator): $\\overline{4-2}=2 \\Rightarrow (9+12)=21$; $\\frac{3}{7} \\text{ of } 21 = 9 \\Rightarrow 9 \\div 9 = 1$। आगे $\\frac{1}{5} \\times \\frac{25}{7} = \\frac{5}{7}$ और $\\frac{5}{8} + \\frac{3}{8} = 1$। अंश $= 1 + (\\frac{5}{7} - 1) = \\frac{5}{7}$।\nहर (Denominator): $24 \\div 6 + 36 \\div (5 + 5 - 1) = 4 + 4 = 8$।\nउत्तर $= \\frac{5}{7 \\times 8} = \\frac{5}{56}$।",
+    "trick": "अंश में $1$ और $-1$ कटकर सिर्फ़ $\\frac{5}{7}$ बचता है, और हर में $4+4=8 \\Rightarrow \\frac{5}{56}$।"
+  },
+  {
+    "id": "inf-simp-c3-q15",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CGL 2024, 10 Sep 2024, Shift 1",
+    "q_en": "The value of $15 \\div 3 \\text{ of } 2 \\times 2 + 9 \\div 18 \\text{ of } 2 \\times 4 - 4 \\div 8 \\times 2$ is:",
+    "q_hi": "$15 \\div 3 \\text{ of } 2 \\times 2 + 9 \\div 18 \\text{ of } 2 \\times 4 - 4 \\div 8 \\times 2$ का मान है:",
+    "options": [
+      "$8$",
+      "$5$",
+      "$2\\frac{3}{4}$",
+      "$7\\frac{3}{4}$"
+    ],
+    "answer": 1,
+    "solution": "पहले 'of': $3 \\text{ of } 2 = 6$ और $18 \\text{ of } 2 = 36$।\n$= 15 \\div 6 \\times 2 + 9 \\div 36 \\times 4 - 4 \\div 8 \\times 2$\n$= \\frac{5}{2} \\times 2 + \\frac{1}{4} \\times 4 - \\frac{1}{2} \\times 2 = 5 + 1 - 1 = 5$।",
+    "trick": "'of' को bracket में बंद करें: $\\frac{15}{6}\\times 2 + \\frac{9}{36}\\times 4 - \\frac{4}{8}\\times 2 = 5 + 1 - 1 = 5$।"
+  },
+  {
+    "id": "inf-simp-c3-q16",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "RRB JE CBT-1 2026, 28 Oct 2026, Shift 1",
+    "q_en": "Simplify: $3200 \\div 16 \\text{ of } \\frac{1}{80} + \\frac{15}{320} \\times 6400 + [850 \\div 17] \\times 40$",
+    "q_hi": "सरल कीजिए: $3200 \\div 16 \\text{ of } \\frac{1}{80} + \\frac{15}{320} \\times 6400 + [850 \\div 17] \\times 40$",
+    "options": [
+      "$17300$",
+      "$16300$",
+      "$18300$",
+      "$19300$"
+    ],
+    "answer": 2,
+    "solution": "$16 \\text{ of } \\frac{1}{80} = \\frac{1}{5} \\Rightarrow 3200 \\div \\frac{1}{5} = 3200 \\times 5 = 16000$।\n$\\frac{15}{320} \\times 6400 = 15 \\times 20 = 300$।\n$[850 \\div 17] \\times 40 = 50 \\times 40 = 2000$।\nकुल $= 16000 + 300 + 2000 = 18300$।",
+    "trick": "$16000 + 300 + 2000 = 18300$।"
+  },
+  {
+    "id": "inf-simp-c3-q17",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CGL 2024, 25 Sep 2024, Shift 2",
+    "q_en": "Simplify: $[25 - 48 \\div 6 + 12 \\times 2] + 78 - [5 + 3 \\text{ of } (25 - 2 \\times 10)]$",
+    "q_hi": "सरल कीजिए: $[25 - 48 \\div 6 + 12 \\times 2] + 78 - [5 + 3 \\text{ of } (25 - 2 \\times 10)]$",
+    "options": [
+      "$98$",
+      "$90$",
+      "$99$",
+      "$89$"
+    ],
+    "answer": 2,
+    "solution": "पहला bracket: $25 - 8 + 24 = 41$।\nदूसरा bracket: $(25 - 20) = 5 \\Rightarrow 3 \\text{ of } 5 = 15 \\Rightarrow [5 + 15] = 20$।\nअंत में $41 + 78 - 20 = 41 + 58 = 99$।",
+    "trick": "Unit Digit: $1 + 8 - 0 = 9$ (और $41 + 58 = 99$)।"
+  },
+  {
+    "id": "inf-simp-c3-q18",
+    "chapter": "Simplification",
+    "set": "Class 3 Notes Test",
+    "exam": "SSC CGL 2024, 13 Sep 2024, Shift 1",
+    "q_en": "Simplify: $[\\{70 - 60 \\div 2 \\text{ of } 6\\} + (20 - 10) \\div 10] + 600 \\div 25 \\text{ of } (2 \\times 3) \\times (2 \\text{ of } 3) + 2 \\text{ of } 5$",
+    "q_hi": "सरल कीजिए: $[\\{70 - 60 \\div 2 \\text{ of } 6\\} + (20 - 10) \\div 10] + 600 \\div 25 \\text{ of } (2 \\times 3) \\times (2 \\text{ of } 3) + 2 \\text{ of } 5$",
+    "options": [
+      "$90$",
+      "$100$",
+      "$99$",
+      "$110$"
+    ],
+    "answer": 1,
+    "solution": "पहले 'of': $2 \\text{ of } 6 = 12$, $25 \\text{ of } 6 = 150$, $2 \\text{ of } 3 = 6$, $2 \\text{ of } 5 = 10$।\nपहला bracket: $\\{70 - 60 \\div 12\\} + 10 \\div 10 = (70 - 5) + 1 = 66$।\nबीच का भाग: $600 \\div 150 \\times 6 = 4 \\times 6 = 24$।\nकुल $= 66 + 24 + 10 = 100$।",
+    "trick": "$66 + 24 + 10 = 100$।"
+  }
+]
