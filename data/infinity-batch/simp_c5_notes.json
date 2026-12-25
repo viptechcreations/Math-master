@@ -1,0 +1,37 @@
+[
+  {
+    "id": "simp-class-5",
+    "book": "Simplification",
+    "chapter": "Simplification — Class 5",
+    "part": "Class 5",
+    "subtitle": "Ladder / Continued Fraction (सतत भिन्न)",
+    "pages": "10 Pages • 31 PYQs",
+    "summary": "Continued Fraction (सतत भिन्न) के सभी 7 Types: Ladder method (+ और -), उल्टा नियम (1/...), Mixed Number, ऊपर 1 न हो, भागफल से a,b,c निकालना, x/y equation और Range अंदाज़ा।",
+    "sections": [
+      {
+        "heading": "Type 1 & 2: Ladder Method (+ और - चिन्ह)",
+        "content": "• सबसे नीचे की भिन्न $\\frac{p}{q}$ से $p, q$ लिखें।\n• पिछली संख्या को बाईं तरफ़ वाली संख्या से गुणा करें और उससे पहले वाली संख्या जोड़ें ($+$ चिन्ह पर) या घटाएँ ($-$ चिन्ह पर)।\n• अंत में आख़िरी दो संख्याओं का अनुपात ही उत्तर होगा।\n• अगर सवाल $\\frac{1}{(\\dots)}$ से शुरू हो, तो आख़िरी अनुपात को उल्टा (flip) कर दें।",
+        "formula": "• सब $+$: $1 + \\frac{1}{1 + \\frac{1}{2}} \\Rightarrow 1, 2 \\to 3 \\to 5 \\Rightarrow \\frac{5}{3}$\n• सब $-$: $1 - \\frac{1}{1 - \\frac{1}{5}} \\Rightarrow 1, 5 \\to 4 \\to -1 \\Rightarrow \\frac{-1}{4}$\n• $\\frac{1}{(\\dots)}$ से शुरू: $\\frac{1}{1 + \\frac{1}{2}} \\Rightarrow \\text{ladder } \\frac{3}{2} \\xrightarrow{\\text{flip}} \\frac{2}{3}$",
+        "trick": "नीचे से ऊपर एक ही लाइन में ladder numbers लिखते जाओ—आख़िरी दो संख्याएँ सीधा उत्तर दे देती हैं।"
+      },
+      {
+        "heading": "Type 3 & 4: Mixed Number और ऊपर 1 न हो (2, 3, 5, 7...)",
+        "content": "• Mixed Number: आगे की पूरी संख्या (जैसे $15 + \\dots$) को अलग रखो और सिर्फ़ बाकी हिस्से की ladder बनाओ।\n• ऊपर $1$ न हो: पिछली संख्या को बाईं तरफ़ वाली संख्या से गुणा करो और उससे पहले वाली संख्या को ऊपर वाले numerator से गुणा करके जोड़ो/घटाओ।",
+        "formula": "$2 + \\frac{2}{5 + \\frac{3}{1 + \\frac{4}{5}}} \\Rightarrow 4, 5 \\to 9 \\to (9\\times 5 + 5\\times 3)=60 \\to (60\\times 2 + 9\\times 2)=138 \\Rightarrow \\frac{138}{60} = \\frac{23}{10}$",
+        "trick": "जब numerator $1$ से अलग हो, तो हर step पर पुरानी संख्या को ठीक उस level के numerator से गुणा करना मत भूलना।"
+      },
+      {
+        "heading": "Type 5: a, b, c ज्ञात करो (भागफल नियम)",
+        "content": "• जब $\\frac{1}{a + \\frac{1}{b + \\frac{1}{c}}} = \\frac{p}{q}$ दिया हो, तो बड़े नंबर को छोटे से लगातार भाग (HCF method) देते जाओ।\n• हर step का भागफल (quotient) क्रमशः $a, b, c$ होगा।\n• अगर किसी level पर ऊपर $2$ हो, तो उस शेषफल को $2$ से भाग देकर आगे बढ़ें।",
+        "formula": "$\\frac{13}{29} \\Rightarrow 29\\div 13 = 2\\text{ (शेष }3),\\ 13\\div 3 = 4\\text{ (शेष }1),\\ 3\\div 1 = 3 \\Rightarrow a=2, b=4, c=3$",
+        "trick": "जिससे भाग दिया वह अगली बार ऊपर (भाज्य) बनेगा और शेषफल (remainder) अगली बार भाग देगा।"
+      },
+      {
+        "heading": "Type 6 & 7: x / y ज्ञात करो और Range अंदाज़ा",
+        "content": "• Equation में $x$ निकालना हो तो ऊपर से एक-एक level हटाते जाओ (उल्टा करो, पूरी संख्या घटाओ)।\n• Range वाले सवालों में पूरा calculation मत करो—सिर्फ़ denominator की तुलना करो।",
+        "formula": "$x = \\frac{1}{2 + (\\text{कुछ positive})} \\Rightarrow \\text{हर } > 2 \\Rightarrow 0 < x < 0.5$",
+        "trick": "UPSC CDS के Range वाले सवाल बिना पेन चलाए 2 सेकंड में तुलना से हल हो जाते हैं।"
+      }
+    ]
+  }
+]
