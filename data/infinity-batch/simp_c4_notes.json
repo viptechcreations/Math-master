@@ -1,0 +1,37 @@
+[
+  {
+    "id": "simp-class-4",
+    "book": "Simplification",
+    "chapter": "Simplification — Class 4",
+    "part": "Class 4",
+    "subtitle": "Ultra Calci: Decimal, Unit Digit, Digital Sum & Multiple",
+    "pages": "8 Pages • 26 PYQs",
+    "summary": "Abhinay Sir ke 4 Ultra Calci hathiyar: Point ke baad ank (Decimal), Unit Digit / Last Digits, Digital Sum (9=0) aur Multiple / Divisibility.",
+    "sections": [
+      {
+        "heading": "Type 1: Point के बाद कितने अंक (Decimal)",
+        "content": "• गुणा ($\\times$) में point के बाद के अंक जुड़ते हैं।\n• जोड़-घटाव ($+ / -$) में सबको बराबर decimal length का बनाओ ($0.6 \\to 0.60$), फिर सिर्फ़ आख़िरी 1 या 2 अंक देखो।\n• जिसमें point नहीं ($150, 3889$), आख़िरी decimal अंक निकालते समय उसे छोड़ दो।",
+        "formula": "• $0.007 \\times 0.005 \\to 3 + 3 = 6$ digits $\\Rightarrow 0.000035$\n• $\\sqrt{0.0004}$: अंदर 4 अंक $\\to$ बाहर 2 अंक $\\Rightarrow 0.02$",
+        "trick": "Options में अगर decimal के आख़िरी 1–2 अंक अलग हों, तो पूरा सवाल कभी मत जोड़ो—सिर्फ़ आख़िरी 1–2 decimal digits निकालो।"
+      },
+      {
+        "heading": "Type 2: Unit Digit / Last Digits",
+        "content": "• Options के unit digit अलग हों तो सिर्फ़ आख़िरी अंक जोड़ो-घटाओ।\n• Unit digit फेल हो तो आख़िरी 2–3 अंक देखो।\n• हर term के आख़िर में $0$ हो तो answer के आख़िर में भी $0$ रहेगा।",
+        "formula": "• $\\div 50 = \\times 2 \\div 100$ ($\\frac{x}{50} = \\frac{2x}{100}$)\n• $\\div 25 = \\times 4 \\div 100$",
+        "trick": "$68 + 91 - 62 \\to 8 + 1 - 2 = 7 \\Rightarrow$ जिस option के अंत में $7$ हो वही सही!"
+      },
+      {
+        "heading": "Type 3: Digital Sum (9 को 0 मानो)",
+        "content": "• अंकों का जोड़ एक अंक तक करें ($9 = 0$ मानो)। $\\times 9, 99, 999$ का digital sum हमेशा $0$ होता है।\n• Digital sum minus में आए तो $9$ जोड़ो ($-1 \\to 8$)।\n• पहले Approximation लगाओ—Digital Sum आख़िरी हथियार है।",
+        "formula": "• Square के आख़िरी 2 अंक: $94^2 \\to 36$, $98^2 \\to 04$, $99^2 \\to 01$, $104^2 \\to 16$\n• $(10^n)^2 \\to 2n$ zeros (उतने ही digits)",
+        "trick": "अगर options का Digital Sum सेम हो (digits आगे-पीछे किए हों), तो $11$ का remainder / divisibility चेक करो।"
+      },
+      {
+        "heading": "Type 4: Multiple & Divisibility",
+        "content": "• गुणा में दिखने वाला prime ($7, 11, 13\\dots$) अगर नीचे से कटे नहीं, तो answer उसका multiple होगा।\n• किसी संख्या में भाग देकर integer आए, तो answer उस संख्या का factor होगा।",
+        "formula": "• $290 \\div (\\dots) = \\text{integer} \\Rightarrow$ answer $290$ का factor ($29$)\n• ऊपर $78 = 6 \\times 13$ और नीचे $13$ नहीं $\\Rightarrow$ answer $13$ का multiple",
+        "trick": "बड़े root या fraction वाले सवालों में पहले ऊपर-नीचे के prime factors ($7, 11, 13$) चेक करो—1 सेकंड में answer मिलेगा।"
+      }
+    ]
+  }
+]
