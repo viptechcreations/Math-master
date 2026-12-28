@@ -292,6 +292,10 @@
           <button type="button" onclick="setLanguage('hi')" data-lang="hi" class="lang-btn px-2 py-1 rounded-lg transition-all">HI</button>
           <button type="button" onclick="setLanguage('both')" data-lang="both" class="lang-btn px-2 py-1 rounded-lg transition-all">Both</button>
         </div>
+        <button type="button" id="offlineHeaderBtn" onclick="openOfflineModal(false)" title="24-Hour Offline Mode" class="inline-flex items-center gap-1 px-2.5 h-9 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/90 text-[11px] sm:text-xs font-extrabold shadow-xs transition-all active:scale-95">
+          <span id="offlineHeaderIcon">📥</span>
+          <span id="offlineHeaderTimer" class="font-mono">Offline</span>
+        </button>
         <button type="button" onclick="fetchAllRemoteData(true)" title="Refresh Data" class="w-9 h-9 rounded-xl bg-white hover:bg-indigo-50 text-slate-600 hover:text-indigo-600 border border-slate-200 shadow-xs flex items-center justify-center transition-all active:scale-95">
           <span id="refreshIcon" class="text-sm font-bold">↻</span>
         </button>
@@ -1020,6 +1024,70 @@
         <button type="button" onclick="closeNotesReader()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold text-sm shrink-0">✕</button>
       </div>
       <div id="nrBody" class="flex-1 bg-slate-100 overflow-hidden relative flex flex-col"></div>
+    </div>
+  </div>
+
+  <!-- 24-HOUR OFFLINE MODE MODAL -->
+  <div id="offlineModeModal" onclick="closeOfflineModal()" class="hidden fixed inset-0 z-[85] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="modal-pop w-full max-w-md bg-white rounded-3xl border border-indigo-100 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 animated-gradient px-6 py-5 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-xs border border-white/25 flex items-center justify-center text-lg">⚡</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-black leading-tight">24-Hour Offline Mode</h3>
+            <p class="text-[11px] text-indigo-100 mt-0.5">बिना इंटरनेट भी पूरा ऐप स्मूथ चलाएँ</p>
+          </div>
+        </div>
+        <button type="button" id="offlineCloseBtn" onclick="closeOfflineModal()" class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 font-bold text-sm">✕</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- Expired Alert Banner -->
+        <div id="offlineExpiredBanner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3.5 text-xs font-hindi font-bold text-rose-800 leading-relaxed">
+          ⏰ आपके 24 घंटे पूरे हो गए हैं और पुराना ऑफलाइन कैश अपने-आप रीसेट कर दिया गया है। नया 24h पैक लोड करने के लिए कृपया एक बार इंटरनेट ऑन करें और नीचे क्लिक करें।
+        </div>
+
+        <!-- Active Status Banner -->
+        <div id="offlineActiveBanner" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">✅ Offline Pack Active</div>
+            <div class="text-xs font-hindi font-semibold text-emerald-900 mt-0.5">सभी JSON, PDF और पेजेज़ सेव हैं</div>
+          </div>
+          <div id="offlineModalTimer" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-mono text-xs font-black">23:59:59</div>
+        </div>
+
+        <!-- Main Hindi Message -->
+        <p id="offlineMainMsg" class="font-hindi text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed bg-indigo-50/60 border border-indigo-100 rounded-2xl p-4">
+          अगर आप बिना इंटरनेट के भी पूरा ऐप स्मूथ चलाना चाहते हैं, तो यहाँ क्लिक करें — 10–15 सेकंड में सभी JSON, PDF और पेजेज़ 24 घंटे के लिए सेव हो जाएंगे।
+        </p>
+
+        <!-- Progress Bar Box -->
+        <div id="offlineProgressBox" class="hidden space-y-2.5 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span id="offlineProgressStatus" class="font-hindi text-indigo-700">फ़ाइलें खोजी जा रही हैं...</span>
+            <span id="offlineProgressPct" class="font-mono text-slate-900">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+            <div id="offlineProgressBar" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full transition-all duration-200" style="width: 0%"></div>
+          </div>
+          <div id="offlineProgressDetail" class="text-[11px] font-semibold text-slate-500">0 / 0 files saved</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div id="offlineActionBtns" class="space-y-2.5">
+          <button type="button" id="offlineStartBtn" onclick="startOfflinePackDownload()" class="btn-shimmer w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-hindi font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition-all active:scale-95">
+            ⚡ 24 घंटे के लिए पूरा ऐप सेव करें
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeOfflineModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-hindi font-bold text-xs transition-all">
+              बाद में
+            </button>
+            <button type="button" id="offlineResetBtn" onclick="manualResetOfflineCache()" class="hidden flex-1 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-hindi font-extrabold text-xs transition-all">
+              🗑️ कैश रीसेट करें
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2067,8 +2135,288 @@
       renderMath(c);
     }
 
+    /* 24-HOUR COMPLETE OFFLINE MODE ENGINE */
+    const OFFLINE_CACHE_NAME = 'math-master-offline-24h-v1';
+    const OFFLINE_META_CACHE = 'math-master-meta-v1';
+    const OFFLINE_EXPIRY_KEY = 'math_master_offline_expiry_v1';
+    const OFFLINE_DURATION_MS = 24 * 60 * 60 * 1000;
+    let offlineCountdownInterval = null;
+    let offlineDownloading = false;
+
+    function formatHHMMSS(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function sendSwMessage(payload) {
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+          navigator.serviceWorker.controller.postMessage(payload);
+        } else if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(reg => {
+            if (reg.active) reg.active.postMessage(payload);
+          }).catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function updateOfflineHeaderUI(remainingMs) {
+      const btn = document.getElementById('offlineHeaderBtn');
+      const icon = document.getElementById('offlineHeaderIcon');
+      const timer = document.getElementById('offlineHeaderTimer');
+      const modalTimer = document.getElementById('offlineModalTimer');
+      if (!btn || !icon || !timer) return;
+
+      if (remainingMs > 0) {
+        const formatted = formatHHMMSS(remainingMs);
+        btn.className = 'inline-flex items-center gap-1 px-2.5 h-9 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] sm:text-xs font-extrabold shadow-xs transition-all active:scale-95';
+        icon.textContent = '⚡';
+        timer.textContent = formatted;
+        if (modalTimer) modalTimer.textContent = formatted;
+      } else {
+        btn.className = 'inline-flex items-center gap-1 px-2.5 h-9 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200/90 text-[11px] sm:text-xs font-extrabold shadow-xs transition-all active:scale-95';
+        icon.textContent = '📥';
+        timer.textContent = '24h';
+      }
+    }
+
+    function startOfflineCountdown(expiryTs) {
+      if (offlineCountdownInterval) clearInterval(offlineCountdownInterval);
+      const tick = () => {
+        const rem = expiryTs - Date.now();
+        if (rem <= 0) {
+          clearInterval(offlineCountdownInterval);
+          offlineCountdownInterval = null;
+          resetOfflineCache(true);
+        } else {
+          updateOfflineHeaderUI(rem);
+        }
+      };
+      tick();
+      offlineCountdownInterval = setInterval(tick, 1000);
+    }
+
+    async function resetOfflineCache(isExpiredAuto) {
+      if (offlineCountdownInterval) {
+        clearInterval(offlineCountdownInterval);
+        offlineCountdownInterval = null;
+      }
+      localStorage.removeItem(OFFLINE_EXPIRY_KEY);
+      try {
+        if ('caches' in window) {
+          await caches.delete(OFFLINE_CACHE_NAME);
+          await caches.delete(OFFLINE_META_CACHE);
+        }
+      } catch (e) {}
+      sendSwMessage({ type: 'CLEAR_OFFLINE_CACHE' });
+      updateOfflineHeaderUI(0);
+      if (isExpiredAuto) {
+        openOfflineModal(true);
+      }
+    }
+
+    async function manualResetOfflineCache() {
+      await resetOfflineCache(false);
+      document.getElementById('offlineActiveBanner').classList.add('hidden');
+      document.getElementById('offlineResetBtn').classList.add('hidden');
+      document.getElementById('offlineStartBtn').textContent = '⚡ 24 घंटे के लिए पूरा ऐप सेव करें';
+      showToast('ऑफलाइन कैश रीसेट हो गया!', 'success');
+    }
+
+    function openOfflineModal(isExpired) {
+      const modal = document.getElementById('offlineModeModal');
+      const expBanner = document.getElementById('offlineExpiredBanner');
+      const actBanner = document.getElementById('offlineActiveBanner');
+      const resetBtn = document.getElementById('offlineResetBtn');
+      const startBtn = document.getElementById('offlineStartBtn');
+      const progBox = document.getElementById('offlineProgressBox');
+
+      const expiry = Number(localStorage.getItem(OFFLINE_EXPIRY_KEY) || 0);
+      const isActive = expiry > Date.now();
+
+      expBanner.classList.toggle('hidden', !isExpired);
+      actBanner.classList.toggle('hidden', !isActive);
+      resetBtn.classList.toggle('hidden', !isActive);
+      if (!offlineDownloading) progBox.classList.add('hidden');
+      startBtn.textContent = isActive ? '🔄 नया 24h पैक फिर से सेव करें' : '⚡ 24 घंटे के लिए पूरा ऐप सेव करें';
+      if (isActive) {
+        document.getElementById('offlineModalTimer').textContent = formatHHMMSS(expiry - Date.now());
+      }
+      modal.classList.remove('hidden');
+    }
+
+    function closeOfflineModal() {
+      if (offlineDownloading) return;
+      document.getElementById('offlineModeModal').classList.add('hidden');
+    }
+
+    function initOfflineMode() {
+      const expiry = Number(localStorage.getItem(OFFLINE_EXPIRY_KEY) || 0);
+      if (expiry > 0 && expiry <= Date.now()) {
+        resetOfflineCache(true);
+      } else if (expiry > Date.now()) {
+        startOfflineCountdown(expiry);
+        sendSwMessage({ type: 'SET_EXPIRY', expiry });
+      } else {
+        updateOfflineHeaderUI(0);
+        // ऐप खुलते ही क्लीन पॉपअप दिखाएँ
+        setTimeout(() => {
+          const curExp = Number(localStorage.getItem(OFFLINE_EXPIRY_KEY) || 0);
+          if (!curExp) openOfflineModal(false);
+        }, 700);
+      }
+    }
+
+    async function startOfflinePackDownload() {
+      if (offlineDownloading) return;
+      if (!navigator.onLine) {
+        showToast('कृपया 24h पैक डाउनलोड करने के लिए एक बार इंटरनेट ऑन करें!', 'error');
+        return;
+      }
+      if (!('caches' in window)) {
+        showToast('इस ब्राउज़र में Offline Cache सपोर्ट नहीं है।', 'error');
+        return;
+      }
+
+      offlineDownloading = true;
+      const startBtn = document.getElementById('offlineStartBtn');
+      const progBox = document.getElementById('offlineProgressBox');
+      const progBar = document.getElementById('offlineProgressBar');
+      const progPct = document.getElementById('offlineProgressPct');
+      const progStatus = document.getElementById('offlineProgressStatus');
+      const progDetail = document.getElementById('offlineProgressDetail');
+
+      startBtn.disabled = true;
+      startBtn.classList.add('opacity-60');
+      progBox.classList.remove('hidden');
+      progBar.style.width = '5%';
+      progPct.textContent = '5%';
+      progStatus.textContent = 'सभी पेजेज़, JSON और PDF खोजे जा रहे हैं...';
+      progDetail.textContent = 'Scanning batches & PYQ files...';
+
+      try {
+        const urlSet = new Set([
+          './',
+          './index.html',
+          './marathons.html',
+          './cds.html',
+          './manifest.json',
+          './data/batches.json',
+          './data/pyq.json',
+          './data/formulas.json',
+          './formulas.json',
+          './images/mentor.png',
+          './images/infinity-batch.jpg',
+          './images/selection-vod-1.jpg',
+          './images/ultra-calci-1.jpg',
+          'https://cdn.tailwindcss.com',
+          'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css',
+          'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js',
+          'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js',
+          'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap'
+        ]);
+
+        const resolveAssetUrl = (baseFolder, f) => {
+          if (!f) return '';
+          const s = String(f).trim();
+          if (!s) return '';
+          return /^(https?:\/\/|\.?\/)/i.test(s) ? s : `${baseFolder}/${s.replace(/^\/+/, '')}`;
+        };
+
+        // 1. Discover all Batch JSONs & PDFs
+        const batchesJson = await fetchArraySilent(BATCHES_INDEX_URL) || batchesMeta || [];
+        const notesJsonUrls = [];
+        batchesJson.forEach(b => {
+          const folder = String(b.folder || `./data/${b.id}`).replace(/\/+$/, '');
+          if (b.thumb) urlSet.add(b.thumb);
+          const dppList = Array.isArray(b.dpp_files) ? b.dpp_files : (Array.isArray(b.dppFiles) ? b.dppFiles : ['dpp.json']);
+          const ntList = Array.isArray(b.notes_test_files) ? b.notes_test_files : (Array.isArray(b.notesTestFiles) ? b.notesTestFiles : ['notes_test.json']);
+          const nList = Array.isArray(b.notes_files) ? b.notes_files : (Array.isArray(b.notesFiles) ? b.notesFiles : (b.notes_file ? [b.notes_file] : ['notes.json']));
+          dppList.forEach(f => { const u = resolveAssetUrl(folder, f); if (u) urlSet.add(u); });
+          ntList.forEach(f => { const u = resolveAssetUrl(folder, f); if (u) urlSet.add(u); });
+          nList.forEach(f => { const u = resolveAssetUrl(folder, f); if (u) { urlSet.add(u); notesJsonUrls.push(u); } });
+        });
+
+        // 2. Discover any PDFs linked inside Notes JSONs
+        await Promise.allSettled(notesJsonUrls.map(async u => {
+          const arr = await fetchArraySilent(u);
+          if (Array.isArray(arr)) {
+            arr.forEach(item => {
+              if (item && item.pdfUrl) urlSet.add(String(item.pdfUrl).trim());
+            });
+          }
+        }));
+
+        // 3. Discover all PYQ Mock JSONs & Tricks JSONs
+        const pyqJson = await fetchArraySilent(PYQ_INDEX_URL) || pyqSeriesData || [];
+        pyqJson.forEach(s => {
+          if (s.thumb) urlSet.add(s.thumb);
+          (s.chapters || []).forEach(c => {
+            if (c.tricksFile) urlSet.add(c.tricksFile);
+            (c.mocks || []).forEach(m => { if (m.file) urlSet.add(m.file); });
+          });
+        });
+
+        const allUrls = Array.from(urlSet).filter(Boolean);
+        const total = allUrls.length;
+        let done = 0;
+
+        // Clear old cache before writing fresh 24h pack
+        await caches.delete(OFFLINE_CACHE_NAME);
+        const cache = await caches.open(OFFLINE_CACHE_NAME);
+
+        progStatus.textContent = '24 घंटे का ऑफलाइन पैक सेव हो रहा है...';
+
+        const BATCH_SIZE = 6;
+        for (let i = 0; i < allUrls.length; i += BATCH_SIZE) {
+          const chunk = allUrls.slice(i, i + BATCH_SIZE);
+          await Promise.allSettled(chunk.map(async (rawUrl) => {
+            try {
+              const isExternal = /^https?:\/\//i.test(rawUrl) && !rawUrl.startsWith(location.origin);
+              if (isExternal) {
+                const res = await fetch(rawUrl, { mode: 'no-cors', cache: 'reload' }).catch(() => fetch(rawUrl));
+                if (res) await cache.put(rawUrl, res);
+              } else {
+                const res = await fetch(rawUrl, { cache: 'reload' });
+                if (res && res.ok) await cache.put(rawUrl, res);
+              }
+            } catch (e) {} finally {
+              done++;
+              const pct = Math.min(100, Math.round((done / total) * 100));
+              progBar.style.width = `${pct}%`;
+              progPct.textContent = `${pct}%`;
+              progDetail.textContent = `${done} / ${total} फ़ाइलें सेव हो गईं`;
+            }
+          }));
+        }
+
+        const expiryTs = Date.now() + OFFLINE_DURATION_MS;
+        localStorage.setItem(OFFLINE_EXPIRY_KEY, String(expiryTs));
+        sendSwMessage({ type: 'SET_EXPIRY', expiry: expiryTs });
+        startOfflineCountdown(expiryTs);
+
+        progStatus.textContent = '✅ पूरा ऐप 24 घंटे के लिए सेव हो गया!';
+        showToast('⚡ 24-Hour Offline Mode Active!', 'success');
+        setTimeout(() => {
+          offlineDownloading = false;
+          startBtn.disabled = false;
+          startBtn.classList.remove('opacity-60');
+          closeOfflineModal();
+        }, 900);
+      } catch (err) {
+        offlineDownloading = false;
+        startBtn.disabled = false;
+        startBtn.classList.remove('opacity-60');
+        progStatus.textContent = 'कुछ फ़ाइलें सेव नहीं हो पाईं, फिर से प्रयास करें।';
+        showToast('Offline save failed, try again', 'error');
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
-      initAppLock(); loadProgress(); batchesMeta = [...DEFAULT_BATCHES]; pyqSeriesData = [...DEFAULT_PYQ]; formulasData = [...DEFAULT_FORMULAS];
+      initAppLock(); initOfflineMode(); loadProgress(); batchesMeta = [...DEFAULT_BATCHES]; pyqSeriesData = [...DEFAULT_PYQ]; formulasData = [...DEFAULT_FORMULAS];
       refreshAll(); switchTab('home'); fetchAllRemoteData(false);
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('./sw.js').catch(() => {});
     });
