@@ -1138,21 +1138,23 @@
     const ADMIN_PIN = '2005';
     let activeUser = null, authMode = 'login', adminLogsCache = [], logoTapCount = 0, logoTapTimer = null;
 
-    /* APP SECURITY LOCK */
+    /* APP SECURITY LOCK (ASK EVERY TIME APP OPENS) */
+    let appUnlocked = false;
+
     function isAppUnlocked() {
-      return localStorage.getItem(APP_LOCK_KEY) === 'true';
+      return appUnlocked;
     }
 
     function initAppLock() {
+      appUnlocked = false;
+      try { localStorage.removeItem(APP_LOCK_KEY); } catch (e) {}
       const lockScreen = document.getElementById('appLockScreen');
-      if (isAppUnlocked()) {
-        lockScreen.classList.add('hidden');
-        initAuthSession();
-      } else {
-        lockScreen.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        const inp = document.getElementById('lockPasscode');
-        if (inp) setTimeout(() => inp.focus(), 120);
+      lockScreen.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const inp = document.getElementById('lockPasscode');
+      if (inp) {
+        inp.value = '';
+        setTimeout(() => inp.focus(), 120);
       }
     }
 
@@ -1162,9 +1164,10 @@
       const errorMsg = document.getElementById('lockError');
       const entered = (input.value || '').trim().replace(/\s+/g, ' ').toLowerCase();
       if (entered === SECRET_BLESSING) {
-        localStorage.setItem(APP_LOCK_KEY, 'true');
+        appUnlocked = true;
         document.getElementById('appLockScreen').classList.add('hidden');
         errorMsg.classList.add('hidden');
+        input.value = '';
         document.body.style.overflow = '';
         showToast('Radhe Radhe! App Unlocked 🙏', 'success');
         initAuthSession();
