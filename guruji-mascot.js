@@ -1,24 +1,19 @@
-/* ==========================================================================
-   Math Master — Option 1: Looping Video + HD Fallback ("Guruji") Engine
-   Drop-in file: guruji-mascot.js
-   ========================================================================== */
-
 (function () {
-  const GURUJI_UPDATE_VERSION = 'v11_video_loop_abhinay';
+  const GURUJI_UPDATE_VERSION = 'v12_clean_cutout_3d';
   const GURUJI_SEEN_KEY = 'math_master_guruji_update_seen';
   const GURUJI_LATEST_UPDATE = {
-    badge: '🔥 NEW UPDATE',
+    badge: 'NEW UPDATE',
     title: 'TSD Class 1 & 2 + 24h Offline Mode!',
-    text: 'Time, Speed & Distance ke Notes, Tests, 45 PYQ DPPs aur 24-Hour Offline Mode live hain. Aap mujhe kahin bhi drag karke khada ya baitha sakte hain!'
+    text: 'Time, Speed & Distance ke Notes, Tests, 45 PYQ DPPs aur 24-Hour Offline Mode live hain. Drag karke kahin bhi rakhein; double-tap se Stand/Sit switch karein.'
   };
 
-  const POSE_ASSETS = {
-    stand: { video: 'guruji-stand.mp4', webp: 'guruji-stand.webp' },
-    sit:   { video: 'guruji-sit.mp4',   webp: 'guruji-sit.webp'   },
-    desk:  { video: 'guruji-desk.mp4',  webp: 'guruji-desk.webp'  }
+  const POSE_FILES = {
+    stand: 'guruji-stand.webp',
+    sit:   'guruji-sit.webp',
+    desk:  'guruji-desk.webp'
   };
 
-  let gurujiPosture = 'stand'; // 'stand' | 'sit'
+  let gurujiPosture = 'stand';
   let gurujiMinimized = false;
   let gurujiUserDragged = false;
   let gurujiTalkTimer = null;
@@ -31,16 +26,18 @@
     style.textContent = `
       @keyframes gCalmBreathe {
         0%, 100% { transform: translateY(0px) scaleY(1); }
-        50% { transform: translateY(-1.5px) scaleY(1.007); }
+        50% { transform: translateY(-2px) scaleY(1.008); }
       }
       @keyframes gTalkPulse {
         0%, 100% { transform: translateY(0px) scale(1); }
-        50% { transform: translateY(-2px) scale(1.02); }
+        50% { transform: translateY(-2.5px) scale(1.02); }
       }
       @keyframes gBubblePop {
         from { opacity: 0; transform: translateY(10px) scale(0.95); }
         to { opacity: 1; transform: translateY(0) scale(1); }
       }
+
+      #gurujiControlsCol { display: none !important; }
 
       .g-3d-stage {
         perspective: 750px;
@@ -49,6 +46,7 @@
         display: flex;
         align-items: flex-end;
         justify-content: center;
+        background: transparent !important;
       }
       .g-3d-card {
         width: 100%;
@@ -56,38 +54,31 @@
         display: flex;
         align-items: flex-end;
         justify-content: center;
+        background: transparent !important;
         transform-style: preserve-3d;
         transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         will-change: transform;
-      }
-      .g-loop-video {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        object-position: bottom center;
-        mix-blend-mode: multiply;
-        border-radius: 12px;
-        user-select: none;
-        pointer-events: none;
       }
       .g-hd-img {
         width: 100%;
         height: 100%;
         object-fit: contain;
         object-position: bottom center;
+        mix-blend-mode: normal !important;
+        background: transparent !important;
         transform-origin: bottom center;
         animation: gCalmBreathe 4.6s ease-in-out infinite;
         image-rendering: -webkit-optimize-contrast;
         user-select: none;
         pointer-events: none;
       }
-      .guruji-talking .g-hd-img,
-      .guruji-talking .g-loop-video {
+      .guruji-talking .g-hd-img {
         animation: gTalkPulse 0.55s ease-in-out infinite;
       }
       .guruji-bubble-anim { animation: gBubblePop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
       #gurujiCompanion {
+        background: transparent !important;
         transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), top 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
         touch-action: none;
       }
@@ -96,6 +87,7 @@
         cursor: grabbing !important;
       }
       #gurujiAvatarWrap {
+        background: transparent !important;
         cursor: grab;
         transition: transform 0.2s ease;
       }
@@ -110,57 +102,27 @@
     document.head.appendChild(style);
   }
 
-  function buildImgFallbackHtml(pose) {
-    const asset = POSE_ASSETS[pose] || POSE_ASSETS.stand;
-    const shadow = pose === 'desk'
-      ? 'drop-shadow-[0_6px_10px_rgba(79,70,229,0.16)]'
-      : 'drop-shadow-[0_10px_16px_rgba(15,23,42,0.22)]';
-    return `
-      <img
-        src="./images/${asset.webp}"
-        alt="Abhinay Sir"
-        draggable="false"
-        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./${asset.webp}';}"
-        class="g-hd-img ${shadow}"
-      />
-    `;
-  }
-
   function buildGurujiHtml(pose) {
     const p = (pose === 'sit' || pose === 'desk') ? pose : 'stand';
-    const asset = POSE_ASSETS[p];
+    const file = POSE_FILES[p];
+    const shadow = p === 'desk'
+      ? 'drop-shadow-[0_6px_10px_rgba(79,70,229,0.16)]'
+      : 'drop-shadow-[0_10px_16px_rgba(15,23,42,0.22)]';
 
     return `
       <div class="g-3d-stage">
         <div class="g-3d-card" data-pose="${p}">
-          <video
-            class="g-loop-video"
-            src="./images/${asset.video}"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="auto"
-            onerror="window.__gurujiVideoFallback(this, '${p}')"
-          ></video>
+          <img
+            src="./images/${file}"
+            alt="Abhinay Sir"
+            draggable="false"
+            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./${file}';}"
+            class="g-hd-img ${shadow}"
+          />
         </div>
       </div>
     `;
   }
-
-  window.__gurujiVideoFallback = function (videoEl, pose) {
-    const asset = POSE_ASSETS[pose] || POSE_ASSETS.stand;
-    if (!videoEl.dataset.fb) {
-      videoEl.dataset.fb = '1';
-      videoEl.src = `./${asset.video}`;
-      videoEl.load();
-      return;
-    }
-    const card = videoEl.parentElement;
-    if (card) {
-      card.innerHTML = buildImgFallbackHtml(pose);
-    }
-  };
 
   function setupCursorTracking() {
     window.addEventListener('mousemove', (e) => {
@@ -193,21 +155,16 @@
 
   function renderMainGurujiPose() {
     const slot = document.getElementById('gurujiMainSlot');
-    const btn = document.getElementById('gurujiPostureBtn');
     if (!slot) return;
     slot.dataset.pose = gurujiPosture;
     slot.innerHTML = buildGurujiHtml(gurujiPosture);
-    if (btn) {
-      btn.textContent = gurujiPosture === 'stand' ? '🪑' : '🧍';
-      btn.title = gurujiPosture === 'stand' ? 'Baitha dein (Crossed-Leg Sit)' : 'Khada karein (Stand)';
-    }
   }
 
   function toggleGurujiPosture() {
     gurujiPosture = gurujiPosture === 'stand' ? 'sit' : 'stand';
     renderMainGurujiPose();
     if (typeof window.showToast === 'function') {
-      window.showToast(gurujiPosture === 'sit' ? '🪑 Guruji aaram se baith gaye!' : '🧍 Guruji khade ho gaye!', 'success');
+      window.showToast(gurujiPosture === 'sit' ? 'Guruji baith gaye!' : 'Guruji khade ho gaye!', 'success');
     }
   }
 
@@ -315,6 +272,10 @@
     handle.addEventListener('touchstart', onDown, { passive: true });
     window.addEventListener('touchmove', onMove, { passive: false });
     window.addEventListener('touchend', onUp);
+    handle.addEventListener('dblclick', () => {
+      gurujiUserDragged = true;
+      toggleGurujiPosture();
+    });
   }
 
   function openGurujiBubble() {
@@ -369,15 +330,18 @@
     const miniPill = document.getElementById('gurujiMiniPill');
     if (gurujiMinimized) {
       closeGurujiBubble();
-      avatarWrap.classList.add('hidden');
-      ctrlCol.classList.add('hidden');
-      miniPill.classList.remove('hidden');
-      miniPill.classList.add('inline-flex');
+      if (avatarWrap) avatarWrap.classList.add('hidden');
+      if (ctrlCol) ctrlCol.classList.add('hidden');
+      if (miniPill) {
+        miniPill.classList.remove('hidden');
+        miniPill.classList.add('inline-flex');
+      }
     } else {
-      avatarWrap.classList.remove('hidden');
-      ctrlCol.classList.remove('hidden');
-      miniPill.classList.add('hidden');
-      miniPill.classList.remove('inline-flex');
+      if (avatarWrap) avatarWrap.classList.remove('hidden');
+      if (miniPill) {
+        miniPill.classList.add('hidden');
+        miniPill.classList.remove('inline-flex');
+      }
     }
   }
 
