@@ -1,14 +1,10 @@
 /* ==========================================================================
-   Math Master — Full HD Uncut Abhinay Sir ("Guruji") Character Engine
+   Math Master — Option 1: Looping Video + HD Fallback ("Guruji") Engine
    Drop-in file: guruji-mascot.js
-   - 100% Sharp Uncut HD WebP Images (No neck cut, no blur, zero seams)
-   - Loads from ./images/guruji-{stand,sit,desk}.webp (auto-fallback to root ./)
-   - Smooth 3D Perspective Tilt follows cursor when standing (resets when idle)
-   - Calm natural breathing + Drag & Drop + Stand/Sit Toggle + Exam Desk Mode
    ========================================================================== */
 
 (function () {
-  const GURUJI_UPDATE_VERSION = 'v10_hd_uncut_3d';
+  const GURUJI_UPDATE_VERSION = 'v11_video_loop_abhinay';
   const GURUJI_SEEN_KEY = 'math_master_guruji_update_seen';
   const GURUJI_LATEST_UPDATE = {
     badge: '🔥 NEW UPDATE',
@@ -16,10 +12,10 @@
     text: 'Time, Speed & Distance ke Notes, Tests, 45 PYQ DPPs aur 24-Hour Offline Mode live hain. Aap mujhe kahin bhi drag karke khada ya baitha sakte hain!'
   };
 
-  const POSE_FILES = {
-    stand: 'guruji-stand.webp',
-    sit: 'guruji-sit.webp',
-    desk: 'guruji-desk.webp'
+  const POSE_ASSETS = {
+    stand: { video: 'guruji-stand.mp4', webp: 'guruji-stand.webp' },
+    sit:   { video: 'guruji-sit.mp4',   webp: 'guruji-sit.webp'   },
+    desk:  { video: 'guruji-desk.mp4',  webp: 'guruji-desk.webp'  }
   };
 
   let gurujiPosture = 'stand'; // 'stand' | 'sit'
@@ -35,7 +31,7 @@
     style.textContent = `
       @keyframes gCalmBreathe {
         0%, 100% { transform: translateY(0px) scaleY(1); }
-        50% { transform: translateY(-1.5px) scaleY(1.008); }
+        50% { transform: translateY(-1.5px) scaleY(1.007); }
       }
       @keyframes gTalkPulse {
         0%, 100% { transform: translateY(0px) scale(1); }
@@ -47,7 +43,7 @@
       }
 
       .g-3d-stage {
-        perspective: 700px;
+        perspective: 750px;
         width: 100%;
         height: 100%;
         display: flex;
@@ -61,8 +57,18 @@
         align-items: flex-end;
         justify-content: center;
         transform-style: preserve-3d;
-        transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
         will-change: transform;
+      }
+      .g-loop-video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: bottom center;
+        mix-blend-mode: multiply;
+        border-radius: 12px;
+        user-select: none;
+        pointer-events: none;
       }
       .g-hd-img {
         width: 100%;
@@ -75,7 +81,8 @@
         user-select: none;
         pointer-events: none;
       }
-      .guruji-talking .g-hd-img {
+      .guruji-talking .g-hd-img,
+      .guruji-talking .g-loop-video {
         animation: gTalkPulse 0.55s ease-in-out infinite;
       }
       .guruji-bubble-anim { animation: gBubblePop 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
@@ -103,29 +110,58 @@
     document.head.appendChild(style);
   }
 
-  function buildGurujiHtml(pose) {
-    const p = (pose === 'sit' || pose === 'desk') ? pose : 'stand';
-    const file = POSE_FILES[p];
-    const shadow = p === 'desk'
+  function buildImgFallbackHtml(pose) {
+    const asset = POSE_ASSETS[pose] || POSE_ASSETS.stand;
+    const shadow = pose === 'desk'
       ? 'drop-shadow-[0_6px_10px_rgba(79,70,229,0.16)]'
       : 'drop-shadow-[0_10px_16px_rgba(15,23,42,0.22)]';
+    return `
+      <img
+        src="./images/${asset.webp}"
+        alt="Abhinay Sir"
+        draggable="false"
+        onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./${asset.webp}';}"
+        class="g-hd-img ${shadow}"
+      />
+    `;
+  }
+
+  function buildGurujiHtml(pose) {
+    const p = (pose === 'sit' || pose === 'desk') ? pose : 'stand';
+    const asset = POSE_ASSETS[p];
 
     return `
       <div class="g-3d-stage">
-        <div class="g-3d-card">
-          <img
-            src="./images/${file}"
-            alt="Abhinay Sir"
-            draggable="false"
-            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./${file}';}"
-            class="g-hd-img ${shadow}"
-          />
+        <div class="g-3d-card" data-pose="${p}">
+          <video
+            class="g-loop-video"
+            src="./images/${asset.video}"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="auto"
+            onerror="window.__gurujiVideoFallback(this, '${p}')"
+          ></video>
         </div>
       </div>
     `;
   }
 
-  /* Smooth 3D Perspective Tilt following cursor when standing (zero cuts, resets when idle) */
+  window.__gurujiVideoFallback = function (videoEl, pose) {
+    const asset = POSE_ASSETS[pose] || POSE_ASSETS.stand;
+    if (!videoEl.dataset.fb) {
+      videoEl.dataset.fb = '1';
+      videoEl.src = `./${asset.video}`;
+      videoEl.load();
+      return;
+    }
+    const card = videoEl.parentElement;
+    if (card) {
+      card.innerHTML = buildImgFallbackHtml(pose);
+    }
+  };
+
   function setupCursorTracking() {
     window.addEventListener('mousemove', (e) => {
       if (gurujiMinimized) return;
@@ -140,10 +176,10 @@
       const cx = rect.left + rect.width * 0.5;
       const cy = rect.top + rect.height * 0.35;
 
-      const dx = (e.clientX - cx) / 220;
-      const dy = (e.clientY - cy) / 220;
-      const rotY = Math.max(-14, Math.min(14, dx * 12));
-      const rotX = Math.max(-8, Math.min(8, -dy * 7));
+      const dx = (e.clientX - cx) / 240;
+      const dy = (e.clientY - cy) / 240;
+      const rotY = Math.max(-10, Math.min(10, dx * 9));
+      const rotX = Math.max(-6, Math.min(6, -dy * 5));
 
       card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
